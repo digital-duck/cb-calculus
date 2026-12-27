@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties Of Definite Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="properties-of-definite-integrals">Properties Of Definite Integrals</h2>
+<h3 id="定义">定义</h3>
+<p>设 $f, g$ 在所涉区间上连续，$k$ 为常数。定积分满足以下性质：</p>
+<p>| 性质 | 公式 | |---|---| | 上下限相同 | $\displaystyle\int_a^a f(x)\,dx=0$ | | 交换上下限 | $\displaystyle\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx$ | | 和与差 | $\displaystyle\int_a^b [f\pm g]\,dx=\int_a^b f\,dx\pm\int_a^b g\,dx$ | | 常数倍 | $\displaystyle\int_a^b kf\,dx=k\int_a^b f\,dx$ | | 区间可加性 | $\displaystyle\int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx$ |</p>
+<p><strong>证明（区间可加性）：</strong> 设 $F'=f$。由微积分基本定理，</p>
+$$\int_a^c f\,dx+\int_c^b f\,dx=[F(c)-F(a)]+[F(b)-F(c)]=F(b)-F(a)=\int_a^b f\,dx.$$
+<p>注意证明并未要求 $a<c<b$：只要 $f$ 在包含三点的区间上连续，$c$ 位于 $[a,b]$ 之外时公式同样成立。其余性质可用类似方法推出。</p>
+<h3 id="例题">例题</h3>
+<p>已知 $\int_1^4 f\,dx=5$，$\int_6^4 f\,dx=3$，$\int_1^6 g\,dx=4$。求 $\int_1^6 (2f-3g)\,dx$。</p>
+<p><strong>第一步</strong>，交换上下限：$\int_4^6 f\,dx=-3$。</p>
+<p><strong>第二步</strong>，拼接区间：$\int_1^6 f\,dx=5+(-3)=2$。</p>
+<p><strong>第三步</strong>，利用线性性质：</p>
+$$\int_1^6 (2f-3g)\,dx=2(2)-3(4)=-8.$$
+<h3 id="解题应用-处理绝对值">解题应用：处理绝对值</h3>
+<p>计算 $\displaystyle\int_0^3 |x^2-4|\,dx$。</p>
+<p><strong>思路：</strong> 绝对值无法直接积分，应先找出被积式变号的位置。在 $[0,3]$ 上，$x^2-4$ 于 $x=2$ 处由负变正，因此在此处拆分区间：</p>
+$$\int_0^3 |x^2-4|\,dx=\int_0^2 (4-x^2)\,dx+\int_2^3 (x^2-4)\,dx=\frac{16}{3}+\frac{7}{3}=\frac{23}{3}.$$
+<p><strong>检验：</strong> 被积函数非负，且积分下限小于上限，所以结果必须为非负数。若不拆分而直接计算 $\int_0^3 (x^2-4)\,dx$，会得到 $-3$，这是正负面积相互抵消后的“净面积”，并非所求。</p>
+<h3 id="常见错误">常见错误</h3>
+<p>线性性质<strong>不适用于乘积或商</strong>。一般而言，</p>
+$$\int_a^b fg\,dx\neq\left(\int_a^b f\,dx\right)\left(\int_a^b g\,dx\right).$$
+<p>例如在 $[0,1]$ 上取 $f=g=x$：左边为 $\tfrac13$，右边为 $\tfrac14$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chain Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chain-rule">Chain Rule</h2>
+<p><strong>定义（链式法则）</strong>　设 $g$ 在 $x$ 处可导，$f$ 在 $u=g(x)$ 处可导，则复合函数 $h(x)=f(g(x))$ 在 $x$ 处可导，且</p>
+$$h'(x)=f'(g(x))\cdot g'(x),\qquad \text{即}\quad \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
+<p>直观地说，变化率是逐层相乘的：若 $u$ 的变化速度是 $x$ 的 3 倍，$y$ 的变化速度是 $u$ 的 2 倍，则 $y$ 的变化速度是 $x$ 的 6 倍。</p>
+<p><strong>证明</strong>　定义辅助函数：当 $k\neq 0$ 时，$\varphi(k)=\dfrac{f(u+k)-f(u)}{k}$；并规定 $\varphi(0)=f'(u)$。由 $f$ 可导知 $\varphi$ 在 $0$ 处连续。令 $k=g(x+\Delta x)-g(x)$，则</p>
+$$\frac{h(x+\Delta x)-h(x)}{\Delta x}=\varphi(k)\cdot\frac{g(x+\Delta x)-g(x)}{\Delta x}.$$
+<p>该式在 $k=0$ 时同样成立（两边都为零）。当 $\Delta x\to 0$ 时，$k\to 0$，右边趋于 $f'(u)\,g'(x)$。$\blacksquare$</p>
+<p><strong>例题</strong>　求 $h(x)=(3x^2+1)^5$ 的导数。</p>
+<li>分层：外层 $f(u)=u^5$，内层 $u=g(x)=3x^2+1$。</li>
+<li>分别求导：$f'(u)=5u^4$，$g'(x)=6x$。</li>
+<li>相乘并代回：$h'(x)=5(3x^2+1)^4\cdot 6x=30x(3x^2+1)^4$。</li>
+<p>常见错误是漏掉内层导数 $6x$。</p>
+<p><strong>解题应用：相关变化率</strong>　向球形气球充气，体积以 $100\ \text{cm}^3/\text{s}$ 的速率增加。当半径为 $5\ \text{cm}$ 时，半径增长有多快？</p>
+<p><em>建立关系</em>：$V=\frac{4}{3}\pi r^3$，其中 $V$ 与 $r$ 都是时间 $t$ 的函数。</p>
+<p><em>对 $t$ 求导</em>：由链式法则，</p>
+$$\frac{dV}{dt}=\frac{dV}{dr}\cdot\frac{dr}{dt}=4\pi r^2\frac{dr}{dt}.$$
+<p><em>代入求解</em>：$100=4\pi(5)^2\dfrac{dr}{dt}$，故 $\dfrac{dr}{dt}=\dfrac{1}{\pi}\approx 0.32\ \text{cm/s}$。</p>
+<p>注意应当<strong>先求导，后代值</strong>。若先令 $r=5$，体积就成了常数，变化率信息随之丢失。</p>
+<p><strong>自测</strong>　求 $y=\sin\big(e^{2x}\big)$ 的导数。提示：共有三层，由外向内逐层相乘。答案：$y'=2e^{2x}\cos\big(e^{2x}\big)$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

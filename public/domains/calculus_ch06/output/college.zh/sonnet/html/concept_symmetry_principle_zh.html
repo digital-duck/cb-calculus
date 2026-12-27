@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symmetry Principle | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="symmetry-principle">Symmetry Principle</h2>
+<p><strong>定义（对称原理）</strong>：若平面区域 $D$（面积 $A>0$ 且有界）关于直线 $L$ 对称，则 $D$ 的形心 $(\bar{x},\bar{y})$ 位于 $L$ 上。</p>
+<p>这里的形心定义为</p>
+$$\bar{x}=\frac{1}{A}\iint_D x\,dA,\qquad \bar{y}=\frac{1}{A}\iint_D y\,dA$$
+<p><strong>证明</strong>：适当选取坐标系，使 $L$ 成为 $y$ 轴。对称性意味着 $(x,y)\in D$ 当且仅当 $(-x,y)\in D$。令 $I=\iint_D x\,dA$，作代换 $x=-u$。该反射将 $D$ 映到自身，且雅可比行列式的绝对值为 $1$，因此</p>
+$$I=\iint_D (-u)\,dA=-I$$
+<p>于是 $I=0$，即 $\bar{x}=0$，形心落在对称轴上。$\qquad\blacksquare$</p>
+<p>直观地说，对称轴一侧的每一小块面积，在另一侧都有一个等距的“镜像”，两者的力矩恰好抵消。</p>
+<p><strong>推论</strong>：若区域有两条相交的对称轴，则形心就是它们的交点。因此，圆的形心是圆心，矩形的形心是对角线交点。</p>
+<h3 id="例题">例题</h3>
+<p>求由 $y=4-x^2$ 与 $x$ 轴围成区域的形心。</p>
+<p><strong>第一步：找对称性。</strong> 函数 $4-x^2$ 是偶函数，区域关于 $y$ 轴对称，故 $\bar{x}=0$，无需积分。</p>
+<p><strong>第二步：求面积。</strong></p>
+$$A=\int_{-2}^{2}(4-x^2)\,dx=\frac{32}{3}$$
+<p><strong>第三步：求 $\bar{y}$。</strong></p>
+$$\bar{y}=\frac{1}{A}\int_{-2}^{2}\frac{1}{2}(4-x^2)^2\,dx=\frac{3}{32}\cdot\frac{256}{15}=\frac{8}{5}$$
+<p>所以形心为 $\left(0,\dfrac{8}{5}\right)$。</p>
+<h3 id="解题应用-组合图形">解题应用：组合图形</h3>
+<p>从正方形 $[0,2]\times[0,2]$ 中挖去右上角的小正方形 $[1,2]\times[1,2]$，得到一个 L 形区域。求其形心。</p>
+<p><strong>分析</strong>：该区域关于直线 $y=x$ 对称，所以 $\bar{x}=\bar{y}$，只需计算一个坐标。</p>
+<p><strong>计算</strong>：用“大减小”的方法。大正方形面积为 $4$，形心横坐标为 $1$；小正方形面积为 $1$，形心横坐标为 $\frac{3}{2}$。因此</p>
+$$\bar{x}=\frac{4(1)-1\left(\frac{3}{2}\right)}{4-1}=\frac{5}{6}$$
+<p>形心为 $\left(\dfrac{5}{6},\dfrac{5}{6}\right)$。</p>
+<p><strong>解题策略</strong>：计算形心前，先检查对称性。注意对称轴只确定形心在哪条直线上；若只有一条对称轴，沿该直线的位置仍须另行计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

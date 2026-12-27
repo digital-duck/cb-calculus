@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End Behavior | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="end-behavior">End Behavior</h2>
+<p><strong>定义。</strong> 函数的<strong>末端行为</strong>（end behavior）是指当 $x\to+\infty$ 或 $x\to-\infty$ 时 $f(x)$ 的变化趋势。</p>
+<p><strong>定理（首项判别法）。</strong> 设 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0$，其中 $n\ge 1$ 且 $a_n\ne 0$，则 $f$ 的末端行为与首项 $a_nx^n$ 相同。</p>
+<p><strong>证明。</strong> 当 $x\ne 0$ 时，提出 $x^n$：</p>
+$$f(x)=a_nx^n\left(1+\frac{a_{n-1}}{a_nx}+\cdots+\frac{a_0}{a_nx^n}\right)$$
+<p>当 $|x|\to\infty$ 时，括号内除 $1$ 以外的各项都趋于 $0$，所以整个括号趋于 $1$。$\qquad\blacksquare$</p>
+<p>因此只需看次数 $n$ 的奇偶和首项系数 $a_n$ 的符号：</p>
+<p>| 次数与系数 | $x\to-\infty$ | $x\to+\infty$ | |---|---|---| | $n$ 为偶数，$a_n>0$ | $+\infty$ | $+\infty$ | | $n$ 为偶数，$a_n<0$ | $-\infty$ | $-\infty$ | | $n$ 为奇数，$a_n>0$ | $-\infty$ | $+\infty$ | | $n$ 为奇数，$a_n<0$ | $+\infty$ | $-\infty$ |</p>
+<p><strong>例题。</strong> 判断 $f(x)=-2x^4+50x^3+7$ 的末端行为。</p>
+<p>首项为 $-2x^4$，次数为偶数，系数为负，所以当 $x\to\pm\infty$ 时，$f(x)\to-\infty$。</p>
+<p>注意：$f(10)=30007>0$，似乎与结论矛盾；但 $f(100)=-149999993<0$。末端行为描述的是 $|x|$ <strong>足够大</strong>时的趋势，不能凭几个较小的函数值来推断。</p>
+<p><strong>解题应用。</strong> 证明方程 $g(x)=(3-x)(2x+1)^2(x^2+1)=0$ 至少有一个实根，并且不能通过“看常数项”来判断图像两端。</p>
+<li><strong>求首项。</strong> 不必完全展开，只需将各因式的首项相乘：</li>
+$$(-x)(2x)^2(x^2)=-4x^5$$
+<li><strong>判断两端。</strong> 次数为 $5$（奇数），系数为负，故</li>
+$$\lim_{x\to-\infty}g(x)=+\infty,\qquad \lim_{x\to+\infty}g(x)=-\infty$$
+<li><strong>得出结论。</strong> $g$ 在某个很靠左的点取正值，在某个很靠右的点取负值。多项式处处连续，由介值定理，两点之间必有 $c$ 使 $g(c)=0$。</li>
+<p>同样的推理说明：<strong>任何奇数次实系数多项式都至少有一个实根。</strong> 偶数次多项式则没有这个保证，例如 $x^2+1=0$ 就没有实根。</p>
+<p><strong>练习思路。</strong> 若某多项式图像左端下降、右端上升，则它的次数必为奇数，且首项系数为正。反向使用判别表，可以快速排除与图像不符的解析式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

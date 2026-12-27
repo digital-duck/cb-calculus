@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Density | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-density">Linear Density</h2>
+<p><strong>定义</strong></p>
+<p>设一根细杆沿 $x$ 轴放置，占据区间 $[0, L]$。记 $m(x)$ 为从左端到位置 $x$ 这一段的质量。<strong>线密度</strong>是单位长度上的质量，在某一点处定义为极限：</p>
+$$\lambda(x)=\lim_{\Delta x\to 0}\frac{m(x+\Delta x)-m(x)}{\Delta x}=\frac{dm}{dx}$$
+<p>其单位是 $\text{kg/m}$。若杆是均匀的，$\lambda$ 为常数，且 $\lambda=M/L$。若杆不均匀，$M/L$ 只表示<strong>平均</strong>线密度。</p>
+<p>反过来，由 $dm=\lambda(x)\,dx$ 对小段质量求和（积分），可得区间 $[a,b]$ 上的质量：</p>
+$$m_{ab}=\int_a^b \lambda(x)\,dx$$
+<p>质心位置则是以质量为权重的平均位置：</p>
+$$\bar{x}=\frac{1}{M}\int_0^L x\,\lambda(x)\,dx$$
+<p><strong>例题</strong></p>
+<p>一根长 $2\ \text{m}$ 的杆，线密度为 $\lambda(x)=3+2x$（$x$ 以米计，$\lambda$ 以 $\text{kg/m}$ 计）。求总质量和质心。</p>
+<p>总质量：</p>
+$$M=\int_0^2(3+2x)\,dx=\left[3x+x^2\right]_0^2=10\ \text{kg}$$
+<p>质心：</p>
+$$\bar{x}=\frac{1}{10}\int_0^2(3x+2x^2)\,dx=\frac{1}{10}\left(6+\frac{16}{3}\right)=\frac{17}{15}\approx 1.13\ \text{m}$$
+<p>检验：杆的右端更重，所以质心应位于中点 $x=1$ 的右侧，结果合理。</p>
+<p><strong>解题应用：在何处切割可使两段质量相等？</strong></p>
+<p>设切点为 $c$。解题思路是让左段质量等于总质量的一半：</p>
+$$\int_0^c(3+2x)\,dx=5\quad\Longrightarrow\quad c^2+3c-5=0$$
+<p>取正根：</p>
+$$c=\frac{-3+\sqrt{29}}{2}\approx 1.19\ \text{m}$$
+<p>注意，$c\neq\bar{x}$。“平分质量的点”只关心两侧各有多少质量，而质心还考虑质量离该点有多远。两者一般不重合，这是常见的易错点。</p>
+<p><strong>通用步骤</strong></p>
+<li>选定坐标原点和方向。</li>
+<li>写出 $dm=\lambda(x)\,dx$。</li>
+<li>根据所求量确定积分式和积分限。</li>
+<li>检查单位，并用直觉判断结果是否合理。</li>
+<p>这一方法同样适用于线电荷密度：只需把质量换成电荷，即可计算带电细杆的总电量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

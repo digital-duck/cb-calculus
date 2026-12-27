@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substitution Definite Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="substitution-definite-integrals">Substitution Definite Integrals</h2>
+<p><strong>定义</strong> 设 $u=g(x)$ 在 $[a,b]$ 上有连续导数，$f$ 在 $g$ 的值域上连续，则</p>
+$$\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du$$
+<p>关键在于：换变量时，<strong>积分限必须同时换成 $u$ 的值</strong>。换限之后直接在 $u$ 上求值，无需再代回 $x$。</p>
+<p><strong>为什么成立</strong> 设 $F'=f$。由链式法则，$\dfrac{d}{dx}F(g(x))=f(g(x))\,g'(x)$。再由微积分基本定理，左边等于 $F(g(b))-F(g(a))$，这正是右边的积分。</p>
+<p><strong>例题</strong> 计算 $\displaystyle\int_0^2 x\sqrt{x^2+1}\,dx$。</p>
+<li>令 $u=x^2+1$，则 $du=2x\,dx$，即 $x\,dx=\tfrac12 du$。</li>
+<li>换限：$x=0\Rightarrow u=1$；$x=2\Rightarrow u=5$。</li>
+<li>计算：</li>
+$$\frac12\int_1^5 u^{1/2}\,du=\frac12\cdot\frac23 u^{3/2}\Big|_1^5=\frac{5\sqrt5-1}{3}\approx 3.39$$
+<pre class="mermaid">flowchart LR
+    A["选取 u = g(x)"] --> B["求 du = g'(x)dx"]
+    B --> C["换限：a, b 变为 g(a), g(b)"]
+    C --> D["改写为只含 u 的积分"]
+    D --> E["直接代入新上下限"]</pre>
+<p><em>定积分换元的步骤：换元与换限同步完成。</em></p>
+<p><strong>解题应用</strong></p>
+<p><strong>情形一：新下限大于上限。</strong> 计算 $\displaystyle\int_0^{\pi/2}\cos^3x\,\sin x\,dx$。令 $u=\cos x$，$du=-\sin x\,dx$，积分限由 $0,\ \pi/2$ 变为 $1,\ 0$：</p>
+$$-\int_1^0 u^3\,du=\int_0^1 u^3\,du=\frac14$$
+<p>保持积分限的对应顺序，再用负号交换上下限，不要凭直觉把小数放在下面。</p>
+<p><strong>情形二：实际问题。</strong> 某水箱的进水速率为 $r(t)=\dfrac{6t}{t^2+1}$（升/分钟），求前 3 分钟的进水量。令 $u=t^2+1$，$du=2t\,dt$，积分限变为 $1$ 到 $10$：</p>
+$$V=\int_0^3 \frac{6t}{t^2+1}\,dt=3\int_1^{10}\frac{du}{u}=3\ln 10\approx 6.91\text{ 升}$$
+<p><strong>常见错误与检查</strong></p>
+<li>写成 $\int_0^2 u^{1/2}\,du$：变量换了，限却没换。</li>
+<li>被积式中同时残留 $x$ 和 $u$：须先利用 $u=g(x)$ 把 $x$ 全部消去。</li>
+<li>忽略连续性条件：若被积函数在区间内无界，不能直接套用公式。</li>
+<p><strong>练习</strong> 计算 $\displaystyle\int_1^e \frac{(\ln x)^2}{x}\,dx$。（提示：令 $u=\ln x$，新积分限为 $0$ 到 $1$，答案为 $\tfrac13$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

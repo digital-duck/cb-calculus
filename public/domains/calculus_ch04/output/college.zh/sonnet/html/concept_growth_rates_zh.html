@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Rates | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="growth-rates">Growth Rates</h2>
+<h3 id="定义">定义</h3>
+<p>设 $f(x)$ 与 $g(x)$ 在 $x$ 充分大时为正，且当 $x\to\infty$ 时都趋于无穷。比较它们的<strong>增长率</strong>，就是考察极限</p>
+$$L=\lim_{x\to\infty}\frac{f(x)}{g(x)}$$
+<li>$L=0$：$f$ 比 $g$ 增长得慢，记作 $f\ll g$。</li>
+<li>$L=\infty$：$f$ 比 $g$ 增长得快，即 $g\ll f$。</li>
+<li>$0<L<\infty$：两者<strong>同阶</strong>。</li>
+<p>这类极限是 $\frac{\infty}{\infty}$ 型未定式。若 $f,g$ 可导，且 $\lim f'/g'$ 存在或为无穷，则由<strong>洛必达法则</strong>，$L=\lim f'/g'$。</p>
+<h3 id="基本定理">基本定理</h3>
+<p>对任意 $p>0$、$a>1$，有 $\ln x\ll x^p\ll a^x$。</p>
+<p><strong>证明</strong>：首先，</p>
+$$\lim_{x\to\infty}\frac{\ln x}{x^p}=\lim_{x\to\infty}\frac{1/x}{px^{p-1}}=\lim_{x\to\infty}\frac{1}{px^p}=0$$
+<p>其次，取整数 $n\ge p$，对 $x^p/a^x$ 反复使用洛必达法则（只要分子仍趋于无穷就继续），至多 $n$ 次后分子不再趋于无穷，而分母 $(\ln a)^k a^x$ 仍趋于无穷，故极限为 $0$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>比较 $(\ln x)^2$ 与 $\sqrt{x}$。</p>
+$$\lim_{x\to\infty}\frac{(\ln x)^2}{x^{1/2}}=\lim_{x\to\infty}\frac{2\ln x/x}{\frac12x^{-1/2}}=\lim_{x\to\infty}\frac{4\ln x}{x^{1/2}}$$
+<p>仍是 $\frac{\infty}{\infty}$ 型，再用一次：</p>
+$$=\lim_{x\to\infty}\frac{4/x}{\frac12x^{-1/2}}=\lim_{x\to\infty}\frac{8}{\sqrt{x}}=0$$
+<p>所以 $(\ln x)^2\ll\sqrt{x}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：将三个算法的运行时间 $x^{1.1}$、$1.01^x$、$x\ln x$ 按增长率从慢到快排列。</p>
+<p><strong>解</strong>：$\dfrac{x\ln x}{x^{1.1}}=\dfrac{\ln x}{x^{0.1}}\to0$；由基本定理，$x^{1.1}\ll1.01^x$。因此</p>
+$$x\ln x\ll x^{1.1}\ll 1.01^x$$
+<p><strong>注意</strong>：增长率只描述 $x\to\infty$ 时的最终行为。例如，要到 $x$ 约为 $3.4\times10^{15}$ 之后，$x^{1.1}$ 才会超过 $x\ln x$ 并一直保持领先。实际选择算法时，还须考虑输入规模。</p>
+<p><strong>陷阱</strong>：比较 $\sqrt{x^2+1}$ 与 $x$ 时，连续使用两次洛必达法则会回到原式。应改用代数化简：</p>
+$$\frac{\sqrt{x^2+1}}{x}=\sqrt{1+\frac{1}{x^2}}\to1$$
+<p>故两者同阶。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

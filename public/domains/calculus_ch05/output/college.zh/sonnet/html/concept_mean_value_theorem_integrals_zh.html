@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mean Value Theorem Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mean-value-theorem-integrals">Mean Value Theorem Integrals</h2>
+<p><strong>积分中值定理</strong>指出：连续函数在闭区间上一定能在某一点取到它自己的平均值。</p>
+<h3 id="定义与定理">定义与定理</h3>
+<p>函数 $f$ 在 $[a,b]$ 上的<strong>平均值</strong>定义为</p>
+$$f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx$$
+<p><strong>定理</strong>：若 $f$ 在 $[a,b]$ 上连续，则存在 $c\in[a,b]$，使得</p>
+$$\int_a^b f(x)\,dx=f(c)\,(b-a)$$
+<p>几何意义：当 $f\ge 0$ 时，曲线下的面积等于一个底为 $b-a$、高为 $f(c)$ 的矩形面积。</p>
+<p><strong>证明</strong>：由最值定理，$f$ 在 $[a,b]$ 上取得最小值 $m$ 和最大值 $M$。对 $m\le f(x)\le M$ 积分，得</p>
+$$m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)$$
+<p>两边除以 $b-a>0$，可知 $m\le f_{\text{avg}}\le M$。再由介值定理，连续函数能取到 $m$ 与 $M$ 之间的每一个值，故存在 $c$ 使 $f(c)=f_{\text{avg}}$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>求 $f(x)=x^2$ 在 $[0,3]$ 上满足定理的点 $c$。</p>
+<li>计算平均值：$f_{\text{avg}}=\dfrac13\displaystyle\int_0^3 x^2\,dx=\dfrac13\cdot 9=3$</li>
+<li>解方程 $f(c)=3$：$c^2=3$，得 $c=\pm\sqrt3$</li>
+<li>只保留区间内的解：$c=\sqrt3\approx1.73$</li>
+<p>注意 $c$ 并不是区间中点 $1.5$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：平均速度。</strong> 某车速度为 $v(t)=3t^2+2t$（米/秒），$0\le t\le4$。哪一时刻的瞬时速度等于全程平均速度？</p>
+$$v_{\text{avg}}=\frac14\int_0^4(3t^2+2t)\,dt=\frac{80}{4}=20$$
+<p>解 $3c^2+2c=20$，取正根得 $c=\dfrac{-1+\sqrt{61}}{3}\approx2.27$ 秒。</p>
+<p><strong>应用二：证明零点存在。</strong> 若 $f$ 在 $[a,b]$ 上连续且 $\int_a^b f(x)\,dx=0$，则由定理知存在 $c$ 使 $f(c)=0/(b-a)=0$。无需知道 $f$ 的表达式，就能断定它有零点。</p>
+<p><strong>易错点：连续性不可省略。</strong> 设 $f$ 在 $[0,1)$ 上等于 $0$，在 $[1,2]$ 上等于 $1$。它的平均值为 $\tfrac12$，但 $f$ 从不取这个值。解题时应先验证连续性，再使用定理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

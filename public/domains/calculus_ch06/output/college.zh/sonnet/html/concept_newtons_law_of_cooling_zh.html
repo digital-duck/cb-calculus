@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Law Of Cooling | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="牛顿冷却定律">牛顿冷却定律</h2>
+<p><strong>定义</strong>：物体温度的变化率，与它和环境温度之差成正比。设物体在时刻 $t$ 的温度为 $T(t)$，环境温度 $T_a$ 恒定，则</p>
+$$\frac{dT}{dt}=-k\,(T-T_a),\qquad k>0$$
+<p>负号表示温差总在缩小：热物体降温，冷物体升温。常数 $k$ 取决于表面积、热容量和散热条件。</p>
+<p><strong>求解</strong>：令温差 $u=T-T_a$，则 $\dfrac{du}{dt}=-ku$。分离变量并积分得 $u(t)=u(0)e^{-kt}$，即</p>
+$$T(t)=T_a+(T_0-T_a)\,e^{-kt}$$
+<p>其中 $T_0=T(0)$。可见<strong>呈指数衰减的是温差，而不是温度本身</strong>。该模型假设物体内部温度大致均匀，且 $k$ 不随时间改变；当温差很大或辐射显著时，误差会增大。</p>
+<h3 id="例题">例题</h3>
+<p>一杯 $90^\circ\text{C}$ 的咖啡放在 $20^\circ\text{C}$ 的房间里，5 分钟后降到 $70^\circ\text{C}$。何时降到 $40^\circ\text{C}$？</p>
+<li>温差从 $70$ 变为 $50$，故 $50=70e^{-5k}$，解得 $k=\dfrac{\ln 1.4}{5}\approx 0.0673\ \text{min}^{-1}$。</li>
+<li>目标温差为 $20$，故 $20=70e^{-kt}$。</li>
+<li>解得 $t=\dfrac{\ln 3.5}{k}\approx 18.6$ 分钟（从最初时刻算起）。</li>
+<h3 id="解题应用-推断时间">解题应用：推断时间</h3>
+<p>室温 $20^\circ\text{C}$ 下，某遗体被发现时体温为 $30^\circ\text{C}$，1 小时后为 $28^\circ\text{C}$。假设死亡时体温为 $37^\circ\text{C}$，估计死亡发生在发现前多久。</p>
+<p><strong>先求 $k$</strong>：温差由 $10$ 降到 $8$，故 $k=\ln 1.25\approx 0.223\ \text{h}^{-1}$。</p>
+<p><strong>再倒推时间</strong>：设发现前 $\tau$ 小时死亡，则 $10=17e^{-k\tau}$，所以</p>
+$$\tau=\frac{\ln 1.7}{k}\approx 2.38\ \text{小时}$$
+<p>即约 2 小时 23 分钟。实际法医鉴定还须考虑衣物、体重和环境变化，此结果只是理想模型下的估计。</p>
+<p><strong>解题要点</strong>：先把温度换成温差，再利用“相等时间间隔内，温差按相同比例缩小”。若 $T_a$ 未知，可取等时间间隔的三个读数 $T_1,T_2,T_3$，由 $(T_2-T_a)^2=(T_1-T_a)(T_3-T_a)$ 解出环境温度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

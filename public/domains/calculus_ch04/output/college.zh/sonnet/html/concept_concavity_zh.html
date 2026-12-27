@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concavity | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="concavity-凹凸性">Concavity（凹凸性）</h2>
+<p><strong>定义</strong>　设 $f$ 在区间 $I$ 上可导。若 $f'$ 在 $I$ 上单调递增，则称图像<strong>上凹</strong>（开口向上，形如 $\cup$）；若 $f'$ 单调递减，则称图像<strong>下凹</strong>（形如 $\cap$）。凹凸性描述的是斜率如何变化，而不是函数本身的增减。注意：部分中文教材对“凹”“凸”的命名习惯不同，本节一律使用“上凹”“下凹”。</p>
+<p><strong>定理（二阶导数判别法）</strong>　若在 $I$ 上 $f''(x)>0$，则 $f$ 上凹；若 $f''(x)<0$，则 $f$ 下凹。</p>
+<p><strong>证明</strong>　$f''=(f')'$。由中值定理，对任意 $a<b$，存在 $c\in(a,b)$ 使</p>
+$$f'(b)-f'(a)=f''(c)(b-a).$$
+<p>当 $f''>0$ 时右端为正，故 $f'$ 递增；$f''<0$ 的情形同理。$\qquad\blacksquare$</p>
+<p>凹凸性发生改变的点称为<strong>拐点</strong>。$f''(c)=0$ 并不足以保证 $c$ 处是拐点：例如 $f(x)=x^4$ 满足 $f''(0)=0$，但 $f''$ 在 $0$ 两侧均为正。必须检查 $f''$ 是否<strong>变号</strong>。</p>
+<p><strong>例题</strong>　分析 $f(x)=x^3-6x^2+9x+1$ 的凹凸性。</p>
+<li>求导：$f'(x)=3x^2-12x+9$，$f''(x)=6x-12$。</li>
+<li>令 $f''(x)=0$，得 $x=2$。</li>
+<li>判号：当 $x<2$ 时 $f''<0$，图像下凹；当 $x>2$ 时 $f''>0$，图像上凹。</li>
+<li>$f''$ 在 $x=2$ 处变号，且 $f(2)=3$，故拐点为 $(2,3)$。</li>
+<p><strong>解题应用：收益递减点</strong>　某公司投入广告费 $x$（万元）后，销售额模型为</p>
+$$S(x)=-x^3+12x^2,\quad 0\le x\le 8.$$
+<p>问：从何时起，追加广告的效果开始减弱？</p>
+<p><strong>分析</strong>　“效果”指边际销售额 $S'(x)=-3x^2+24x$。题目问的是 $S'$ 何时由增转减，即求 $S$ 的拐点。</p>
+<p><strong>求解</strong>　$S''(x)=-6x+24$。当 $0<x<4$ 时 $S''>0$；当 $4<x<8$ 时 $S''<0$。因此拐点在 $x=4$，此处边际销售额达到最大值 $S'(4)=48$。</p>
+<p><strong>结论</strong>　投入超过 $4$ 万元后，销售额仍在增长（$S'>0$），但每多投一元带来的增量越来越小。“仍在增加”与“增加得越来越慢”是两回事：前者看 $f'$ 的符号，后者看 $f''$ 的符号。</p>
+<p><strong>自测</strong>　求 $g(x)=xe^{-x}$ 的拐点。（提示：$g''(x)=(x-2)e^{-x}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

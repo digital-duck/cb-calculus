@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theorem Of Pappus | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="theorem-of-pappus">Theorem Of Pappus</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>帕普斯定理</strong>（体积形式）：设平面区域 $D$ 的面积为 $A$，直线 $L$ 与 $D$ 位于同一平面，且不穿过 $D$ 的内部（可以接触边界）。将 $D$ 绕 $L$ 旋转一周，所得旋转体的体积为</p>
+$$V = A\cdot 2\pi\bar r$$
+<p>其中 $\bar r$ 是 $D$ 的<strong>形心</strong>到 $L$ 的距离，$2\pi\bar r$ 是形心走过的路程。</p>
+<p><strong>证明</strong>：取 $L$ 为 $y$ 轴，$D$ 位于 $x\ge 0$ 一侧。面积微元 $dA$ 旋转后形成细圆环，体积为 $dV=2\pi x\,dA$。由形心定义 $\bar x=\frac1A\iint_D x\,dA$，得</p>
+$$V=\iint_D 2\pi x\,dA = 2\pi\bar x A \qquad \blacksquare$$
+<p>直观地说，离轴远的部分扫过的路程长，离轴近的部分路程短，而形心恰好给出了按面积加权的平均值。</p>
+<pre class="mermaid">flowchart LR
+    A["面积 A"] --> D["体积公式"]
+    B["形心到轴的距离 r"] --> C["形心路程 2πr"]
+    C --> D
+    D --> E["已知任意两个量，可求第三个"]</pre>
+<p><em>图：帕普斯定理中面积、形心距离与体积的关系。</em></p>
+<h3 id="例题-圆环体">例题：圆环体</h3>
+<p>半径为 $a$ 的圆盘，圆心到旋转轴的距离为 $R$（$R\ge a$），求旋转所得圆环体的体积。</p>
+<p><strong>解</strong>：面积 $A=\pi a^2$。由对称性，形心就是圆心，故 $\bar r=R$。因此</p>
+$$V=\pi a^2\cdot 2\pi R = 2\pi^2a^2R$$
+<p>无需计算任何积分。</p>
+<h3 id="解题应用-反求形心-再求新体积">解题应用：反求形心，再求新体积</h3>
+<p><strong>问题</strong>：半径为 $a$ 的上半圆盘以直径为底边，位于 $x$ 轴上。(1) 求其形心高度 $\bar y$；(2) 求它绕直线 $y=-a$ 旋转所得的体积。</p>
+<p><strong>(1)</strong> 半圆盘绕 $x$ 轴旋转得到球体，两边都是已知量：</p>
+$$\frac43\pi a^3=\frac{\pi a^2}{2}\cdot 2\pi\bar y \;\Longrightarrow\; \bar y=\frac{4a}{3\pi}$$
+<p><strong>(2)</strong> 形心到新轴的距离为 $a+\bar y$，所以</p>
+$$V=\frac{\pi a^2}{2}\cdot 2\pi\left(a+\frac{4a}{3\pi}\right)=\pi^2a^3+\frac43\pi a^3$$
+<h3 id="解题要点">解题要点</h3>
+<li>先确认旋转轴没有穿过区域内部。</li>
+<li>$\bar r$ 必须是形心到旋转轴的<strong>垂直距离</strong>，换轴后要重新计算。</li>
+<li>优先利用对称性确定形心。</li>
+<li>若形心未知而体积易求，就反向使用定理。</li>
+<p><strong>自测</strong>：直角边长为 $b$、$h$ 的直角三角形绕长为 $h$ 的直角边旋转。已知形心到该边的距离为 $b/3$，请验证结果等于圆锥体积 $\frac13\pi b^2h$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

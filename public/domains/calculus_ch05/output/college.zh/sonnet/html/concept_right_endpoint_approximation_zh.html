@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Right Endpoint Approximation | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="right-endpoint-approximation">Right Endpoint Approximation</h2>
+<p><strong>右端点近似</strong>用一组矩形的面积之和来估计曲线下的面积。设 $f$ 在 $[a,b]$ 上连续，将区间 $n$ 等分，则</p>
+$$\Delta x=\frac{b-a}{n},\qquad x_i=a+i\,\Delta x,\qquad R_n=\sum_{i=1}^{n} f(x_i)\,\Delta x$$
+<p>第 $i$ 个矩形的宽为 $\Delta x$，高取该子区间<strong>右端点</strong>的函数值 $f(x_i)$。若 $f(x_i)<0$，该项为负，因此 $R_n$ 估计的是<strong>有向面积</strong>。当 $n\to\infty$ 时，$R_n\to\int_a^b f(x)\,dx$。</p>
+<h3 id="例题">例题</h3>
+<p>估计 $f(x)=x^2$ 在 $[0,2]$ 上的面积，取 $n=4$。</p>
+<p>此时 $\Delta x=0.5$，右端点为 $0.5,\ 1,\ 1.5,\ 2$，所以</p>
+$$R_4=0.5\,(0.25+1+2.25+4)=3.75$$
+<p>精确值为 $\tfrac83\approx 2.667$。由于 $f$ 递增，每个矩形都高出曲线，故结果偏大。</p>
+<p>对一般的 $n$，利用平方和公式：</p>
+$$R_n=\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{2}{n}=\frac{8}{n^3}\sum_{i=1}^{n}i^2=\frac{4(n+1)(2n+1)}{3n^2}\;\longrightarrow\;\frac83$$
+<h3 id="误差界">误差界</h3>
+<p><strong>定理</strong>：若 $f$ 在 $[a,b]$ 上单调递增，$A$ 为定积分值，$L_n$ 为左端点近似，则</p>
+$$L_n\le A\le R_n,\qquad R_n-A\le \big[f(b)-f(a)\big]\Delta x$$
+<p><strong>证明</strong>：在每个子区间上 $f(x_{i-1})\le f(x)\le f(x_i)$，逐段积分再求和即得第一式。于是 $R_n-A\le R_n-L_n$，而两个和式相减后中间项全部抵消，只剩 $[f(b)-f(a)]\Delta x$。$\qquad\blacksquare$</p>
+<p>若 $f$ 递减，不等号方向相反，$R_n$ 偏小。若 $f$ 不单调，则不能仅凭端点判断偏大还是偏小。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（确定分割数）</strong>：对上述 $x^2$，要保证误差不超过 $0.01$，$n$ 应取多大？</p>
+<p>由误差界得 $(4-0)\cdot\dfrac{2}{n}\le 0.01$，所以取 $n\ge 800$ 即可。</p>
+<p><strong>问题二（实测数据）</strong>：一辆车持续加速，速度记录如下：</p>
+<p>| $t$（秒） | 0 | 2 | 4 | 6 | |---|---|---|---|---| | $v$（米/秒） | 0 | 5 | 9 | 12 |</p>
+<p>右端点近似为 $R_3=2(5+9+12)=52$ 米，左端点近似为 $L_3=2(0+5+9)=28$ 米。因为速度递增，实际路程必在 $28$ 米与 $52$ 米之间。即使不知道 $v(t)$ 的公式，也能给出可靠的范围。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

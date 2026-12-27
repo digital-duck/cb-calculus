@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Rule For Composition | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="复合函数的幂法则">复合函数的幂法则</h2>
+<p><strong>定义</strong>：设 $g$ 在 $x$ 处可导，$n$ 为实数，且 $h(x)=[g(x)]^n$ 及下式右端在所讨论的范围内有意义，则</p>
+$$h'(x)=n\,[g(x)]^{n-1}\,g'(x)$$
+<p>口诀是“外层按幂法则求导，再乘以内层的导数”。</p>
+<p><strong>推导</strong>：令 $u=g(x)$，则 $h=u^n$。由链式法则，</p>
+$$\frac{dh}{dx}=\frac{dh}{du}\cdot\frac{du}{dx}=nu^{n-1}\cdot g'(x)$$
+<p>代回 $u=g(x)$ 即得结论。因子 $g'(x)$ 反映了内层函数相对于 $x$ 的变化率。当 $g(x)=x$ 时，$g'(x)=1$，公式退化为普通幂法则。</p>
+<p><strong>例题</strong>：求 $h(x)=(3x^2+1)^5$ 的导数。</p>
+<li>识别结构：内层 $g(x)=3x^2+1$，指数 $n=5$。</li>
+<li>求内层导数：$g'(x)=6x$。</li>
+<li>套用公式：</li>
+$$h'(x)=5(3x^2+1)^4\cdot 6x=30x(3x^2+1)^4$$
+<p>最常见的错误是漏掉 $6x$，只写成 $5(3x^2+1)^4$。</p>
+<p><strong>解题应用一：切线方程</strong></p>
+<p>求半圆 $f(x)=\sqrt{25-x^2}$ 在 $x=3$ 处的切线。</p>
+<p>先改写为 $f(x)=(25-x^2)^{1/2}$，于是当 $|x|<5$ 时，</p>
+$$f'(x)=\frac12(25-x^2)^{-1/2}(-2x)=\frac{-x}{\sqrt{25-x^2}}$$
+<p>因此 $f(3)=4$，$f'(3)=-\dfrac34$，切线为</p>
+$$y-4=-\frac34(x-3)$$
+<p>可以用几何检验：半径的斜率为 $\dfrac43$，与切线斜率之积为 $-1$，两者确实垂直。</p>
+<p><strong>解题应用二：求最大值</strong></p>
+<p>求 $p(x)=\dfrac{1}{(x^2-4x+5)^3}$ 的最大值。</p>
+<p>不必使用商法则，改写为 $p(x)=(x^2-4x+5)^{-3}$，得</p>
+$$p'(x)=-3(x^2-4x+5)^{-4}(2x-4)$$
+<p>由于 $x^2-4x+5=(x-2)^2+1>0$，导数的符号只取决于 $-(2x-4)$：当 $x<2$ 时 $p'>0$，当 $x>2$ 时 $p'<0$。故最大值为 $p(2)=1$。</p>
+<p><strong>解题要点</strong>：先把根式和分式改写成幂的形式，再分清内层与外层；求导后保留因式形式，便于判断零点和符号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

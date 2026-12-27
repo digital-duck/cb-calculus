@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catenary | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="catenary">Catenary</h2>
+<p><strong>悬链线</strong>（catenary）是均匀、柔软、不可伸长的缆索在两端支撑下，仅受自重时形成的曲线：</p>
+$$y=a\cosh\frac{x}{a},\qquad a=\frac{H}{w}$$
+<p>其中 $H$ 是水平张力（处处相同），$w$ 是单位长度的重量，最低点为 $(0,a)$。</p>
+<p><strong>推导</strong>：取最低点到 $x$ 处的一段缆索，弧长为 $s$，该处张力为 $T$，切线倾角为 $\theta$。受力平衡给出</p>
+$$T\cos\theta=H,\quad T\sin\theta=ws\ \Rightarrow\ y'=\frac{s}{a}$$
+<p>两边求导，并利用 $s'=\sqrt{1+y'^2}$：</p>
+$$y''=\frac1a\sqrt{1+y'^2}$$
+<p>由 $y'(0)=0$ 解得 $y'=\sinh(x/a)$，再积分即得上式。由此还可得到弧长 $s=a\sinh(x/a)$ 和张力 $T=wy$。</p>
+<h3 id="例题">例题</h3>
+<p>两支点等高，跨度 $100\,\text{m}$，垂度 $10\,\text{m}$，$w=20\,\text{N/m}$。求缆长和最大张力。</p>
+<p>垂度条件为</p>
+$$a\left(\cosh\frac{50}{a}-1\right)=10$$
+<p>这是超越方程，需用数值方法求解。利用 $\cosh u\approx 1+u^2/2$，得初值 $a\approx125$；迭代后得 $a\approx126.63\,\text{m}$。</p>
+<li>缆长：$L=2a\sinh(50/a)\approx102.62\,\text{m}$</li>
+<li>最大张力（在支点处）：$T_{\max}=w(a+10)\approx2733\,\text{N}$</li>
+<h3 id="解题应用-按强度选垂度">解题应用：按强度选垂度</h3>
+<p>同一跨度和缆索，若要求张力不超过 $2000\,\text{N}$，垂度至少应为多少？</p>
+<p>支点张力须满足 $wa\cosh(50/a)\le 2000$。令 $u=50/a$，临界条件化为</p>
+$$\frac{\cosh u}{u}=2$$
+<p>取较小的根（对应较平缓的缆索），得 $u\approx0.589$，即 $a\approx84.8\,\text{m}$。因此最小垂度为</p>
+$$d=\frac{2000}{20}-a\approx15.2\,\text{m}$$
+<p>可见<strong>增大垂度可以降低张力</strong>。但垂度并非越大越好：缆索过长，自重随之增加。对 $a\cosh(50/a)$ 求极小值，得 $u\tanh u=1$，此时 $T_{\max}$ 的最小值约为 $1509\,\text{N}$。若强度上限低于此值，无论怎样调整垂度都无法满足要求。</p>
+<p><strong>注意</strong>：悬链线不是抛物线。抛物线对应载荷沿<strong>水平方向</strong>均匀分布（如桥面很重的悬索桥），悬链线对应载荷沿<strong>弧长</strong>均匀分布。垂度较小时，两者十分接近。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

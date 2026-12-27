@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass From Density | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-from-density">Mass From Density</h2>
+<p><strong>定义</strong></p>
+<p>如果物体的质量分布不均匀，就不能用"质量 = 密度 × 尺寸"直接计算。做法是把物体切成许多小块，在每一小块上把密度近似看作常数，求和后取极限，于是得到积分。</p>
+<li><strong>一维物体</strong>（细杆、导线）：线密度为 $\rho(x)$（单位 kg/m），位于区间 $[a,b]$。长为 $\Delta x$ 的小段质量约为 $\rho(x_i)\,\Delta x$，因此</li>
+$$m=\lim_{n\to\infty}\sum_{i=1}^{n}\rho(x_i)\,\Delta x=\int_a^b \rho(x)\,dx$$
+<li><strong>二维圆盘</strong>：面密度 $\sigma(r)$（单位 kg/m²）只依赖于到圆心的距离 $r$。此时应切成<strong>同心圆环</strong>，因为同一窄环上的密度几乎相同。把圆环剪开拉直，近似为长 $2\pi r$、宽 $\Delta r$ 的长条，所以半径为 $R$ 的圆盘质量为</li>
+$$m=\int_0^R \sigma(r)\,2\pi r\,dr$$
+<p><strong>例题</strong></p>
+<p>一根长 $2\text{ m}$ 的细杆，距左端 $x$ 米处的线密度为 $\rho(x)=3+2x$（kg/m）。求总质量。</p>
+$$m=\int_0^2 (3+2x)\,dx=\Big[3x+x^2\Big]_0^2=10\text{ kg}$$
+<p>检验：密度从 $3$ 线性增加到 $7$，平均值为 $5$，乘以长度 $2$，结果同样是 $10\text{ kg}$。</p>
+<p><strong>解题应用</strong></p>
+<p>一个半径为 $3\text{ m}$ 的圆盘，面密度为 $\sigma(r)=\dfrac{4}{1+r^2}$（kg/m²）。求：(1) 总质量；(2) 以圆心为中心、包含一半质量的圆的半径 $r_0$。</p>
+<p><strong>(1)</strong> 先求半径 $r$ 以内的质量 $M(r)$。用 $s$ 作积分变量，并令 $u=1+s^2$：</p>
+$$M(r)=\int_0^r \frac{4}{1+s^2}\,2\pi s\,ds=4\pi\ln(1+r^2)$$
+<p>所以总质量为 $M(3)=4\pi\ln 10\approx 28.9\text{ kg}$。</p>
+<p><strong>(2)</strong> 令 $M(r_0)=\tfrac12 M(3)$：</p>
+$$4\pi\ln(1+r_0^2)=2\pi\ln 10\;\Longrightarrow\;1+r_0^2=\sqrt{10}$$
+<p>解得 $r_0=\sqrt{\sqrt{10}-1}\approx 1.47\text{ m}$。注意 $r_0$ 小于半径的一半 $1.5\text{ m}$：虽然外圈面积大得多，但内部密度高，两者共同决定了质量分布。</p>
+<p><strong>解题要点</strong></p>
+<li>根据密度的变化方式选择切片形状：沿长度变化就切小段，沿半径变化就切圆环。</li>
+<li>圆盘积分不要漏掉因子 $2\pi r$。</li>
+<li>用单位检验：(kg/m²)·m·m = kg。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

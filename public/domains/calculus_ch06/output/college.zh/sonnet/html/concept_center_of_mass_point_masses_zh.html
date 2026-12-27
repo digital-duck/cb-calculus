@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Center Of Mass Point Masses | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="center-of-mass-point-masses">Center Of Mass Point Masses</h2>
+<p><strong>定义。</strong> 设有 $n$ 个质点，质量为 $m_i$，位置矢量为 $\mathbf r_i$。系统的<strong>质心</strong>等于总质量矩除以总质量：</p>
+$$\mathbf R=\frac{\sum_{i=1}^{n} m_i\mathbf r_i}{M},\qquad M=\sum_{i=1}^{n} m_i$$
+<p>它是位置的<strong>质量加权平均</strong>，质量越大的质点，对质心的“拉力”越强。计算时可按分量进行：$X=\frac{1}{M}\sum m_ix_i$，$Y$、$Z$ 同理。</p>
+<p><strong>为什么它是平衡点？</strong> 相对于质心的总质量矩恒为零：</p>
+$$\sum m_i(\mathbf r_i-\mathbf R)=\sum m_i\mathbf r_i-M\mathbf R=\mathbf 0$$
+<p>因此在均匀重力场中，支撑在质心处时，重力的合力矩为零。注意，质心处不一定有任何质点。</p>
+<p><strong>例题。</strong> 三个质点：$2\,\text{kg}$ 位于 $(0,0)$，$3\,\text{kg}$ 位于 $(4,0)$，$5\,\text{kg}$ 位于 $(2,6)$，坐标单位为米。求质心。</p>
+<p>总质量 $M=10\,\text{kg}$，于是</p>
+$$X=\frac{2(0)+3(4)+5(2)}{10}=2.2\,\text{m}$$
+$$Y=\frac{2(0)+3(0)+5(6)}{10}=3.0\,\text{m}$$
+<p>质心为 $(2.2,\,3.0)$。它偏向质量最大的质点一侧，结果合理。</p>
+<p><strong>解题应用：反求配重位置。</strong> 在上述系统中再加一个 $5\,\text{kg}$ 的质点，应放在何处，才能使新质心位于 $(3,4)$？</p>
+<p><strong>思路：</strong> 原系统可以等效为位于其质心 $(2.2,\,3.0)$ 的一个 $10\,\text{kg}$ 质点。这就是<strong>分组性质</strong>，它来自求和可以分批进行。设新质点位于 $(x,y)$，则</p>
+$$\frac{10(2.2)+5x}{15}=3,\qquad \frac{10(3.0)+5y}{15}=4$$
+<p>解得 $x=4.6$，$y=6$，即应放在 $(4.6,\,6)$ 处。</p>
+<p><strong>检验：</strong> 新质心到原质心与到新质点的距离之比应等于质量的反比 $5:10$。两段位移分别为 $(0.8,\,1)$ 和 $(1.6,\,2)$，比值恰为 $1:2$。</p>
+<p><strong>解题要点：</strong></p>
+<li>巧选坐标原点，让尽量多的项为零。</li>
+<li>利用对称性：质量分布关于某轴对称时，质心必在该轴上。</li>
+<li>复杂系统先分组，每组用“总质量＋质心”代替。</li>
+<li>若从系统中挖去一部分，可将其视为“负质量”参与计算。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

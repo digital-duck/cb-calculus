@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limits At Infinity | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="limits-at-infinity">Limits At Infinity</h2>
+<p><strong>定义。</strong> 当 $x$ 无限增大时，若 $f(x)$ 可以任意接近某个常数 $L$，就称 $L$ 是 $f$ 在正无穷处的极限，记作 $\lim_{x\to\infty}f(x)=L$。严格地说：</p>
+$$\forall\,\varepsilon>0,\ \exists\,N,\ \text{使得当 } x>N \text{ 时},\ |f(x)-L|<\varepsilon.$$
+<p>把条件 $x>N$ 换成 $x<N$，即得 $\lim_{x\to-\infty}f(x)=L$ 的定义。只要两个方向中有一个成立，直线 $y=L$ 就是曲线的<strong>水平渐近线</strong>。曲线在有限处可以穿过这条线，极限只描述"远处"的行为。</p>
+<p>最常用的基本结论是：对任意 $p>0$，有 $\lim_{x\to\infty}x^{-p}=0$。证明：任给 $\varepsilon>0$，取 $N=\varepsilon^{-1/p}$，则当 $x>N$ 时，$x^{-p}<N^{-p}=\varepsilon$。</p>
+<p>并非所有函数都有这种极限。例如 $\sin x$ 始终在 $-1$ 与 $1$ 之间振荡，极限不存在；$x^2$ 则无界增大，记作 $x^2\to\infty$，它同样不趋于任何实数。</p>
+<p><strong>例题。</strong> 求 $\displaystyle\lim_{x\to\infty}\frac{3x^2-5x+1}{2x^2+7}$。</p>
+<p>直接代入会得到不定式 $\frac{\infty}{\infty}$。分子、分母同除以分母的最高次幂 $x^2$：</p>
+$$\frac{3-\dfrac{5}{x}+\dfrac{1}{x^2}}{2+\dfrac{7}{x^2}}\longrightarrow\frac{3-0+0}{2+0}=\frac32.$$
+<p>因此水平渐近线为 $y=\frac32$。一般地，对有理函数：分子次数较低时极限为 $0$；次数相等时极限为首项系数之比；分子次数较高时不存在有限极限。</p>
+<p><strong>解题应用。</strong> 求 $\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+4x}+x\right)$。</p>
+<p>这是 $\infty-\infty$ 型，先做有理化：</p>
+$$\sqrt{x^2+4x}+x=\frac{4x}{\sqrt{x^2+4x}-x}.$$
+<p>关键陷阱在于 $\sqrt{x^2}=|x|$。当 $x<0$ 时 $|x|=-x$，所以对 $x\le -4$，</p>
+$$\sqrt{x^2+4x}=-x\sqrt{1+\frac4x}.$$
+<p>代入并约去 $x$：</p>
+$$\frac{4x}{-x\left(\sqrt{1+4/x}+1\right)}=\frac{-4}{\sqrt{1+4/x}+1}\longrightarrow -2.$$
+<p><strong>检验：</strong> 取 $x=-100$，原式 $=\sqrt{9600}-100\approx-2.02$，与结果吻合。</p>
+<p><strong>解题步骤小结：</strong> 先判断不定式类型；再通过提取主导项或有理化进行变形；处理 $x\to-\infty$ 时，务必检查根号提出因子的符号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

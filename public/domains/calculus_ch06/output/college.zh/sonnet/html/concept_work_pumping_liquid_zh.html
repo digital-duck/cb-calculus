@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Pumping Liquid | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-pumping-liquid">Work Pumping Liquid</h2>
+<p><strong>抽水做功</strong>：把容器中的液体抽到指定高度所需的最小功。难点在于不同深度的液体要提升的距离不同，不能直接用"力 × 距离"，必须分层计算再积分。</p>
+<h3 id="定义">定义</h3>
+<p>取竖直向上为 $y$ 轴。把液体切成厚度为 $\Delta y$ 的水平薄层，位于高度 $y$ 处的薄层满足：</p>
+<li>体积：$\Delta V \approx A(y)\,\Delta y$，其中 $A(y)$ 为横截面积</li>
+<li>重力：$\Delta F \approx \rho g\,A(y)\,\Delta y$</li>
+<li>提升距离：$D(y)=H-y$，其中 $H$ 为出水口高度</li>
+<p>对所有薄层求和并令 $\Delta y\to 0$，黎曼和即变为定积分：</p>
+$$W=\int_a^b \rho g\,A(y)\,(H-y)\,dy$$
+<p>其中 $a$、$b$ 是<strong>液体</strong>底面和液面的高度。水的密度 $\rho = 1000\ \text{kg/m}^3$，取 $g=9.8\ \text{m/s}^2$。</p>
+<h3 id="例题">例题</h3>
+<p>圆柱形水箱半径 $2$ m、高 $5$ m，装满水。求把水全部抽到箱顶所做的功。</p>
+<p>以箱底为 $y=0$，则 $A(y)=4\pi$，$H=5$：</p>
+$$W=9800\cdot 4\pi\int_0^5 (5-y)\,dy = 39200\pi\cdot\frac{25}{2}=490000\pi\approx 1.54\times10^6\ \text{J}$$
+<p><strong>检验</strong>：水的总重力为 $9800\cdot 20\pi$ N，重心需提升 $2.5$ m，两者相乘同样得 $490000\pi$ J。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>倒置圆锥形水箱（尖端朝下）高 $6$ m，顶部半径 $3$ m，水深 $4$ m。要把水抽到<strong>箱顶上方 $1$ m</strong> 处，需做多少功？</p>
+<p><strong>第一步：建立坐标。</strong> 取锥尖为 $y=0$，出水口高度 $H=7$。</p>
+<p><strong>第二步：求截面积。</strong> 由相似三角形，$\dfrac{r}{y}=\dfrac{3}{6}$，故 $r=\dfrac{y}{2}$，$A(y)=\dfrac{\pi y^2}{4}$。</p>
+<p><strong>第三步：确定积分限。</strong> 水只占据 $0\le y\le 4$。</p>
+<p><strong>第四步：积分。</strong></p>
+$$W=\frac{9800\pi}{4}\int_0^4 y^2(7-y)\,dy=2450\pi\left[\frac{7y^3}{3}-\frac{y^4}{4}\right]_0^4=\frac{627200\pi}{3}\approx 6.57\times10^5\ \text{J}$$
+<h3 id="常见错误">常见错误</h3>
+<li>把积分上限写成箱高 $6$，而实际液面高度是 $4$。</li>
+<li>把提升距离写成 $y$，而正确的是 $H-y$。</li>
+<li>使用英制单位时重复乘 $g$：水的重量密度 $62.4\ \text{lb/ft}^3$ 已经是力的密度。</li>
+<p><strong>自测</strong>：上题中若锥尖朝上（底面半径 $3$ m 在下），其余条件不变，只需修改哪一项？（答：半径改为 $r=\dfrac{6-y}{2}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

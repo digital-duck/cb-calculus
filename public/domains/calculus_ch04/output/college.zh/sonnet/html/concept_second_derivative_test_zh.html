@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Derivative Test | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="second-derivative-test">Second Derivative Test</h2>
+<p><strong>二阶导数判别法</strong>用二阶导数的符号判断一个临界点是局部极大值点还是局部极小值点。直观上，$f''>0$ 表示曲线向上弯（像碗），$f''<0$ 表示曲线向下弯（像拱顶）。</p>
+<p><strong>定理</strong>　设 $f'(c)=0$，且 $f''(c)$ 存在。</p>
+<li>若 $f''(c)>0$，则 $f$ 在 $c$ 处取局部极小值；</li>
+<li>若 $f''(c)<0$，则 $f$ 在 $c$ 处取局部极大值；</li>
+<li>若 $f''(c)=0$，则<strong>无法判定</strong>。</li>
+<p><strong>证明</strong>（以 $f''(c)>0$ 为例）　由导数定义及 $f'(c)=0$，</p>
+$$f''(c)=\lim_{x\to c}\frac{f'(x)-f'(c)}{x-c}=\lim_{x\to c}\frac{f'(x)}{x-c}>0.$$
+<p>因此在 $c$ 附近（$x\neq c$），$f'(x)$ 与 $x-c$ 同号：左侧 $f'<0$，函数递减；右侧 $f'>0$，函数递增。所以 $c$ 是局部极小值点。极大值情形同理。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>对 $f(x)=x^4-4x^3$ 的临界点分类。</p>
+<li>求临界点：$f'(x)=4x^2(x-3)=0$，得 $x=0,\,3$。</li>
+<li>求二阶导数：$f''(x)=12x^2-24x$。</li>
+<li>$f''(3)=36>0$，故 $f(3)=-27$ 是局部极小值。</li>
+<li>$f''(0)=0$，判别法失效。改用一阶导数判别法：在 $0$ 的两侧都有 $f'(x)<0$，符号不变，所以 $x=0$ <strong>不是</strong>极值点。</li>
+<p>注意：$f''(c)=0$ 并不意味着“没有极值”。例如 $x^4$、$-x^4$、$x^3$ 在原点都满足 $f'=f''=0$，却分别取极小值、取极大值、无极值。</p>
+<h3 id="解题应用-最省材料的易拉罐">解题应用：最省材料的易拉罐</h3>
+<p>容积 $V$ 固定的有盖圆柱罐，半径 $r$ 取多少时表面积最小？</p>
+<p>由 $V=\pi r^2h$ 消去高 $h$：</p>
+$$S(r)=2\pi r^2+\frac{2V}{r},\qquad r>0.$$
+<p>令 $S'(r)=4\pi r-\dfrac{2V}{r^2}=0$，得 $r^*=\sqrt[3]{V/(2\pi)}$。</p>
+<p>检验：$S''(r)=4\pi+\dfrac{4V}{r^3}>0$，故 $r^<em>$ 是局部极小值点。又因为在整个区间 $r>0$ 上恒有 $S''>0$，所以它也是<strong>全局</strong>最小值点。代回可得 $h=2r^</em>$，即高等于直径时最省材料。</p>
+<p><strong>解题要诀</strong>：先解 $f'(x)=0$，再代入 $f''$ 看符号；若结果为零，改查 $f'$ 的变号情况。在应用题中，还须检查定义域端点，或说明全局最值为何成立。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

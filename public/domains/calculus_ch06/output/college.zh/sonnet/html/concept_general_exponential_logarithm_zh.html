@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Exponential Logarithm | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="general-exponential-logarithm">General Exponential Logarithm</h2>
+<h3 id="定义-一切底数归于-e">定义：一切底数归于 $e$</h3>
+<p>我们已经熟悉 $e^x$ 和 $\ln x$。对任意 $a>0$，由于 $a=e^{\ln a}$，可以定义<strong>一般指数函数</strong>：</p>
+$$a^x = e^{x\ln a},\qquad x\in\mathbb{R}$$
+<p>这个定义使 $x$ 为无理数时（如 $2^{\sqrt2}$）也有明确含义。</p>
+<p>当 $a>0$ 且 $a\neq 1$ 时，$a^x$ 严格单调（$a>1$ 时递增，$0<a<1$ 时递减），因此存在反函数，称为<strong>以 $a$ 为底的对数</strong>：</p>
+$$y=\log_a x \iff a^y = x,\qquad x>0$$
+<p><strong>换底公式</strong>：$\displaystyle\log_a x=\frac{\ln x}{\ln a}$。</p>
+<p><strong>证明</strong>：$a^y=x \iff e^{y\ln a}=x \iff y\ln a=\ln x$。因为 $a\neq1$，所以 $\ln a\neq 0$，两边除以 $\ln a$ 即得。$\blacksquare$</p>
+<p><strong>导数</strong>：由链式法则，</p>
+$$\frac{d}{dx}a^x=a^x\ln a,\qquad \frac{d}{dx}\log_a x=\frac{1}{x\ln a}$$
+<p>可见 $e$ 之所以“自然”，是因为当 $a=e$ 时，因子 $\ln a$ 恰好等于 $1$。</p>
+<h3 id="例题-底数不同的指数方程">例题：底数不同的指数方程</h3>
+<p>解方程 $2^x=3^{x-1}$。</p>
+<p>两边取自然对数，把指数“拿下来”：</p>
+$$x\ln 2=(x-1)\ln 3$$
+<p>整理得 $x(\ln 3-\ln 2)=\ln 3$，故</p>
+$$x=\frac{\ln 3}{\ln 1.5}\approx 2.710$$
+<p><strong>检验</strong>：$2^{2.710}\approx 6.54$，$3^{1.710}\approx 6.54$。✓</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：投资翻倍时间。</strong> 年利率 $6\%$，按年复利，本金何时至少翻倍？</p>
+<p>建立模型 $P(1.06)^t\ge 2P$。由于 $\ln 1.06>0$，相除时不等号方向不变：</p>
+$$t\ge\frac{\ln 2}{\ln 1.06}\approx 11.90$$
+<p>利息按年结算，所以需要 <strong>12 年</strong>。注意：若底数在 $0$ 与 $1$ 之间（如衰减问题），其对数为负，相除时<strong>必须改变不等号方向</strong>。</p>
+<p><strong>应用二：底数和指数都含变量。</strong> 求 $f(x)=x^x\ (x>0)$ 的最小值。</p>
+<p>这里既不能套用幂函数求导法则，也不能套用指数函数求导法则。应先改写为 $f(x)=e^{x\ln x}$，再求导：</p>
+$$f'(x)=x^x(\ln x+1)$$
+<p>因为 $x^x>0$，令 $f'(x)=0$ 得 $x=1/e$。导数在此处由负变正，故最小值为</p>
+$$f(1/e)=e^{-1/e}\approx 0.692$$
+<p><strong>解题要诀</strong>：遇到陌生的底数，或指数中含有变量时，先化为以 $e$ 为底的形式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

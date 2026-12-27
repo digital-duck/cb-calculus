@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Method | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="newtons-method">Newtons Method</h2>
+<p><strong>定义</strong></p>
+<p>牛顿法（Newton's method）是一种求方程 $f(x)=0$ 近似根的迭代方法。它的思想是"以直代曲"：在当前猜测点 $x_n$ 处作曲线的切线，把切线与 $x$ 轴的交点作为下一个猜测。切线方程为</p>
+$$y = f(x_n) + f'(x_n)(x - x_n)$$
+<p>令 $y=0$，即得迭代公式（要求 $f'(x_n)\neq 0$）：</p>
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+<p><strong>收敛定理</strong></p>
+<p>设 $f$ 二阶连续可导，$f(r)=0$ 且 $f'(r)\neq 0$。若初值 $x_0$ 足够接近 $r$，则迭代<strong>二次收敛</strong>。</p>
+<p><em>证明要点</em>：记误差 $e_n=x_n-r$。由泰勒公式，存在介于 $x_n$ 与 $r$ 之间的 $\xi$，使得</p>
+$$0=f(r)=f(x_n)-f'(x_n)e_n+\tfrac12 f''(\xi)e_n^2$$
+<p>两边除以 $f'(x_n)$ 并代入迭代公式，得</p>
+$$e_{n+1}=\frac{f''(\xi)}{2f'(x_n)}\,e_n^2$$
+<p>即新误差与旧误差的平方成正比，正确的小数位数大约每步翻倍。</p>
+<p><strong>例题：计算 $\sqrt2$</strong></p>
+<p>取 $f(x)=x^2-2$，迭代公式化简为 $x_{n+1}=\frac12\left(x_n+\frac{2}{x_n}\right)$。从 $x_0=1.5$ 出发：</p>
+<p>| $n$ | $x_n$ | 误差（约） | |---|---|---| | 0 | 1.500000000 | $8.6\times10^{-2}$ | | 1 | 1.416666667 | $2.5\times10^{-3}$ | | 2 | 1.414215686 | $2.1\times10^{-6}$ | | 3 | 1.414213562 | $1.6\times10^{-12}$ |</p>
+<p><strong>解题应用：求解 $\cos x = x$</strong></p>
+<p>此方程无法用代数方法解出。</p>
+<li><strong>改写</strong>：$f(x)=\cos x-x$，$f'(x)=-\sin x-1$。</li>
+<li><strong>选初值</strong>：$f(0)>0$，$f(1)<0$，故根在 $(0,1)$ 内；取 $x_0=1$（弧度）。</li>
+<li><strong>迭代</strong>：$x_1\approx0.750364$，$x_2\approx0.739113$，$x_3\approx0.739085$。</li>
+<li><strong>检验</strong>：当 $|x_{n+1}-x_n|$ 和 $|f(x_n)|$ 都小于给定容差时停止。此处 $x\approx0.739085$。</li>
+<p><strong>何时会失败？</strong></p>
+<li>$f'(x_n)=0$：切线水平，与 $x$ 轴没有唯一交点。</li>
+<li>初值不当：对 $f(x)=x^3-2x+2$ 取 $x_0=0$，迭代值在 $0$ 与 $1$ 之间无限循环。</li>
+<li>重根（$f'(r)=0$）：通常退化为线性收敛。</li>
+<p><strong>练习</strong>：用牛顿法求 $\sqrt[3]{10}$，取 $x_0=2$，迭代两次。（提示：$f(x)=x^3-10$；答案 $x_2\approx2.1545$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

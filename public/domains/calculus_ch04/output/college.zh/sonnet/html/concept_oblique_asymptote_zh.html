@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oblique Asymptote | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="oblique-asymptote">Oblique Asymptote</h2>
+<p><strong>定义。</strong> 设直线 $y=mx+b$ 且 $m\neq 0$。如果</p>
+$$\lim_{x\to\infty}\big[f(x)-(mx+b)\big]=0$$
+<p>或在 $x\to-\infty$ 时上式成立，就称该直线是 $y=f(x)$ 的<strong>斜渐近线</strong>。也就是说，当 $|x|$ 沿相应方向不断增大时，曲线与直线的竖直距离趋于零。</p>
+<p><strong>定理（有理函数）。</strong> 设 $f(x)=\dfrac{P(x)}{Q(x)}$。若 $\deg P=\deg Q+1$，则由多项式除法得</p>
+$$f(x)=mx+b+\frac{R(x)}{Q(x)},\qquad \deg R<\deg Q$$
+<p>由于余式次数低于除式次数，$\dfrac{R(x)}{Q(x)}\to 0$，所以商 $y=mx+b$ 就是渐近线，且左右两端相同。若 $R(x)\equiv 0$，图像本身就是这条直线（可能带有空洞）。若分子次数比分母次数高 2 或更多，则没有斜渐近线。</p>
+<p><strong>例题。</strong> 求 $f(x)=\dfrac{2x^2-3x+1}{x-2}$ 的斜渐近线。</p>
+<p>做除法：</p>
+$$f(x)=2x+1+\frac{3}{x-2}$$
+<p>因此斜渐近线为 $y=2x+1$。余项还说明了曲线从哪一侧靠近直线：当 $x>2$ 时，$\dfrac{3}{x-2}>0$，曲线在直线上方；当 $x<2$ 时，曲线在直线下方。另外，$x=2$ 是铅直渐近线。</p>
+<p><strong>解题应用。</strong> 已知 $f(x)=\dfrac{x^2+ax+c}{x-1}$ 的斜渐近线为 $y=x+3$，且图像过点 $(2,7)$。求 $a,c$，并确定何时曲线与渐近线的距离小于 $0.01$。</p>
+<li><strong>做除法：</strong> $f(x)=x+(a+1)+\dfrac{a+c+1}{x-1}$</li>
+<li><strong>比较系数：</strong> $a+1=3$，故 $a=2$。</li>
+<li><strong>代入点：</strong> $f(2)=4+4+c=7$，故 $c=-1$。</li>
+<li><strong>估计误差：</strong> 此时 $f(x)-(x+3)=\dfrac{2}{x-1}$。由 $\dfrac{2}{|x-1|}<0.01$ 得 $|x-1|>200$，即 $x>201$ 或 $x<-199$。</li>
+<p><strong>常见误区。</strong> 渐近线描述的是远端行为，曲线在有限处可以与它相交。例如</p>
+$$\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}$$
+<p>它以 $y=x$ 为斜渐近线，却在原点穿过该直线。判断交点时，只需解方程 $R(x)=0$，并确认解在定义域内。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

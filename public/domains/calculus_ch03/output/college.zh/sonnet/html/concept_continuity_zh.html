@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuity | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="continuity">Continuity</h2>
+<p><strong>定义</strong>　设函数 $f$ 在点 $a$ 的某个邻域内有定义。若</p>
+$$\lim_{x\to a}f(x)=f(a),$$
+<p>则称 $f$ 在 $a$ 处<strong>连续</strong>。这个等式包含三个条件：</p>
+<li>$f(a)$ 有定义；</li>
+<li>$\lim_{x\to a}f(x)$ 存在，即左、右极限存在且相等；</li>
+<li>极限值等于函数值。</li>
+<p>任一条件不成立，$a$ 就是间断点。多项式处处连续，有理函数和三角函数在各自的定义域内连续。</p>
+<p><strong>例题</strong>　求常数 $k$，使下面的函数在 $x=2$ 处连续：</p>
+$$f(x)=\begin{cases}\dfrac{x^2-4}{x-2}, & x\ne 2\\[4pt] k, & x=2\end{cases}$$
+<p>求极限时只考虑 $x\ne 2$，因此可以约分：</p>
+$$\lim_{x\to 2}\frac{(x-2)(x+2)}{x-2}=\lim_{x\to 2}(x+2)=4.$$
+<p>连续要求 $f(2)$ 等于该极限，所以 $k=4$。若取其他值，图像在 $x=2$ 处会出现“可去间断点”。</p>
+<p><strong>定理（可导必连续）</strong>　若 $f$ 在 $a$ 处可导，则 $f$ 在 $a$ 处连续。</p>
+<p><strong>证明</strong>　当 $x\ne a$ 时，</p>
+$$f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\cdot(x-a).$$
+<p>令 $x\to a$，右边两个因子的极限分别为 $f'(a)$ 和 $0$，故 $\lim_{x\to a}[f(x)-f(a)]=f'(a)\cdot 0=0$，即 $\lim_{x\to a}f(x)=f(a)$。$\qquad\blacksquare$</p>
+<p>逆命题<strong>不成立</strong>：$f(x)=|x|$ 在 $0$ 处连续，但左导数为 $-1$，右导数为 $1$，因此不可导。</p>
+<p><strong>解题应用</strong>　求 $a,b$，使下面的函数在 $x=1$ 处可导：</p>
+$$g(x)=\begin{cases}x^2, & x\le 1\\ ax+b, & x>1\end{cases}$$
+<p><strong>第一步，保证连续。</strong> 可导必连续，所以左、右两段在 $x=1$ 处必须衔接：</p>
+$$1=a+b.$$
+<p><strong>第二步，匹配单侧导数。</strong> 左导数为 $2x\big|_{x=1}=2$；在连续的前提下，右导数为 $a$。因此 $a=2$。</p>
+<p>解得 $a=2,\ b=-1$。几何上，直线 $y=2x-1$ 正是抛物线 $y=x^2$ 在点 $(1,1)$ 处的切线。</p>
+<p><strong>易错提醒</strong>　不能只令两段的导数相等。例如取 $a=2,\ b=0$，两段斜率在衔接处都是 $2$，但函数值从 $1$ 跳到 $2$，函数不连续，因而必定不可导。处理分段函数时，应<strong>先查连续，再查可导</strong>。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

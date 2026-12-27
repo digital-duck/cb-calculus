@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Of Exponential Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-of-exponential-function">Derivative Of Exponential Function</h2>
+<h3 id="定义与推导">定义与推导</h3>
+<p>指数函数 $f(x)=b^x$（$b>0$）的变量在指数上。由导数定义：</p>
+$$
+\frac{d}{dx}b^x=\lim_{h\to0}\frac{b^{x+h}-b^x}{h}=b^x\cdot\lim_{h\to0}\frac{b^h-1}{h}
+$$
+<p>右边的极限与 $x$ 无关，它正是 $f'(0)$。因此，<strong>指数函数的变化率与它的当前值成正比</strong>。</p>
+<p>数 $e\approx 2.71828$ 就是使这个比例常数等于 1 的底数，即 $\displaystyle\lim_{h\to0}\frac{e^h-1}{h}=1$。这里我们承认该极限存在，并以此刻画 $e$。于是：</p>
+$$
+\frac{d}{dx}e^x=e^x
+$$
+<p>对一般底数，写成 $b^x=e^{x\ln b}$，再用链式法则：</p>
+$$
+\frac{d}{dx}b^x=b^x\ln b,\qquad \frac{d}{dx}b^{u(x)}=b^{u(x)}\ln b\cdot u'(x)
+$$
+<p>当 $b>1$ 时 $\ln b>0$，函数递增；当 $0<b<1$ 时 $\ln b<0$，函数递减。</p>
+<h3 id="例题">例题</h3>
+<p>求 $y=3\cdot 2^x+e^{-x^2}$ 的导数。</p>
+<li>第一项：常数倍保留，得 $3\cdot 2^x\ln 2$。</li>
+<li>第二项：令 $u=-x^2$，则 $u'=-2x$，得 $-2x\,e^{-x^2}$。</li>
+<p>因此 $y'=3\cdot 2^x\ln 2-2x\,e^{-x^2}$。</p>
+<p><strong>常见错误：</strong> $\dfrac{d}{dx}2^x\neq x\cdot 2^{x-1}$。幂法则只适用于“底数是变量、指数是常数”的情形。</p>
+<h3 id="解题应用-药物代谢">解题应用：药物代谢</h3>
+<p>某药物的血药浓度为 $C(t)=80\left(\tfrac12\right)^{t/6}$（单位：mg/L，$t$ 以小时计），半衰期为 6 小时。</p>
+<p><strong>问题一：</strong> $t=12$ 时浓度变化多快？</p>
+<p>求导得</p>
+$$
+C'(t)=C(t)\cdot\frac{\ln(1/2)}{6}=-\frac{\ln 2}{6}\,C(t)
+$$
+<p>因为 $C(12)=20$，所以 $C'(12)\approx -2.31$ mg/(L·h)，即此刻浓度每小时约下降 2.31 mg/L。</p>
+<p><strong>问题二：</strong> 何时下降速率减缓到 1 mg/(L·h)？</p>
+<p>令 $|C'(t)|=1$：</p>
+$$
+\frac{80\ln 2}{6}\left(\tfrac12\right)^{t/6}=1
+\;\Longrightarrow\;
+t=6\log_2\!\left(\frac{80\ln 2}{6}\right)\approx 19.3\ \text{小时}
+$$
+<p><strong>解题要诀：</strong> 先确认变量在指数上，再写出 $\ln b$，最后乘以指数的导数。遇到“变化率”问题，可利用 $C'=kC$ 直接由当前数量求出速率。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Limit At Infinity | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="infinite-limit-at-infinity">Infinite Limit At Infinity</h2>
+<p><strong>无穷远处的无穷极限</strong>描述这样一种行为：当自变量 $x$ 无限增大时，函数值 $f(x)$ 也无限增大。</p>
+<h3 id="定义">定义</h3>
+$$\lim_{x\to\infty}f(x)=\infty \iff \forall M>0,\ \exists N>0,\ \text{使得}\ x>N \Rightarrow f(x)>M$$
+<p>也就是说，无论门槛 $M$ 设得多高，只要 $x$ 足够大，$f(x)$ 就会<strong>超过并一直保持在</strong>门槛之上。</p>
+<p>注意：$\infty$ 不是实数，这个极限在有限意义下并不存在；记号只是说明发散的方式。仅仅"无界"也不够，例如 $x\sin x$ 无界，但不断振荡回到零，所以它不趋于 $\infty$。</p>
+<h3 id="例题">例题</h3>
+<p>证明 $\displaystyle\lim_{x\to\infty}(x^2-4x)=\infty$。</p>
+<p>任取 $M>0$。当 $x>5$ 时，$x-4>1$，因此</p>
+$$x^2-4x=x(x-4)>x$$
+<p>取 $N=\max(5,M)$，则当 $x>N$ 时有 $x^2-4x>x>M$。证毕。</p>
+<p>这里不能写成"$\infty-\infty=0$"。$\infty-\infty$ 是未定式，应先通过因式分解等方法变形。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>有理函数</strong>：分子、分母同除以分母的最高次幂。</p>
+$$\frac{3x^3+x}{2-x^2}=\frac{3x+\frac{1}{x}}{\frac{2}{x^2}-1}\to-\infty$$
+<p>分子趋于 $+\infty$，分母趋于 $-1$，所以结果为 $-\infty$。</p>
+<p><strong>比较增长速度</strong>：对任意 $p>0$、$a>1$，增长速度由慢到快依次为</p>
+$$\ln x \ll x^p \ll a^x$$
+<p>这里 $f\ll g$ 表示 $g(x)/f(x)\to\infty$。</p>
+<p><strong>算法选择</strong>：算法 A 需要 $100n\log_2 n$ 步，算法 B 需要 $n^2$ 步。二者都趋于无穷，但</p>
+$$\frac{n^2}{100n\log_2 n}=\frac{n}{100\log_2 n}\to\infty$$
+<p>因此规模足够大时，A 一定更优。数值计算表明，从 $n=997$ 起 A 的步数更少；而在小规模时（如 $n=100$），B 反而更快。极限告诉我们长期趋势，实际决策还需找出交叉点。</p>
+<p><strong>练习</strong>：求 $\displaystyle\lim_{x\to\infty}(\sqrt{x}-\ln x)$。提示：提取 $\sqrt{x}$，并利用 $\ln x/\sqrt{x}\to0$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

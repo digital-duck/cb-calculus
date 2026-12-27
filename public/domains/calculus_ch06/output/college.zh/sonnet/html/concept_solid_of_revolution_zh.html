@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solid Of Revolution | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="solid-of-revolution">Solid Of Revolution</h2>
+<h3 id="定义">定义</h3>
+<p>将一个平面区域绕同一平面内的一条直线（<strong>旋转轴</strong>）旋转一周，所扫过的三维立体称为<strong>旋转体</strong>。区域内部通常不被旋转轴穿过。例如，矩形绕一条边旋转得到圆柱，直角三角形绕直角边旋转得到圆锥，半圆绕直径旋转得到球。</p>
+<p>计算体积的思路是“切片、近似、求和、取极限”。</p>
+<p><strong>圆盘/垫圈法</strong>（切片<strong>垂直于</strong>旋转轴）：每个薄片近似为一个圆环柱，外半径为 $R(x)$，内半径为 $r(x)$，因此</p>
+$$V=\pi\int_a^b \left[R(x)^2-r(x)^2\right]dx$$
+<p>当 $r(x)=0$ 时，垫圈退化为实心圆盘。</p>
+<p><strong>柱壳法</strong>（条带<strong>平行于</strong>旋转轴）：每个条带旋转成一个薄圆筒，展开后近似为长方体薄板，体积约为 $2\pi\cdot\text{半径}\cdot\text{高}\cdot\text{厚度}$，因此</p>
+$$V=2\pi\int_a^b \rho(x)\,h(x)\,dx$$
+<p>其中 $\rho(x)$ 是条带到旋转轴的距离，$h(x)$ 是条带长度。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 曲线 $y=x$ 与 $y=x^2$ 围成的区域绕 $x$ 轴旋转，求体积。</p>
+<p><strong>解：</strong> 两曲线交于 $x=0$ 和 $x=1$。在此区间上 $x\ge x^2$，所以 $R=x$，$r=x^2$：</p>
+$$V=\pi\int_0^1 (x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$$
+<p>注意应计算 $R^2-r^2$，而<strong>不是</strong> $(R-r)^2$。</p>
+<h3 id="解题应用-更换旋转轴">解题应用：更换旋转轴</h3>
+<p>同一区域绕不同的轴旋转，会得到不同的立体。解题步骤为：画图 → 选切片方向 → 写出各点到轴的距离 → 积分。</p>
+<p><strong>(a) 绕 $y$ 轴。</strong> 使用竖直条带和柱壳法，$\rho=x$，$h=x-x^2$：</p>
+$$V=2\pi\int_0^1 x(x-x^2)\,dx=\frac{\pi}{6}$$
+<p><strong>(b) 绕直线 $y=2$。</strong> 使用垫圈法。此时离轴较远的是下方曲线，所以 $R=2-x^2$，$r=2-x$：</p>
+$$V=\pi\int_0^1\left[(2-x^2)^2-(2-x)^2\right]dx=\pi\int_0^1(x^4-5x^2+4x)\,dx=\frac{8\pi}{15}$$
+<p><strong>检验技巧：</strong> 帕普斯定理指出，若旋转轴不穿过区域内部，则 $V=2\pi d\,A$，其中 $A$ 是区域面积，$d$ 是形心到轴的距离。本例中 $A=\frac16$，形心纵坐标为 $\frac25$，故 (b) 中 $d=\frac85$，得 $V=2\pi\cdot\frac85\cdot\frac16=\frac{8\pi}{15}$，与积分结果一致。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

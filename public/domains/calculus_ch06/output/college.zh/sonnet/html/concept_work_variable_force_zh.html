@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Variable Force | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-variable-force">Work Variable Force</h2>
+<h3 id="定义">定义</h3>
+<p>当力恒定且与位移同向时，功为 $W = Fd$。但在现实中，力常常随位置变化，例如弹簧拉得越长，所需拉力越大。此时不能直接套用乘法公式。</p>
+<p>设力 $F(x)$ 在 $[a,b]$ 上连续，方向沿 $x$ 轴。将区间分成 $n$ 个小段，每段长 $\Delta x$。在很短的一段上，力近似恒定，因此该段的功约为 $F(x_i^*)\,\Delta x$。将各段相加并取极限，得到<strong>变力做功</strong>：</p>
+$$W=\lim_{n\to\infty}\sum_{i=1}^{n}F(x_i^*)\,\Delta x=\int_a^b F(x)\,dx$$
+<p>几何上，$W$ 是 $F$–$x$ 图像与 $x$ 轴之间的<strong>有向面积</strong>。力与运动方向相同时做正功，相反时做负功。国际单位为焦耳（$1\ \text{J}=1\ \text{N·m}$）。</p>
+<h3 id="例题-拉伸弹簧">例题：拉伸弹簧</h3>
+<p><strong>题目：</strong> 一弹簧自然长度为 $10\ \text{cm}$，用 $40\ \text{N}$ 的力可将其保持在 $15\ \text{cm}$。将它从 $15\ \text{cm}$ 缓慢拉到 $18\ \text{cm}$，需做功多少？</p>
+<p><strong>解：</strong> 由胡克定律 $F(x)=kx$，其中 $x$ 是<strong>相对自然长度的伸长量</strong>。</p>
+<li>求劲度系数：$40=k(0.05)$，故 $k=800\ \text{N/m}$。</li>
+<li>确定积分限：伸长量从 $0.05\ \text{m}$ 变到 $0.08\ \text{m}$。</li>
+<li>积分：</li>
+$$W=\int_{0.05}^{0.08}800x\,dx=400x^2\Big|_{0.05}^{0.08}=1.56\ \text{J}$$
+<p><strong>常见错误：</strong> 直接用弹簧总长 $0.15$ 和 $0.18$ 作积分限，或忘记把厘米换算成米。</p>
+<h3 id="解题应用-提升带绳索的重物">解题应用：提升带绳索的重物</h3>
+<p><strong>题目：</strong> 从深井中将 $50\ \text{kg}$ 的水桶提升 $20\ \text{m}$。绳索线密度为 $3\ \text{kg/m}$，取 $g=9.8\ \text{m/s}^2$。求匀速提升所做的总功。</p>
+<p><strong>分析：</strong> 设 $x$ 为水桶已上升的高度。尚未收起的绳长为 $20-x$，所以拉力随高度减小：</p>
+$$F(x)=\big[50+3(20-x)\big](9.8)$$
+<p><strong>计算：</strong></p>
+$$W=9.8\int_0^{20}(110-3x)\,dx=9.8\left[110x-\tfrac{3}{2}x^2\right]_0^{20}=15680\ \text{J}$$
+<p><strong>检验：</strong> 水桶部分做功 $50(9.8)(20)=9800\ \text{J}$。绳索的重心平均上升 $10\ \text{m}$，做功 $60(9.8)(10)=5880\ \text{J}$。两者之和恰为 $15680\ \text{J}$。</p>
+<h3 id="解题步骤小结">解题步骤小结</h3>
+<li>选定坐标原点和正方向。</li>
+<li>写出任意位置 $x$ 处的力 $F(x)$。</li>
+<li>根据起点和终点确定积分限。</li>
+<li>积分，并检查单位与符号。</li>
+<p><strong>试一试：</strong> 若水桶在上升过程中还匀速漏水，$F(x)$ 应如何修改？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

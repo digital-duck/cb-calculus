@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moment | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="moment">Moment</h2>
+<h3 id="定义">定义</h3>
+<p><strong>矩</strong>（这里指质量的一阶矩）衡量一个质量分布使物体绕某轴转动的趋势。对位于数轴上的若干质点，关于点 $x=a$ 的矩为</p>
+$$M_a=\sum_i m_i\,(x_i-a)$$
+<p>其中 $x_i-a$ 是<strong>有向距离</strong>：轴右侧为正，左侧为负。在均匀重力场中，合力矩的大小为 $g\,|M_a|$。对密度为 $\rho(x)$、分布在区间 $[b,c]$ 上的细杆，求和变为积分：</p>
+$$M_a=\int_b^c (x-a)\,\rho(x)\,dx$$
+<p>使矩为零的支点就是<strong>质心</strong> $\bar{x}$。设总质量为 $m$，由 $M_a=M_0-am=0$ 得</p>
+$$\bar{x}=\frac{M_0}{m}$$
+<p>对平面上的质点，关于 $y$ 轴和 $x$ 轴的矩分别为 $M_y=\sum m_i x_i$ 与 $M_x=\sum m_i y_i$，质心为 $(M_y/m,\;M_x/m)$。注意 $M_y$ 用的是 $x$ 坐标，因为它表示到 $y$ 轴的距离。</p>
+<h3 id="例题">例题</h3>
+<p>跷跷板的支点在原点。$3\text{ kg}$ 的物体位于 $x=-2\text{ m}$，$5\text{ kg}$ 的物体位于 $x=1\text{ m}$。忽略板的质量。</p>
+$$M_0=3(-2)+5(1)=-1\ \text{kg·m}$$
+<p>结果为负，说明左端下沉。质心位于 $\bar{x}=-1/8\text{ m}$，即支点左侧 $0.125\text{ m}$ 处。可见质量较大的一侧未必“获胜”，距离同样重要。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（配平）：</strong> 在上述跷跷板上，$2\text{ kg}$ 的砝码应放在何处才能平衡？</p>
+<p>令总矩为零：$-1+2d=0$，解得 $d=0.5\text{ m}$，即支点右侧 $0.5\text{ m}$ 处。</p>
+<p><strong>问题二（非均匀细杆）：</strong> 杆长 $2\text{ m}$，线密度 $\rho(x)=1+x$（单位 $\text{kg/m}$），$x$ 从左端量起。求质心。</p>
+<p>先求总质量：</p>
+$$m=\int_0^2(1+x)\,dx=4\ \text{kg}$$
+<p>再求关于左端的矩：</p>
+$$M_0=\int_0^2 x(1+x)\,dx=2+\frac{8}{3}=\frac{14}{3}\ \text{kg·m}$$
+<p>因此</p>
+$$\bar{x}=\frac{M_0}{m}=\frac{7}{6}\ \text{m}$$
+<p><strong>检验：</strong> 杆的右端更重，质心应在中点 $1\text{ m}$ 右侧，结果合理。</p>
+<p><strong>解题步骤：</strong> 选定参考轴 → 标明距离的正负 → 求总质量与矩 → 相除得质心 → 用直觉检验位置。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

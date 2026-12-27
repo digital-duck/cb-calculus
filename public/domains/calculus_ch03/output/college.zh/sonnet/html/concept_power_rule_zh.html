@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-rule">Power Rule</h2>
+<p><strong>定义（幂法则）</strong>：对任意实数常数 $n$，在相应表达式有定义的区间上，</p>
+$$\frac{d}{dx}x^n = n\,x^{n-1}$$
+<p>口诀是“指数提到前面，指数减一”。配合常数倍法则与和差法则 $(af\pm bg)' = af'\pm bg'$，即可对多项式等函数逐项求导。</p>
+<p><strong>证明（$n$ 为正整数）</strong>：由二项式定理，</p>
+$$(x+h)^n = x^n + nx^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n$$
+<p>因此</p>
+$$\frac{(x+h)^n - x^n}{h} = nx^{n-1} + \binom{n}{2}x^{n-2}h + \cdots + h^{n-1}$$
+<p>当 $h\to 0$ 时，除第一项外各项都趋于零，极限为 $nx^{n-1}$。$\blacksquare$</p>
+<p>这个证明只适用于正整数指数。对一般实数 $n$，当 $x>0$ 时可写成 $x^n=e^{n\ln x}$，再用链式法则证明。极限工作只需做一次，以后直接套用公式即可。</p>
+<p><strong>例题</strong>：求 $f(x)=3x^4-2\sqrt{x}+\dfrac{5}{x^2}$（$x>0$）的导数。</p>
+<p>关键是先把根式和分式改写成幂的形式：</p>
+$$f(x)=3x^4-2x^{1/2}+5x^{-2}$$
+<p>逐项求导：</p>
+$$f'(x)=12x^3-x^{-1/2}-10x^{-3}=12x^3-\frac{1}{\sqrt{x}}-\frac{10}{x^3}$$
+<p><strong>解题应用</strong>：已知曲线 $y=x^3-3x$，求（1）切线水平的点；（2）$x=2$ 处的切线方程。</p>
+<p>先求导：$y'=3x^2-3$。</p>
+<p>（1）水平切线意味着斜率为零。解 $3x^2-3=0$ 得 $x=\pm1$，对应点为 $(1,-2)$ 和 $(-1,2)$。</p>
+<p>（2）当 $x=2$ 时，$y=2$，斜率 $y'(2)=9$。由点斜式 $y-2=9(x-2)$，得</p>
+$$y=9x-16$$
+<p><strong>常见错误</strong>：</p>
+<li>幂法则要求<strong>底数是变量、指数是常数</strong>。$2^x$ 是指数函数，其导数为 $2^x\ln 2$，而不是 $x\cdot 2^{x-1}$。</li>
+<li>负指数减一后绝对值变大：$x^{-2}$ 的导数是 $-2x^{-3}$，不是 $-2x^{-1}$。</li>
+<li>复合函数如 $(3x+1)^5$ 还需乘以内层导数，结果是 $15(3x+1)^4$。</li>
+<p><strong>自测</strong>：求 $g(x)=x\sqrt{x}$ 的导数。提示：先合并为 $x^{3/2}$，答案是 $\tfrac{3}{2}\sqrt{x}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

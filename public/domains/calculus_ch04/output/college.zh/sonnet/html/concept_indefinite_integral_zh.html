@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indefinite Integral | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="不定积分">不定积分</h2>
+<p><strong>定义</strong>　若在区间 $I$ 上恒有 $F'(x)=f(x)$，则称 $F$ 是 $f$ 的一个<strong>原函数</strong>。$f$ 的全体原函数称为它的<strong>不定积分</strong>，记作</p>
+$$\int f(x)\,dx = F(x)+C$$
+<p>其中 $\int$ 是积分号，$f(x)$ 是被积函数，$dx$ 指明积分变量，$C$ 是任意常数。</p>
+<p><strong>为什么 $+C$ 就够了？</strong>　设 $F'=G'=f$，令 $H=G-F$，则 $H'=0$。任取 $a,b\in I$，由拉格朗日中值定理，存在介于两者之间的 $\xi$，使</p>
+$$H(b)-H(a)=H'(\xi)(b-a)=0$$
+<p>所以 $H$ 是常数。可见任意两个原函数只相差一个常数。</p>
+<p><strong>基本法则</strong></p>
+<li>幂法则：$\displaystyle\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad(n\neq-1)$</li>
+<li>例外情形：$\displaystyle\int \frac{1}{x}\,dx=\ln|x|+C$（在不含 $0$ 的区间上）</li>
+<li>线性性质：$\displaystyle\int [af(x)+bg(x)]\,dx=a\int f(x)\,dx+b\int g(x)\,dx$</li>
+<p><strong>例题</strong>　求 $\displaystyle\int \left(6x^2-4x+\frac{3}{x}\right)dx$，其中 $x>0$。</p>
+<p>逐项积分：</p>
+$$\int \left(6x^2-4x+\frac{3}{x}\right)dx=2x^3-2x^2+3\ln x+C$$
+<p><strong>检验</strong>：对结果求导，得 $6x^2-4x+\dfrac{3}{x}$，与被积函数一致。求导是检查积分结果最可靠的方法。</p>
+<pre class="mermaid">flowchart LR
+    A["原函数族 F(x)+C"] -->|"求导"| B["被积函数 f(x)"]
+    B -->|"不定积分"| A
+    A -->|"代入初始条件"| C["唯一的特解"]</pre>
+<p><em>图：求导与不定积分互为逆过程，初始条件从原函数族中选出唯一解。</em></p>
+<p><strong>解题应用</strong>　小球从 $20\,\text{m}$ 高处以 $15\,\text{m/s}$ 竖直上抛，取 $g=10\,\text{m/s}^2$，向上为正方向，忽略空气阻力。小球何时落地？</p>
+<li>速度：$v(t)=\int(-10)\,dt=-10t+C_1$。由 $v(0)=15$ 得 $C_1=15$。</li>
+<li>高度：$h(t)=\int(-10t+15)\,dt=-5t^2+15t+C_2$。由 $h(0)=20$ 得 $C_2=20$。</li>
+<li>令 $h(t)=0$，即 $-5(t-4)(t+1)=0$。舍去负根，得 $t=4\,\text{s}$。</li>
+<p><strong>要点</strong>：每积分一次就产生一个常数，需要一个独立条件来确定它。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

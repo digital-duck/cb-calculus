@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrostatic Force | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hydrostatic-force">Hydrostatic Force</h2>
+<p><strong>定义。</strong> 静水压力（hydrostatic force）是静止流体对浸没表面施加的总力。深度 $h$ 处的压强为</p>
+$$P(h)=\rho g h=\gamma h$$
+<p>其中 $\rho$ 是流体密度，$\gamma=\rho g$ 是重度（水约为 $9800\ \text{N/m}^3$）。这里的 $P$ 是表压，不计大气压。</p>
+<p>竖直表面上各点深度不同，压强也不同，所以不能直接用"压强 × 面积"。做法是把表面切成水平细条：深度 $h$ 处的细条宽 $w(h)$、高 $dh$，条内压强近似相等，受力为 $dF=\gamma h\,w(h)\,dh$。若表面从深度 $a$ 延伸到 $b$，对细条受力求和并取极限，得</p>
+$$F=\int_a^b \gamma\, h\, w(h)\,dh$$
+<p><strong>例题。</strong> 一个竖直矩形闸门宽 $3$ m、高 $2$ m，上边缘位于水下 $1$ m。求它一侧所受的水压力。</p>
+<p>此时 $w(h)=3$，积分区间为 $[1,3]$：</p>
+$$F=\int_1^3 9800\cdot h\cdot 3\,dh=29400\left[\frac{h^2}{2}\right]_1^3=117600\ \text{N}$$
+<p><strong>解题应用。</strong> 一块竖直的等腰三角形板，顶点朝下，水平上底长 $4$ m，位于水下 $2$ m，三角形高 $3$ m。求水压力。</p>
+<li><strong>建立坐标：</strong> 取 $h$ 为从水面向下的深度，则 $h\in[2,5]$。</li>
+<li><strong>求宽度：</strong> 宽度随深度线性变化，$w(2)=4$，$w(5)=0$，故 $w(h)=\frac{4}{3}(5-h)$。</li>
+<li><strong>列式积分：</strong></li>
+$$F=9800\int_2^5 h\cdot\frac{4}{3}(5-h)\,dh=9800\cdot 18=176400\ \text{N}$$
+<p><strong>用形心检验。</strong> 形心深度定义为 $\bar h=\frac{1}{A}\int_a^b h\,w(h)\,dh$，代入积分公式立即得到</p>
+$$F=\gamma\,\bar h\,A$$
+<p>三角形的形心距上底为高的三分之一，所以 $\bar h=2+1=3$ m，面积 $A=6\ \text{m}^2$。于是 $F=9800\times3\times6=176400$ N，与积分结果一致。</p>
+<p><strong>常见错误。</strong> $h$ 必须是到<strong>水面</strong>的距离，而不是到板顶或板底的距离。如果改从板底向上量坐标 $y$，深度应写成 $h=H-y$，其中 $H$ 是水面相对板底的高度。解题时先画图、标出水面，再写 $w$ 和积分限。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
