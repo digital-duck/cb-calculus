@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="exponential-function">Exponential Function</h2>
-<p><strong>Definition.</strong> An exponential function has the form $f(x) = a \cdot b^x$, where $a$ is the initial value, $b > 0$ is the base, and $x$ is the exponent. The defining feature is that the <em>input is in the exponent</em> — which makes the function grow (or decay) by a constant <em>multiplicative factor</em> for every unit increase in $x$. When $b > 1$ the function grows; when $0 < b < 1$ it decays. The natural exponential $f(x) = e^x$, where $e \approx 2.71828$, appears throughout science because it is its own derivative — the rate of change equals the current value.</p>
-<p><strong>Worked example.</strong> A colony of bacteria doubles every 3 hours. You start with 500 cells. How many cells are there after 12 hours?</p>
-<p>The doubling period is 3 hours, so after $t$ hours the number of doublings is $t/3$. The population model is:</p>
-$$P(t) = 500 \cdot 2^{t/3}$$
-<p>At $t = 12$:</p>
-$$P(12) = 500 \cdot 2^{12/3} = 500 \cdot 2^4 = 500 \cdot 16 = 8{,}000$$
-<p>Notice the mechanics: each 3-hour interval multiplies the population by 2, regardless of how large it already is. That multiplicative consistency is what makes the function exponential.</p>
-<p><strong>Problem-solving application.</strong> Exponential functions appear whenever a quantity changes proportionally to its current size — compound interest, radioactive decay, viral spread, drug clearance. The key problem-solving move is identifying the <em>base</em> and the <em>period</em>.</p>
-<p>For compound interest, $A = P\left(1 + \frac{r}{n}\right)^{nt}$, the base is $(1 + r/n)$ and each compounding period multiplies the balance by that factor. For radioactive decay with half-life $h$, the base is $1/2$ and the period is $h$:</p>
-$$N(t) = N_0 \cdot \left(\frac{1}{2}\right)^{t/h}$$
-<p>A practical check: if the ratio $P(t+k)/P(t)$ is constant for all $t$, the relationship is exponential. If that ratio keeps changing, look for a different model (polynomial, logistic, etc.). Plotting data on a log scale turns an exponential into a straight line — a quick visual test that practitioners use before fitting any model.</p>
+<p><strong>Definition.</strong> An exponential function has the form $f(x) = b^x$, where the base $b$ is a constant with $b>0$ and $b \neq 1$, and the variable is in the exponent. Its domain is all real numbers and its range is $(0,\infty)$. Since $b^0 = 1$, every such graph passes through $(0,1)$. It increases if $b>1$ (growth) and decreases if $0<b<1$ (decay). The line $y=0$ is a horizontal asymptote.</p>
+<p>The defining behavior follows from the exponent law $b^{x+y}=b^x b^y$:</p>
+$$f(x+h) = b^h \cdot f(x).$$
+<p>Equal steps in $x$ <strong>multiply</strong> the output by the same factor. A linear function, by contrast, <em>adds</em> the same amount. In applications we usually write $A(t) = A_0 b^t$, where $A_0$ is the initial value.</p>
+<pre class="mermaid">flowchart LR
+    A["x = 0: f = 1"] -->|"× 2"| B["x = 1: f = 2"]
+    B -->|"× 2"| C["x = 2: f = 4"]
+    C -->|"× 2"| D["x = 3: f = 8"]</pre>
+<p><em>Caption: For $f(x)=2^x$, each unit step in $x$ doubles the output.</em></p>
+<p><strong>Worked example.</strong> A bacterial culture starts with 500 cells and triples every 4 hours. How many cells are there after 10 hours?</p>
+<p>One tripling takes 4 hours, so the number of triplings in $t$ hours is $t/4$:</p>
+$$N(t) = 500\cdot 3^{t/4}.$$
+<p>Then $N(10) = 500\cdot 3^{2.5} = 500 \cdot 9\sqrt{3} \approx 7{,}794$ cells.</p>
+<p><strong>Problem-solving application.</strong> A drug has a half-life of 6 hours, and a patient receives 200 mg. When will less than 25 mg remain?</p>
+<li><strong>Model:</strong> $A(t) = 200\left(\tfrac12\right)^{t/6}$.</li>
+<li><strong>Set up:</strong> $200\left(\tfrac12\right)^{t/6} < 25$, so $\left(\tfrac12\right)^{t/6} < \tfrac18 = \left(\tfrac12\right)^3$.</li>
+<li><strong>Solve:</strong> Because the base is less than 1, the function is decreasing, so comparing exponents <em>reverses</em> the inequality: $t/6 > 3$, giving $t > 18$ hours.</li>
+<p>When the two sides cannot be written with a common base, take logarithms. For a 30 mg threshold:</p>
+$$\frac{t}{6}\ln\tfrac12 < \ln 0.15 \;\Rightarrow\; t > 6\cdot\frac{\ln 0.15}{\ln 0.5}\approx 16.4 \text{ hours}.$$
+<p>Dividing by $\ln\frac12$, a negative number, again flips the inequality.</p>
+<p><strong>Strategy.</strong> Identify the initial value, the growth or decay factor, and the time needed to apply that factor once. Then write $A(t)=A_0 b^{t/T}$ and solve for the unknown.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

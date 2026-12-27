@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-rule">Power Rule</h2>
+<p><strong>Definition.</strong> For any real constant $n$, the power rule states that</p>
+$$\frac{d}{dx}\,x^n = n\,x^{n-1}.$$
+<p>Bring the exponent down as a coefficient, then reduce the exponent by one. It holds wherever both sides are defined. For example, $\sqrt{x}$ is differentiable only for $x>0$.</p>
+<p><strong>Why it works</strong> (positive integer $n$). By the binomial theorem,</p>
+$$(x+h)^n = x^n + n x^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \dots + h^n.$$
+<p>Subtract $x^n$ and divide by $h$:</p>
+$$\frac{(x+h)^n - x^n}{h} = n x^{n-1} + \binom{n}{2}x^{n-2}h + \dots + h^{n-1}.$$
+<p>As $h \to 0$, every term containing $h$ vanishes, leaving $n x^{n-1}$. Extending the rule to all real $n$ (for $x>0$) uses $x^n = e^{n\ln x}$ and the chain rule.</p>
+<p><strong>Worked example.</strong> Differentiate $f(x) = 4x^3 - \dfrac{6}{x^2} + 8\sqrt{x} + 7$.</p>
+<p>First rewrite every term as a power:</p>
+$$f(x) = 4x^3 - 6x^{-2} + 8x^{1/2} + 7.$$
+<p>Differentiate term by term, keeping constant multipliers. The constant $7$ has derivative $0$.</p>
+$$f'(x) = 12x^2 + 12x^{-3} + 4x^{-1/2} = 12x^2 + \frac{12}{x^3} + \frac{4}{\sqrt{x}}.$$
+<p><strong>Problem-solving application.</strong> An open-topped box with a square base of side $x$ cm must hold $32$ cm³. What dimensions use the least material?</p>
+<p>The height is $h = 32/x^2$, so the surface area is</p>
+$$A(x) = x^2 + 4xh = x^2 + 128x^{-1}, \qquad x>0.$$
+<p>Apply the power rule:</p>
+$$A'(x) = 2x - 128x^{-2}.$$
+<p>Setting $A'(x)=0$ gives $x^3 = 64$, so $x = 4$. Since $A''(x) = 2 + 256x^{-3} > 0$ for all $x>0$, this is the absolute minimum. The box should be $4 \times 4 \times 2$ cm, using $48$ cm² of material.</p>
+<p><strong>Watch out.</strong> The power rule requires a variable base and a constant exponent. It does <strong>not</strong> apply to $2^x$, whose derivative is $2^x \ln 2$. For a composite such as $(3x+1)^5$, you also need the chain rule: the derivative is $5(3x+1)^4 \cdot 3$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

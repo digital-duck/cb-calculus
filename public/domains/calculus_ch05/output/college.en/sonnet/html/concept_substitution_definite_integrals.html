@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substitution Definite Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="substitution-definite-integrals">Substitution Definite Integrals</h2>
+<p><strong>Substitution in a definite integral</strong> rewrites both the integrand <em>and</em> the limits in terms of a new variable $u = g(x)$. You can then evaluate entirely in $u$, without ever returning to $x$.</p>
+<p><strong>Theorem.</strong> If $g'$ is continuous on $[a,b]$ and $f$ is continuous on the range of $g$, then</p>
+$$\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+<p><strong>Proof.</strong> Let $F$ be an antiderivative of $f$. By the chain rule, $\frac{d}{dx}F(g(x)) = f(g(x))\,g'(x)$. Applying the Fundamental Theorem of Calculus to each side of the formula gives $F(g(b)) - F(g(a))$. $\qquad\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Evaluate $\displaystyle\int_0^2 2x(x^2+1)^3\,dx$.</p>
+<li><strong>Choose</strong> $u = x^2+1$, so $du = 2x\,dx$.</li>
+<li><strong>Convert the limits:</strong> $x=0 \Rightarrow u=1$, and $x=2 \Rightarrow u=5$.</li>
+<li><strong>Integrate in $u$:</strong></li>
+$$\int_1^5 u^3\,du = \left[\frac{u^4}{4}\right]_1^5 = \frac{625-1}{4} = 156.$$
+<p>A common error is writing $\int_0^2 u^3\,du$. The limits $0$ and $2$ are values of $x$, not of $u$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Reversed limits.</strong> Evaluate $\displaystyle\int_0^{\pi/2} \frac{\sin x}{1+\cos^2 x}\,dx$.</p>
+<p>Let $u=\cos x$, so $du = -\sin x\,dx$. The limits become $u=1$ and $u=0$. Keep them in that order, then use the negative sign to flip them:</p>
+$$-\int_1^0 \frac{du}{1+u^2} = \int_0^1 \frac{du}{1+u^2} = \arctan 1 - \arctan 0 = \frac{\pi}{4}.$$
+<p><strong>Motion.</strong> A particle has velocity $v(t) = \dfrac{t}{\sqrt{t^2+9}}$ m/s. Find its displacement for $0 \le t \le 4$ seconds.</p>
+<p>Let $u = t^2+9$, so $t\,dt = \tfrac12 du$, with limits $9$ and $25$:</p>
+$$\int_0^4 v(t)\,dt = \frac12\int_9^{25} u^{-1/2}\,du = \Big[\sqrt{u}\Big]_9^{25} = 2 \text{ m}.$$
+<p><strong>Shortcut to watch for.</strong> In $\int_{-1}^{1} x\cos(x^2)\,dx$, setting $u=x^2$ makes both limits equal to $1$, so the integral is $0$. The theorem does not require $g$ to be one-to-one.</p>
+<p><strong>Strategy:</strong> look for an inner function whose derivative appears as a factor (up to a constant), then change the integrand, differential, and limits together.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

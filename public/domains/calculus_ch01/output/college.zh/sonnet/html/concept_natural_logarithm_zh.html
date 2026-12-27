@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Logarithm | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="natural-logarithm">Natural Logarithm</h2>
+<h3 id="定义">定义</h3>
+<p><strong>自然对数</strong> $\ln x=\log_e x$ 是自然指数函数 $e^x$ 的反函数，其中 $e\approx 2.71828$：</p>
+$$y=\ln x \iff e^y=x,\qquad x>0$$
+<p>它的定义域为 $(0,\infty)$，值域为 $\mathbb{R}$，并满足 $\ln 1=0$、$\ln e=1$。对 $a,b>0$ 及任意实数 $r$，有：</p>
+$$\ln(ab)=\ln a+\ln b,\quad \ln\frac{a}{b}=\ln a-\ln b,\quad \ln a^r=r\ln a$$
+<p><strong>定理：</strong> $\dfrac{d}{dx}\ln x=\dfrac{1}{x}$（$x>0$）。</p>
+<p><strong>证明：</strong> 令 $y=\ln x$，则 $e^y=x$。指数函数可导且导数恒不为零，故其反函数可导。两边对 $x$ 求导得 $e^y\,y'=1$，因此 $y'=1/e^y=1/x$。$\blacksquare$</p>
+<p>结合 $\ln 1=0$，可得积分表示 $\ln x=\displaystyle\int_1^x \frac{dt}{t}$。</p>
+<h3 id="例题">例题</h3>
+<p>解方程 $\ln x+\ln(x-1)=\ln 6$。</p>
+<p><strong>第一步：</strong> 先确定定义域。需要 $x>0$ 且 $x-1>0$，即 $x>1$。</p>
+<p><strong>第二步：</strong> 合并对数，得 $\ln[x(x-1)]=\ln 6$。</p>
+<p><strong>第三步：</strong> $\ln$ 是一一对应的函数，故 $x^2-x-6=0$，解得 $x=3$ 或 $x=-2$。</p>
+<p><strong>第四步：</strong> $x=-2$ 不在定义域内，应舍去。答案为 $x=3$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：放射性测年。</strong> 碳-14 的半衰期约为 $5730$ 年。某木材样本中的碳-14 含量只剩原来的 $30\%$，它大约有多古老？</p>
+<p>由 $N(t)=N_0e^{-kt}$ 和半衰期条件，得 $k=\dfrac{\ln 2}{5730}$。再令 $e^{-kt}=0.30$，两边取自然对数：</p>
+$$t=-\frac{\ln 0.30}{k}=-\frac{5730\ln 0.30}{\ln 2}\approx 9953\text{ 年}$$
+<p>关键技巧是：<strong>当未知数位于指数上时，两边取对数。</strong></p>
+<p><strong>应用二：比较 $e^\pi$ 与 $\pi^e$。</strong> 设 $f(x)=\dfrac{\ln x}{x}$，则</p>
+$$f'(x)=\frac{1-\ln x}{x^2}$$
+<p>当 $0<x<e$ 时 $f'>0$，当 $x>e$ 时 $f'<0$，所以 $f$ 在 $x=e$ 处取得唯一最大值。于是 $\dfrac{\ln e}{e}>\dfrac{\ln\pi}{\pi}$，即 $\pi>e\ln\pi$。两边取指数，得 $e^\pi>\pi^e$。无需计算器即可完成比较。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="linear-function">Linear Function</h2>
-<p>A <strong>linear function</strong> is a function of the form $f(x) = mx + b$, where $m$ is the slope and $b$ is the y-intercept. The word <em>linear</em> reflects the geometry: the graph is always a straight line. Two properties define linearity algebraically — additivity ($f(x_1 + x_2) = f(x_1) + f(x_2)$) and homogeneity ($f(cx) = cf(x)$) — but for a general linear function with a nonzero intercept, only the slope relationship needs to hold: equal changes in input produce equal changes in output. That constancy of rate is the core idea.</p>
-<p><strong>Worked example.</strong> A water tank drains at a steady rate of 15 liters per minute. At $t = 0$ the tank holds 300 liters. Model the volume and find when the tank is empty.</p>
-<p>Set up the function: the volume decreases at a constant rate, so</p>
-$$V(t) = 300 - 15t$$
-<p>Here $m = -15$ (liters per minute) and $b = 300$ (initial volume). To find when the tank empties, set $V(t) = 0$:</p>
-$$300 - 15t = 0 \implies t = \frac{300}{15} = 20 \text{ minutes}$$
-<p>The tank is empty after 20 minutes. Notice the slope carried a physical unit — liters per minute — which is almost always more meaningful than the abstract number alone.</p>
-<p><strong>Problem-solving application.</strong> Linear functions are the go-to model whenever a quantity changes at a <em>constant rate</em>, because that single rate determines everything else. Given any two points $(x_1, y_1)$ and $(x_2, y_2)$ on the line, you can recover the slope:</p>
-$$m = \frac{y_2 - y_1}{x_2 - x_1}$$
-<p>then substitute one point into $y = mx + b$ to solve for $b$. From that fully determined function you can extrapolate (predict values outside the data range) or interpolate (estimate values between known points).</p>
-<p>A caution: extrapolation assumes the rate stays constant, which physical and social systems rarely guarantee indefinitely. The draining tank empties at $t = 20$; the function $V(t)$ produces negative values for $t > 20$, which is mathematically valid but physically meaningless. Always check whether the domain makes sense for the context, and treat predictions far outside your observed range as estimates, not facts. Linear functions are powerful precisely because they are simple — but that simplicity is an assumption you have to earn, not a default.</p>
+<p><strong>Definition.</strong> A <em>linear function</em> has the form</p>
+$$f(x) = ax + b,$$
+<p>where $a$ and $b$ are constants. Its graph is a straight line with <strong>slope</strong> $a$ and <strong>y-intercept</strong> $(0, b)$, since $f(0) = b$.</p>
+<p>The defining property is a <strong>constant rate of change</strong>. For any $x_1 \neq x_2$,</p>
+$$\frac{f(x_2) - f(x_1)}{x_2 - x_1} = \frac{(ax_2 + b) - (ax_1 + b)}{x_2 - x_1} = a.$$
+<p>So every one-unit increase in $x$ changes the output by exactly $a$. The line rises if $a>0$, falls if $a<0$, and is horizontal if $a=0$. (In linear algebra, "linear" is reserved for the case $b=0$; when $b \neq 0$ the function is called <em>affine</em>.)</p>
+<p><strong>Worked example.</strong> Find the linear function through $(2, 7)$ and $(5, 16)$.</p>
+<li>Compute the slope: $a = \dfrac{16-7}{5-2} = 3$.</li>
+<li>Substitute one point: $7 = 3(2) + b$, so $b = 1$.</li>
+<li>Write the function: $f(x) = 3x + 1$.</li>
+<li>Check the other point: $f(5) = 16$. ✓</li>
+<p><strong>Problem-solving application.</strong> Gym A charges a \$40 joining fee plus \$25 per month. Gym B charges no fee but \$33 per month. When is Gym A cheaper?</p>
+<p><em>Model.</em> Let $x$ be the number of months:</p>
+$$C_A(x) = 25x + 40, \qquad C_B(x) = 33x.$$
+<p><em>Solve.</em> Gym A is cheaper when</p>
+$$25x + 40 < 33x \iff 40 < 8x \iff x > 5.$$
+<p><em>Interpret.</em> The two cost the same (\$165) at 5 months. Gym B is cheaper for shorter memberships, and Gym A is cheaper from the 6th month onward. The slope is the recurring cost, and the intercept is the upfront cost.</p>
+<pre class="mermaid">flowchart LR
+    A["Real situation"] --> B["Find rate of change a"]
+    B --> C["Find starting value b"]
+    C --> D["Model f(x) = ax + b"]
+    D --> E["Solve equation or inequality"]
+    E --> F["Interpret in context"]</pre>
+<p><em>Steps for solving a problem with a linear model.</em></p>
+<p><strong>Strategy.</strong> Before using a linear model, check that equal steps in input produce equal changes in output. For data in a table, compute the slope between successive points. If the slopes differ, no single linear function fits the data exactly.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

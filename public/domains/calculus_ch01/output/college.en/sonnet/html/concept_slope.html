@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="slope">Slope</h2>
-<p><strong>Slope</strong> measures how steeply a line rises or falls as you move from left to right. More precisely, it is the ratio of the vertical change to the horizontal change between any two points on the line:</p>
-$$m = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
-<p>A positive slope means the line climbs; a negative slope means it falls; a slope of zero is a horizontal line; and an undefined slope (division by zero) corresponds to a vertical line. Because slope is constant along any straight line, it does not matter which two points you pick — you will always get the same ratio.</p>
-<hr>
-<p><strong>Worked example.</strong> A runner's position data shows she is at mile marker 2 at $t = 10$ minutes and at mile marker 6 at $t = 30$ minutes. What is the slope of her position-vs-time graph, and what does it represent?</p>
-<p>Using the formula:</p>
-$$m = \frac{6 - 2}{30 - 10} = \frac{4}{20} = 0.2 \text{ miles per minute}$$
-<p>The slope equals her speed — $0.2$ miles per minute, or $12$ mph. This illustrates that slope is not just a geometric property; it carries a real-world unit and meaning whenever the axes represent physical quantities.</p>
-<hr>
-<p><strong>Problem-solving application.</strong> Slope appears whenever you need to quantify a rate of change. Suppose a company's revenue was \$40{,}000 in January and \$55{,}000 in April (three months later). The slope of the revenue-vs-time line is:</p>
-$$m = \frac{55{,}000 - 40{,}000}{3 - 0} = \frac{15{,}000}{3} = \$5{,}000 \text{ per month}$$
-<p>You can now project forward: at this rate, revenue in July ($t = 6$) would be approximately $40{,}000 + 5{,}000 \times 6 = \$70{,}000$. This is linear extrapolation — valid as long as the underlying trend remains roughly constant.</p>
-<p>A common error is reversing the subtraction order for one coordinate but not the other. Always subtract in the same direction: $(y_2 - y_1)$ over $(x_2 - x_1)$, with the same point labeled "2" in both numerator and denominator. Mixing orders flips the sign and gives a slope that is off by a factor of $-1$.</p>
+<p><strong>Definition.</strong> The <strong>slope</strong> of a line measures how much $y$ changes for each one-unit increase in $x$. For two distinct points $(x_1,y_1)$ and $(x_2,y_2)$ on the line,</p>
+$$m=\frac{y_2-y_1}{x_2-x_1}=\frac{\Delta y}{\Delta x},\qquad x_2\neq x_1.$$
+<p>The sign of $m$ gives direction: positive lines rise from left to right, negative lines fall, and $m=0$ means horizontal. The size $|m|$ gives steepness. A vertical line has $\Delta x=0$, so its slope is <strong>undefined</strong>.</p>
+<p><strong>Why one number describes a whole line.</strong> Take any two points on the non-vertical line $y=mx+b$:</p>
+$$\frac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=\frac{m(x_2-x_1)}{x_2-x_1}=m.$$
+<p>The choice of points doesn't matter. This is what makes a line "straight": its rate of change is constant.</p>
+<pre class="mermaid">flowchart LR
+    A["Two points"] --> B{"Is Δx = 0?"}
+    B -- Yes --> C["Vertical: undefined"]
+    B -- No --> D["m = Δy / Δx"]
+    D --> E["m > 0: rises"]
+    D --> F["m < 0: falls"]
+    D --> G["m = 0: horizontal"]</pre>
+<p><em>Deciding a line's slope and direction from two points.</em></p>
+<p><strong>Worked example.</strong> Find the line through $(2,7)$ and $(6,-1)$.</p>
+$$m=\frac{-1-7}{6-2}=\frac{-8}{4}=-2$$
+<p>The line falls 2 units for every 1 unit to the right. Using point-slope form, $y-7=-2(x-2)$, so $y=-2x+11$. Check the second point: $-2(6)+11=-1$ ✓.</p>
+<p>Subtract in the <strong>same order</strong> on top and bottom. Mixing the order flips the sign.</p>
+<p><strong>Problem-solving application.</strong> A water tank holds 450 liters at $t=5$ minutes and 330 liters at $t=13$ minutes. It drains at a constant rate. When will it be empty?</p>
+<li><strong>Find the slope, with units:</strong> $m=\dfrac{330-450}{13-5}=-15$ liters per minute.</li>
+<li><strong>Build the model:</strong> $V-450=-15(t-5)$, so $V=525-15t$.</li>
+<li><strong>Solve for empty:</strong> $0=525-15t$ gives $t=35$ minutes.</li>
+<li><strong>Interpret:</strong> the intercept $525$ is the volume at $t=0$, and the slope is the drain rate.</li>
+<p><strong>Try it.</strong> For what value of $k$ is the line through $(1,3)$ and $(4,k)$ perpendicular to $y=-\tfrac{1}{2}x+4$? Non-vertical perpendicular lines have slopes with product $-1$, so you need $m=2$. Then $\dfrac{k-3}{4-1}=2$, which gives $k=9$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

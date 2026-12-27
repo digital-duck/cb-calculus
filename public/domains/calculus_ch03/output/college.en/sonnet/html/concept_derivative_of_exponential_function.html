@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Of Exponential Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-of-exponential-function">Derivative Of Exponential Function</h2>
+<p><strong>Definition.</strong> For a base $b>0$, the derivative of $f(x)=b^x$ follows from the limit definition:</p>
+$$f'(x)=\lim_{h\to 0}\frac{b^{x+h}-b^x}{h}=b^x\lim_{h\to 0}\frac{b^h-1}{h}$$
+<p>The remaining limit does not depend on $x$. It equals $f'(0)$, the slope of $b^x$ at $x=0$. So every exponential function changes at a rate proportional to its current value.</p>
+<p>The number $e\approx 2.71828$ is defined as the base that makes this constant exactly 1:</p>
+$$\lim_{h\to0}\frac{e^h-1}{h}=1 \quad\Longrightarrow\quad \frac{d}{dx}e^x=e^x$$
+<p><strong>General base.</strong> Since $b^x=e^{x\ln b}$, the chain rule gives</p>
+$$\frac{d}{dx}b^x=b^x\ln b,\qquad \frac{d}{dx}e^{u(x)}=e^{u(x)}\,u'(x)$$
+<p>The function increases when $b>1$ (since $\ln b>0$) and decreases when $0<b<1$.</p>
+<p><strong>Worked example.</strong> Differentiate $y=3x^2e^{x}+5\cdot 2^{-4x}$.</p>
+<p>For the first term, use the product rule:</p>
+$$\frac{d}{dx}\left(3x^2e^x\right)=6xe^x+3x^2e^x=3xe^x(x+2)$$
+<p>For the second term, use the general-base rule with inner function $u=-4x$, so $u'=-4$:</p>
+$$\frac{d}{dx}\left(5\cdot 2^{-4x}\right)=5\cdot 2^{-4x}\cdot\ln 2\cdot(-4)=-20\ln 2\cdot 2^{-4x}$$
+<p>Therefore $y'=3xe^x(x+2)-20\ln 2\cdot 2^{-4x}$.</p>
+<p><strong>Problem-solving application.</strong> A drug's concentration in the blood is $C(t)=80e^{-0.25t}$ mg/L, with $t$ in hours. How fast is it falling at $t=4$, and when is the rate of decline only $5$ mg/L per hour?</p>
+<p>Differentiate:</p>
+$$C'(t)=80e^{-0.25t}(-0.25)=-20e^{-0.25t}$$
+<p>At $t=4$:</p>
+$$C'(4)=-20e^{-1}\approx -7.36 \text{ mg/L per hour}$$
+<p>For the second question, set $C'(t)=-5$:</p>
+$$-20e^{-0.25t}=-5\;\Rightarrow\; e^{-0.25t}=\tfrac14\;\Rightarrow\; t=4\ln 4\approx 5.55 \text{ hours}$$
+<p>Notice that $C'(t)=-0.25\,C(t)$: the drug is eliminated at 25% of the current amount per hour, as a continuous rate. Whenever a quantity satisfies $y'=ky$, its solution is $y=y_0e^{kt}$. This is why exponentials model radioactive decay, continuously compounded interest, and unrestricted population growth.</p>
+<p><strong>Common pitfall.</strong> The power rule does not apply here. The derivative of $2^x$ is $2^x\ln 2$, <strong>not</strong> $x\,2^{x-1}$. Use the power rule when the variable is in the base, and the exponential rule when it is in the exponent.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

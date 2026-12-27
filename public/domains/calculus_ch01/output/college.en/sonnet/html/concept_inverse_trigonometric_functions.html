@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Trigonometric Functions | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-trigonometric-functions">Inverse Trigonometric Functions</h2>
+<p><strong>Definition.</strong> An inverse trigonometric function answers the question "Which angle has this trigonometric value?" Because sine, cosine, and tangent are periodic, each output repeats infinitely often, so none is one-to-one. We restrict each domain to an interval where the function is one-to-one and still takes every value in its range. The inverse returns the angle in that interval, called the <strong>principal value</strong>.</p>
+<p>| Function | Meaning | Domain | Range | |---|---|---|---| | $y=\sin^{-1}x$ | $\sin y = x$ | $[-1,1]$ | $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ | | $y=\cos^{-1}x$ | $\cos y = x$ | $[-1,1]$ | $[0,\pi]$ | | $y=\tan^{-1}x$ | $\tan y = x$ | $(-\infty,\infty)$ | $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ |</p>
+<p>These are also written $\arcsin$, $\arccos$, and $\arctan$. The superscript $-1$ denotes an inverse function, <strong>not</strong> a reciprocal: $\sin^{-1}x \neq 1/\sin x$.</p>
+<p><strong>Worked example.</strong> Evaluate (a) $\sin^{-1}\!\left(\sin\frac{5\pi}{6}\right)$ and (b) $\cos\!\left(\tan^{-1}x\right)$.</p>
+<p>(a) Since $\sin\frac{5\pi}{6}=\frac12$, we need the angle in $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ whose sine is $\frac12$. The answer is $\frac{\pi}{6}$, not $\frac{5\pi}{6}$. The identity $\sin^{-1}(\sin\theta)=\theta$ holds only when $\theta$ lies in the restricted interval.</p>
+<p>(b) Let $\theta=\tan^{-1}x$, so $\tan\theta=x$. Because $\theta\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$, $\cos\theta>0$. Using $1+\tan^2\theta=\sec^2\theta$,</p>
+$$\cos(\tan^{-1}x)=\frac{1}{\sqrt{1+x^2}}.$$
+<p><strong>Problem-solving application.</strong> A calculator gives only the principal value, so you must use symmetry and context to find the angle you actually want.</p>
+<p><em>Solve $\sin t = 0.6$ on $[0,2\pi)$.</em> The calculator gives $t_1=\sin^{-1}(0.6)\approx 0.644$. Sine is also positive in Quadrant II, so $t_2=\pi-t_1\approx 2.498$.</p>
+<p><em>A robot at the origin must face a target at $(-3,4)$. What is its heading, measured counterclockwise from the positive $x$-axis?</em> Direct substitution gives $\tan^{-1}\!\left(\frac{4}{-3}\right)\approx -0.927$, which points into Quadrant IV, the opposite direction. The target is in Quadrant II, so add $\pi$:</p>
+$$\theta \approx -0.927+\pi = 2.214 \text{ rad} \approx 126.9^\circ.$$
+<p>Programming languages handle this with <code>atan2(y, x)</code>, which uses the signs of both coordinates to select the correct quadrant.</p>
+<p><strong>Strategy:</strong> find the principal value, identify every quadrant consistent with the problem, then adjust and check the result.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

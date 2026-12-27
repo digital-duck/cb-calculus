@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constant Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="constant-rule">Constant Rule</h2>
+<p><strong>定义</strong></p>
+<p>若 $f(x)=c$（$c$ 为常数），则对任意实数 $x$，有</p>
+$$\frac{d}{dx}\,c = 0$$
+<p>这就是<strong>常数法则</strong>。直观上，导数衡量函数值的瞬时变化率，而常数函数的值从不改变，它的图像是一条水平直线，斜率处处为零。</p>
+<p><strong>证明</strong></p>
+<p>由导数的极限定义：</p>
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}=\lim_{h\to 0}\frac{c-c}{h}=\lim_{h\to 0}0=0$$
+<p>注意：取极限时 $h\neq 0$，所以分式 $\dfrac{0}{h}$ 恒等于 $0$，并不是不定式 $\dfrac{0}{0}$。$\blacksquare$</p>
+<pre class="mermaid">flowchart LR
+    A["常数函数 f(x) = c"] --> B["函数增量 f(x+h) − f(x) = 0"]
+    B --> C["差商 0 / h = 0（h ≠ 0）"]
+    C --> D["取极限 h → 0"]
+    D --> E["导数 f′(x) = 0"]</pre>
+<p><em>图：由常数函数出发，经差商与极限得出导数为零。</em></p>
+<p><strong>例题</strong></p>
+<p>求下列函数的导数：(a) $y=7$；(b) $y=\pi^3$；(c) $y=e^2+\ln 5$。</p>
+<p>三者都不含自变量 $x$，因此都是常数，导数均为 $0$。</p>
+<p>常见错误是对 (b) 套用幂法则，写成 $3\pi^2$。幂法则适用于“变量的常数次幂” $x^n$，而 $\pi^3$ 只是一个固定的数。</p>
+<p><strong>解题应用</strong></p>
+<p><em>问题 1：</em> 设 $g(x)=x^2+k^2$，其中 $k$ 为常数。求 $g'(3)$。</p>
+<p>对 $x$ 求导时，$k^2$ 视为常数。结合和法则：</p>
+$$g'(x)=2x+0=2x,\qquad g'(3)=6$$
+<p>结果与 $k$ 无关：改变 $k$ 只会使图像上下平移，不改变切线斜率。</p>
+<p><em>问题 2：</em> 已知对所有实数 $x$ 都有 $f'(x)=0$，且 $f(2)=5$。求 $f(100)$。</p>
+<p>这里用到常数法则的<strong>逆命题</strong>：若函数在某个区间上导数处处为零，则它在该区间上为常数。它并非由常数法则直接推出，而需借助拉格朗日中值定理：对任意 $a<b$，存在 $\xi\in(a,b)$ 使</p>
+$$f(b)-f(a)=f'(\xi)(b-a)=0$$
+<p>因此 $f$ 恒为常数，$f(100)=5$。</p>
+<p>“区间”这一条件不可省略。例如，定义在 $x\neq 0$ 上的函数 $f(x)=\dfrac{x}{|x|}$ 导数处处为零，但在两侧分别取 $-1$ 和 $1$，并不是同一个常数。这一结论也解释了为什么不定积分要加上任意常数 $C$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

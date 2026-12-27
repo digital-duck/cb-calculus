@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radian Measure | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radian-measure">Radian Measure</h2>
+<p><strong>定义。</strong> 在单位圆（半径为 $1$）上，若一个圆心角所对的弧长为 $\theta$，则该角的<strong>弧度数</strong>就是 $\theta$。因此，弧长为 $1$ 时，圆心角为 $1$ 弧度（rad）。角的旋转方向决定符号：逆时针为正，顺时针为负。</p>
+<p>对半径为 $r$ 的任意圆，若圆心角所对弧长为 $s$，则</p>
+$$\theta=\frac{s}{r},\qquad \text{即}\quad s=r\theta \quad (0\le\theta\le 2\pi).$$
+<p><strong>为什么与半径无关？</strong> 半径为 $r$ 的圆可由单位圆放大 $r$ 倍得到。放大时角度不变，所有长度都乘以 $r$，所以弧长由 $\theta$ 变为 $r\theta$，比值 $s/r$ 保持为 $\theta$。弧度是两个长度之比，因而是无量纲量。</p>
+<p><strong>换算。</strong> 整个圆周长为 $2\pi r$，故一周等于 $2\pi$ rad，即 $\pi\ \text{rad}=180^\circ$。由此得 $1\ \text{rad}\approx 57.3^\circ$。</p>
+<p><strong>扇形面积。</strong> 扇形占整个圆的比例为 $\theta/2\pi$，所以</p>
+$$A=\frac{\theta}{2\pi}\cdot\pi r^2=\frac12 r^2\theta.$$
+<p><strong>例题。</strong> 半径为 $6$ cm 的圆中，圆心角为 $150^\circ$。求弧长和扇形面积。</p>
+<p>先换算为弧度：$\theta=150\cdot\dfrac{\pi}{180}=\dfrac{5\pi}{6}$。于是</p>
+$$s=6\cdot\frac{5\pi}{6}=5\pi\ \text{cm},\qquad A=\frac12\cdot 36\cdot\frac{5\pi}{6}=15\pi\ \text{cm}^2.$$
+<p>注意：若直接把 $150$ 代入 $s=r\theta$，会得到 $900$ cm，远大于整个圆周长 $12\pi$ cm。以上公式<strong>只在弧度制下成立</strong>。</p>
+<p><strong>解题应用：车轮的速度。</strong> 自行车车轮半径为 $0.35$ m，每分钟转 $120$ 圈。假设车轮不打滑，车速是多少？</p>
+<li><strong>求角速度。</strong> 每圈为 $2\pi$ rad，故 $\omega=\dfrac{120\times 2\pi}{60}=4\pi\ \text{rad/s}$。</li>
+<li><strong>建立关系。</strong> 对 $s=r\theta$ 两边关于时间求变化率（$r$ 为常数），得 $v=r\omega$。</li>
+<li><strong>计算。</strong> $v=0.35\times 4\pi=1.4\pi\approx 4.40$ m/s，约为 $15.8$ km/h。</li>
+<p>解这类问题时，先把所有角量换成弧度，再用 $s=r\theta$ 或 $v=r\omega$ 连接“转动”与“直线运动”。弧度制在微积分中同样关键：只有当 $x$ 以弧度计时，才有 $\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$ 和 $(\sin x)'=\cos x$。</p>
+<p><strong>自测：</strong> 钟表分针长 $10$ cm，经过 $20$ 分钟，针尖走过多远？（答案：$\theta$ 的大小为 $2\pi/3$，故 $s=20\pi/3$ cm。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

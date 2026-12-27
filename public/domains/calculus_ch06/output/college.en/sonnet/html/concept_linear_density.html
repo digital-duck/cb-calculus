@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Density | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-density">Linear Density</h2>
+<p><strong>Definition.</strong> The <strong>linear density</strong> $\lambda(x)$ of a thin rod is its mass per unit length at position $x$, measured in kg/m. If a short piece from $x$ to $x+\Delta x$ has mass $\Delta m$, then $\Delta m/\Delta x$ is its <em>average</em> density. The density <em>at a point</em> is the limit</p>
+$$\lambda(x)=\lim_{\Delta x\to 0}\frac{\Delta m}{\Delta x}=\frac{dm}{dx},$$
+<p>where $m(x)$ is the mass of the rod between its left end ($x=0$) and position $x$. So density is the derivative of accumulated mass. By the Fundamental Theorem of Calculus, for continuous $\lambda$ on a rod of length $L$,</p>
+$$m(x)=\int_0^x \lambda(s)\,ds, \qquad M=\int_0^L \lambda(x)\,dx.$$
+<p>For a <strong>uniform</strong> rod, $\lambda$ is constant and this reduces to $M=\lambda L$. When $\lambda$ varies, you must integrate: each slice contributes $dm=\lambda(x)\,dx$.</p>
+<p><strong>Worked example.</strong> A 2 m rod has $\lambda(x)=3+2x$ kg/m, so it gets heavier toward the right. Its total mass is</p>
+$$M=\int_0^2 (3+2x)\,dx=\left[3x+x^2\right]_0^2=10\text{ kg}.$$
+<p>The average density is $M/L = 5$ kg/m. Here it equals $\lambda(1)$, the midpoint value, but only because $\lambda$ is linear.</p>
+<p><strong>Problem-solving application.</strong> <em>Where does this rod balance, and where should you cut it to get two equal masses?</em></p>
+<p>The balance point is the <strong>center of mass</strong>, which weights each position by the mass located there:</p>
+$$\bar{x}=\frac{1}{M}\int_0^L x\,\lambda(x)\,dx=\frac{1}{10}\int_0^2 (3x+2x^2)\,dx=\frac{1}{10}\left(6+\frac{16}{3}\right)=\frac{17}{15}\approx 1.13\text{ m}.$$
+<p>The equal-mass cut at $x=a$ requires $m(a)=M/2$:</p>
+$$3a+a^2=5 \;\Longrightarrow\; a=\frac{-3+\sqrt{29}}{2}\approx 1.19\text{ m}.$$
+<p>We reject the negative root because it lies off the rod.</p>
+<p>Notice that the two answers differ. The center of mass balances <strong>torques</strong>, so mass far from the pivot counts for more. The cut balances only <strong>mass</strong>. Both points lie right of the geometric midpoint, toward the heavier end.</p>
+<p><strong>Strategy.</strong> For any variable-density problem:</p>
+<li>Write the mass of a slice, $dm=\lambda(x)\,dx$.</li>
+<li>Multiply by whatever the question weights it by ($1$ for mass, $x$ for center of mass, $x^2$ for moment of inertia about $x=0$).</li>
+<li>Integrate over the rod.</li>
+<li>Check units and whether the result is physically plausible.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

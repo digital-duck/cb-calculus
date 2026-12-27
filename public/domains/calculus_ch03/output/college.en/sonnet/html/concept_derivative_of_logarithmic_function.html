@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Of Logarithmic Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-of-logarithmic-function">Derivative Of Logarithmic Function</h2>
+<p><strong>Definition.</strong> For $x>0$, the natural logarithm has derivative</p>
+$$\frac{d}{dx}\ln x=\frac{1}{x}.$$
+<p><strong>Why it is true.</strong> Let $y=\ln x$, which means $e^y=x$. Because $\ln x$ is the inverse of the differentiable function $e^x$, whose derivative is never zero, $y$ is differentiable. Differentiating both sides implicitly gives</p>
+$$e^y\,\frac{dy}{dx}=1 \quad\Longrightarrow\quad \frac{dy}{dx}=\frac{1}{e^y}=\frac{1}{x}.$$
+<p>For another base $b>0$, $b\neq 1$, use the change-of-base formula $\log_b x=\dfrac{\ln x}{\ln b}$. Since $\ln b$ is a constant,</p>
+$$\frac{d}{dx}\log_b x=\frac{1}{x\ln b}.$$
+<p>Combined with the chain rule, for a differentiable $u(x)\neq 0$,</p>
+$$\frac{d}{dx}\ln|u|=\frac{u'}{u}.$$
+<p>The absolute value extends the rule to negative inputs. The ratio $u'/u$ is the <em>relative rate of change</em> of $u$.</p>
+<p><strong>Worked example.</strong> Differentiate $f(x)=\log_2(3x^2+5)$.</p>
+<p>The inside function is $u=3x^2+5$, so $u'=6x$. Applying the base-$2$ rule with the chain rule:</p>
+$$f'(x)=\frac{6x}{(3x^2+5)\ln 2}.$$
+<p>At $x=1$, the slope is $f'(1)=\dfrac{6}{8\ln 2}\approx 1.08$.</p>
+<p><strong>Problem-solving application: logarithmic differentiation.</strong> Find the minimum value of $g(x)=x^x$ for $x>0$.</p>
+<p>The power rule does not apply because the exponent varies, and the exponential rule $a^x$ does not apply because the base varies. Taking logarithms moves the exponent down:</p>
+$$\ln g = x\ln x.$$
+<p>Differentiate both sides, using the chain rule on the left and the product rule on the right:</p>
+$$\frac{g'}{g}=\ln x+x\cdot\frac{1}{x}=\ln x+1.$$
+<p>Therefore $g'(x)=x^x(\ln x+1)$. Since $x^x>0$, the sign of $g'$ depends only on $\ln x+1$, which is zero at $x=1/e$, negative before it, and positive after it. So the minimum is</p>
+$$g(1/e)=e^{-1/e}\approx 0.692.$$
+<p><strong>Strategy check.</strong> Before differentiating a complicated logarithm, simplify it with log laws. For instance, when $x>1$,</p>
+$$\ln\frac{x^3}{\sqrt{x-1}}=3\ln x-\tfrac12\ln(x-1),$$
+<p>whose derivative is immediately $\dfrac{3}{x}-\dfrac{1}{2(x-1)}$, with no quotient rule needed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

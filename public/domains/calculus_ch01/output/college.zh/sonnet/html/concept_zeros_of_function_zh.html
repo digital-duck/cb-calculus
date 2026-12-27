@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeros Of Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="zeros-of-function">Zeros Of Function</h2>
+<p><strong>定义</strong>：若实数 $a$ 满足 $f(a)=0$，则称 $a$ 为函数 $f$ 的<strong>零点</strong>。零点是一个数，不是点；图像与 $x$ 轴的交点是 $(a,0)$。因此以下三种说法等价：$a$ 是 $f$ 的零点；$a$ 是方程 $f(x)=0$ 的实根；$a$ 是图像与 $x$ 轴交点的横坐标。</p>
+<p>对多项式 $p(x)$，有<strong>因式定理</strong>：$p(a)=0 \iff (x-a)$ 是 $p(x)$ 的因式。若因式 $(x-a)$ 恰好出现 $m$ 次，则称 $a$ 为 $m$ 重零点：$m$ 为奇数时，图像穿过 $x$ 轴；$m$ 为偶数时，图像与 $x$ 轴相切后折返。</p>
+<p><strong>例题</strong>：求 $f(x)=x^3-2x^2-5x+6$ 的零点。</p>
+<li><strong>试根</strong>：整数根只可能是常数项 $6$ 的因数。代入得 $f(1)=0$。</li>
+<li><strong>降次</strong>：提出因式 $(x-1)$，得 $f(x)=(x-1)(x^2-x-6)$。</li>
+<li><strong>分解</strong>：$f(x)=(x-1)(x-3)(x+2)$。</li>
+<p>所以零点为 $-2,\ 1,\ 3$，均为单重零点，图像在这三处都穿过 $x$ 轴。</p>
+<p><strong>解题应用：无法因式分解时怎么办？</strong></p>
+<p><strong>零点存在定理</strong>：若 $f$ 在 $[a,b]$ 上连续，且 $f(a)f(b)<0$，则 $f$ 在 $(a,b)$ 内至少有一个零点。它是介值定理的直接推论。</p>
+<p><strong>问题</strong>：证明 $g(x)=x^3+x-3$ 恰有一个零点，并把它限定在长度为 $0.125$ 的区间内。</p>
+<p><strong>存在性</strong>：$g$ 是连续函数，且 $g(1)=-1<0$，$g(2)=7>0$，故 $(1,2)$ 内有零点。</p>
+<p><strong>唯一性</strong>：$g'(x)=3x^2+1>0$，所以 $g$ 在 $\mathbb{R}$ 上严格递增，至多有一个零点。</p>
+<p><strong>逼近（二分法）</strong>：每次取中点，保留两端函数值异号的那一半。</p>
+<p>| 中点 $c$ | $g(c)$ 的值 | 新区间 | |---|---|---| | $1.5$ | $1.875>0$ | $(1,\ 1.5)$ | | $1.25$ | $\approx 0.203>0$ | $(1,\ 1.25)$ | | $1.125$ | $\approx -0.451<0$ | $(1.125,\ 1.25)$ |</p>
+<p>因此零点位于 $(1.125,\ 1.25)$。二分 $n$ 次后，区间长度为 $\dfrac{b-a}{2^n}$，可以达到任意所需精度。</p>
+<p><strong>注意</strong>：$f(a)f(b)>0$ <strong>不能</strong>说明区间内没有零点。例如 $h(x)=x^2$ 在 $[-1,1]$ 两端都为正，却有二重零点 $x=0$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

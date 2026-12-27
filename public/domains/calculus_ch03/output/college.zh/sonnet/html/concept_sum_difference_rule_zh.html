@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sum Difference Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sum-difference-rule">Sum Difference Rule</h2>
+<p><strong>和差法则</strong>：若函数 $f$ 与 $g$ 在点 $x$ 处均可导，则 $f \pm g$ 在该点也可导，且</p>
+$$\frac{d}{dx}\big[f(x) \pm g(x)\big] = f'(x) \pm g'(x)$$
+<p>也就是说，求导时可以“逐项处理”。</p>
+<p><strong>证明（以和为例）</strong>：令 $h(x)=f(x)+g(x)$，由导数定义，</p>
+$$h'(x)=\lim_{\Delta x\to 0}\left[\frac{f(x+\Delta x)-f(x)}{\Delta x}+\frac{g(x+\Delta x)-g(x)}{\Delta x}\right]=f'(x)+g'(x)$$
+<p>最后一步用到了极限的加法法则，其前提是两个极限都存在，这正是要求 $f$、$g$ 可导的原因。差的情形可由 $f-g=f+(-1)g$ 及常数倍法则得到。反复使用本法则，可推广到任意<strong>有限</strong>多项。</p>
+<p>注意：乘积<strong>不能</strong>逐项求导。例如 $(x\cdot x)'=2x$，而 $x'\cdot x'=1$。</p>
+<h3 id="例题">例题</h3>
+<p>求曲线 $y=x^4-8x^2+3$ 上切线水平的点。</p>
+<p>逐项求导：</p>
+$$y'=4x^3-16x=4x(x-2)(x+2)$$
+<p>水平切线意味着 $y'=0$，故 $x=0,\pm 2$。代回原函数，所求点为 $(0,3)$、$(-2,-13)$ 和 $(2,-13)$。</p>
+<h3 id="解题应用-直线运动">解题应用：直线运动</h3>
+<p>质点的位置为 $s(t)=t^3-6t^2+9t$（单位：米，$t\ge 0$，单位：秒）。求它在前 $4$ 秒内走过的总路程。</p>
+<p><strong>第一步：求速度。</strong></p>
+$$v(t)=s'(t)=3t^2-12t+9=3(t-1)(t-3)$$
+<p><strong>第二步：判断运动方向。</strong> 在 $(0,1)$ 和 $(3,4)$ 上 $v>0$，质点正向运动；在 $(1,3)$ 上 $v<0$，质点反向运动。</p>
+<p><strong>第三步：分段累加。</strong> 由 $s(0)=0$，$s(1)=4$，$s(3)=0$，$s(4)=4$，得</p>
+$$\text{总路程}=|4-0|+|0-4|+|4-0|=12\ \text{米}$$
+<p>而位移仅为 $s(4)-s(0)=4$ 米。可见，遇到“总路程”问题时，必须先用导数找出速度变号的时刻。</p>
+<p><strong>自测</strong>：该质点的加速度何时为零？对 $v(t)$ 再次逐项求导，可得 $a(t)=6t-12$，故 $t=2$ 秒。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

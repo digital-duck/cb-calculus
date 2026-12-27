@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="derivative">Derivative</h2>
-<p>The derivative of a function measures how fast its output changes relative to its input at any given point. More precisely, the derivative of $f$ at $x = a$ is the limit of the average rate of change as the interval shrinks to zero:</p>
-$$f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}$$
-<p>Geometrically, this limit is the slope of the tangent line to the graph of $f$ at the point $(a, f(a))$. When the limit exists, $f$ is said to be <strong>differentiable</strong> at $a$. The derivative function $f'(x)$ gives you that slope at every point simultaneously.</p>
-<p><strong>Worked Example.</strong> Find the derivative of $f(x) = x^2$ at $x = 3$.</p>
-<p>Apply the definition directly:</p>
-$$f'(3) = \lim_{h \to 0} \frac{(3+h)^2 - 9}{h} = \lim_{h \to 0} \frac{9 + 6h + h^2 - 9}{h} = \lim_{h \to 0} \frac{6h + h^2}{h} = \lim_{h \to 0}(6 + h) = 6$$
-<p>So the slope of $y = x^2$ at $x = 3$ is $6$, and the tangent line there is $y - 9 = 6(x - 3)$.</p>
-<p>In practice, the power rule $\frac{d}{dx} x^n = nx^{n-1}$ lets you skip the limit algebra: $f'(x) = 2x$, so $f'(3) = 6$ immediately.</p>
-<p><strong>Problem-Solving Application.</strong> A company's daily revenue (in thousands of dollars) is modeled by $R(x) = -2x^2 + 80x$, where $x$ is the number of units sold. To maximize revenue, you need the value of $x$ where the rate of change flips from positive to negative — that is, where $R'(x) = 0$.</p>
-<p>Differentiate: $R'(x) = -4x + 80$. Setting this equal to zero gives $x = 20$. Since $R''(x) = -4 < 0$, the function is concave down, confirming this is a maximum. Selling 20 units yields peak daily revenue of $R(20) = -2(400) + 80(20) = \$800{,}000$.</p>
-<p>This pattern — differentiate, set equal to zero, check concavity — is the core algorithm for optimization problems across physics, economics, and engineering. The derivative transforms a vague question ("where is the peak?") into a precise algebraic equation you can solve.</p>
+<p>The <strong>derivative</strong> of a function $f$ measures its instantaneous rate of change: how fast the output changes per unit change in the input, at one particular point.</p>
+<p>Over an interval from $x$ to $x+h$, the <em>average</em> rate of change is the difference quotient $\frac{f(x+h)-f(x)}{h}$. This is the slope of the secant line through two points on the graph. Shrinking the interval gives the derivative:</p>
+$$f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}$$
+<p>provided the limit exists. It is also written $\frac{df}{dx}$. Geometrically, $f'(a)$ is the slope of the tangent line at $x=a$. Its units are output units per input unit: if $s(t)$ is position in meters and $t$ is time in seconds, $s'(t)$ is velocity in m/s.</p>
+<p>A function is not differentiable where this limit fails to exist. For example, $f(x)=|x|$ has a corner at $0$: the slope is $-1$ from the left and $+1$ from the right.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Find the tangent line to $f(x)=x^2$ at $x=3$.</p>
+$$f'(x) = \lim_{h\to 0}\frac{(x+h)^2-x^2}{h} = \lim_{h\to 0}\frac{2xh+h^2}{h} = \lim_{h\to 0}(2x+h) = 2x$$
+<p>Notice that we cancel $h$ <em>before</em> taking the limit, since substituting $h=0$ immediately would give the undefined form $0/0$.</p>
+<p>The slope is $f'(3)=6$ and the point is $(3,9)$, so the tangent line is $y-9=6(x-3)$, or $y=6x-9$.</p>
+<p>The same method leads to the <strong>power rule</strong>, $\frac{d}{dx}x^n = nx^{n-1}$. Together with linearity, $(af+bg)' = af'+bg'$, it lets you differentiate any polynomial without computing limits each time.</p>
+<h3 id="problem-solving-application-optimization">Problem-solving application: optimization</h3>
+<p>You have 40 m of fencing to build a rectangular pen against a straight wall, so only three sides need fence. What dimensions maximize the area?</p>
+<li><strong>Model.</strong> Let $x$ be the length of each side perpendicular to the wall. The third side is $40-2x$, so $A(x)=x(40-2x)=40x-2x^2$, with $0<x<20$.</li>
+<li><strong>Differentiate.</strong> $A'(x)=40-4x$.</li>
+<li><strong>Find critical points.</strong> At a smooth interior maximum the tangent is horizontal, so set $A'(x)=0$, giving $x=10$.</li>
+<li><strong>Verify.</strong> $A'(x)>0$ for $x<10$ and $A'(x)<0$ for $x>10$. The area rises and then falls, so this is a maximum.</li>
+<p>The pen should be $10 \text{ m} \times 20 \text{ m}$, with area $200 \text{ m}^2$.</p>
+<p><strong>Try it:</strong> A ball's height is $h(t)=20t-5t^2$ meters after $t$ seconds. Use $h'(t)$ to find when it peaks and how high it gets. (Answer: $t=2$ s, $20$ m.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

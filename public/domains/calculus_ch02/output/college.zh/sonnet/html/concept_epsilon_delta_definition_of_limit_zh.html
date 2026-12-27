@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epsilon Delta Definition Of Limit | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="epsilon-delta-definition-of-limit">Epsilon Delta Definition Of Limit</h2>
+<p><strong>定义</strong>　设函数 $f$ 在点 $a$ 的某个去心邻域内有定义。若</p>
+$$\forall \varepsilon>0,\ \exists \delta>0,\ \text{使得}\ \ 0<|x-a|<\delta \implies |f(x)-L|<\varepsilon,$$
+<p>则称 $\lim_{x\to a}f(x)=L$。</p>
+<p>可以把它看作一场"挑战与应答"：对方给出任意小的输出误差 $\varepsilon$，你必须找到输入范围 $\delta$，保证误差达标。注意两点：</p>
+<li><strong>顺序</strong>：先给定 $\varepsilon$，再选 $\delta$，所以 $\delta$ 可以依赖 $\varepsilon$，但不能依赖 $x$。</li>
+<li><strong>去心</strong>：条件 $0<|x-a|$ 排除了 $x=a$，因此极限与 $f(a)$ 的值无关，甚至 $f(a)$ 可以没有定义。</li>
+<p><strong>例题</strong>　证明 $\lim_{x\to 2}(3x-1)=5$。</p>
+<p><em>分析（草稿）</em>：$|(3x-1)-5|=3|x-2|$。要使它小于 $\varepsilon$，只需 $|x-2|<\varepsilon/3$。</p>
+<p><em>证明</em>：任给 $\varepsilon>0$，取 $\delta=\varepsilon/3$。当 $0<|x-2|<\delta$ 时，</p>
+$$|(3x-1)-5|=3|x-2|<3\delta=\varepsilon. \qquad \blacksquare$$
+<p><strong>解题应用：非线性函数</strong>　证明 $\lim_{x\to 3}x^2=9$。</p>
+<p>先因式分解：$|x^2-9|=|x+3|\,|x-3|$。难点在于因子 $|x+3|$ 随 $x$ 变化，需要先控制它的上界。</p>
+<li><strong>预先限制</strong>：要求 $\delta\le 1$，则 $2<x<4$，从而 $|x+3|<7$。</li>
+<li><strong>估计误差</strong>：此时 $|x^2-9|<7|x-3|$。</li>
+<li><strong>同时满足两个条件</strong>：取 $\delta=\min\{1,\ \varepsilon/7\}$。</li>
+<p>于是当 $0<|x-3|<\delta$ 时，$|x^2-9|<7\delta\le\varepsilon$。$\blacksquare$</p>
+<p>例如，若要求 $x^2$ 与 $9$ 的误差小于 $0.07$，只需让 $x$ 与 $3$ 的距离小于 $0.01$。这正是工程中公差分析的思路：由允许的输出误差反推输入精度。</p>
+<p><strong>反向应用：证明某数不是极限</strong>　将定义取否定：存在某个 $\varepsilon>0$，使得对任意 $\delta>0$，都有某个 $x$ 满足 $0<|x-a|<\delta$，但 $|f(x)-L|\ge\varepsilon$。</p>
+<p>例如 $f(x)=\dfrac{|x|}{x}$ 在 $x\to0$ 时，取 $\varepsilon=1$。无论 $\delta$ 多小，区间内总有正数（$f=1$）和负数（$f=-1$）。任何 $L$ 到 $1$ 与 $-1$ 的距离之和至少为 $2$，故至少有一个距离 $\ge 1$。因此该极限不存在。</p>
+<p><strong>解题口诀</strong>：先化简 $|f(x)-L|$，分离出 $|x-a|$；再为多余因子定界；最后反解出 $\delta$，并按逻辑顺序写出证明。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

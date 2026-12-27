@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometric Limits | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="trigonometric-limits">Trigonometric Limits</h2>
+<p><strong>Definition.</strong> Three limits, with $\theta$ measured in <strong>radians</strong>, underpin all of trigonometric calculus:</p>
+$$\lim_{\theta\to0}\sin\theta=0,\qquad \lim_{\theta\to0}\cos\theta=1,\qquad \lim_{\theta\to0}\frac{\sin\theta}{\theta}=1$$
+<p>The third is an indeterminate $0/0$ form, so direct substitution fails.</p>
+<p><strong>Proof by the squeeze theorem.</strong> Take $0<\theta<\pi/2$ on the unit circle and compare three nested areas: an inner triangle, the circular sector, and an outer tangent triangle.</p>
+$$\tfrac12\sin\theta \;<\; \tfrac12\theta \;<\; \tfrac12\tan\theta$$
+<p>The left inequality gives $0<\sin\theta<\theta$, so $\sin\theta\to0$. Since $\sin(-\theta)=-\sin\theta$, the left-hand limit agrees. Near $0$, $\cos\theta=\sqrt{1-\sin^2\theta}\to1$.</p>
+<p>Now divide the area inequality by $\tfrac12\sin\theta>0$ and take reciprocals, which reverses the inequalities:</p>
+$$\cos\theta<\frac{\sin\theta}{\theta}<1$$
+<p>Both bounds approach $1$, so $\frac{\sin\theta}{\theta}\to1$. Because this function is even, the result holds from both sides. $\qquad\blacksquare$</p>
+<p><strong>Worked example.</strong> Evaluate $\displaystyle\lim_{x\to0}\frac{\sin 5x}{3x}$.</p>
+<p>The key is to make the denominator match the sine's argument:</p>
+$$\frac{\sin5x}{3x}=\frac53\cdot\frac{\sin5x}{5x}\;\longrightarrow\;\frac53\cdot1=\frac53$$
+<p><strong>Problem-solving application.</strong> Evaluate $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.</p>
+<p>Multiply by the conjugate to turn cosine into sine:</p>
+$$\frac{1-\cos x}{x^2}\cdot\frac{1+\cos x}{1+\cos x}=\left(\frac{\sin x}{x}\right)^2\frac{1}{1+\cos x}\;\longrightarrow\;1^2\cdot\frac12=\frac12$$
+<p>This tells us that for small $x$, $\cos x\approx 1-\dfrac{x^2}{2}$. For $x=0.1$, the approximation gives $0.995000$, while the true value is $0.995004$.</p>
+<p><strong>Strategy.</strong> When you meet a trigonometric $0/0$ form:</p>
+<li>Rewrite $\tan$, $\sec$ and similar functions using sine and cosine.</li>
+<li>Use conjugates or identities to expose factors of the form $\dfrac{\sin u}{u}$.</li>
+<li>Check that $u\to0$, then apply the limit.</li>
+<p>These limits are also what make $\dfrac{d}{dx}\sin x=\cos x$ true.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

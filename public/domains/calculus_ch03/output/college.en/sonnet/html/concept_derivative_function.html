@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="derivative-function">Derivative Function</h2>
-<p>The <strong>derivative function</strong> extends the idea of a derivative at a single point into a function defined across an entire domain. If $f(x)$ is differentiable on an interval, then its derivative $f'(x)$ assigns to each $x$ the instantaneous rate of change of $f$ at that point. Formally:</p>
-$$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
-<p>The result is itself a function — one that tells you the slope of $f$'s tangent line everywhere at once. Alternative notations $\frac{dy}{dx}$, $\dot{y}$, and $Df(x)$ all refer to the same object.</p>
-<p><strong>Worked Example.</strong> Find the derivative function of $f(x) = x^3 - 4x$.</p>
-<p>Apply the limit definition — or, more efficiently, the power rule $\frac{d}{dx}[x^n] = nx^{n-1}$ and linearity of differentiation:</p>
-$$f'(x) = 3x^2 - 4$$
-<p>Interpreting this: at $x = 0$, the slope is $-4$ (falling steeply); at $x = 2$, the slope is $3(4) - 4 = 8$ (rising). The derivative function encodes the entire slope portrait of $f$ in closed form.</p>
-<p><strong>Problem-Solving Application.</strong> Derivative functions are the engine behind optimization, curve sketching, and related-rates problems.</p>
-<p><em>Finding extrema.</em> Because $f'(x)$ gives the slope everywhere, the function $f$ can only have a local maximum or minimum where $f'(x) = 0$ or $f'(x)$ is undefined (critical points). For $f(x) = x^3 - 4x$:</p>
-$$f'(x) = 3x^2 - 4 = 0 \implies x = \pm\frac{2}{\sqrt{3}}$$
-<p>Evaluating the sign of $f'$ on either side of each critical point reveals whether $f$ increases or decreases there — a sign change from $+$ to $-$ confirms a local max; $-$ to $+$ confirms a local min.</p>
-<p><em>Reading the derivative function as its own signal.</em> Where $f'(x) > 0$, $f$ is increasing; where $f'(x) < 0$, $f$ is decreasing; where $f'(x) = 0$, $f$ is momentarily flat. Differentiating $f'$ again yields $f''(x) = 6x$, which describes concavity — positive means concave up (bowl shape), negative means concave down.</p>
-<p>The derivative function transforms isolated slope calculations into a systematic toolkit: once you have $f'(x)$ in hand, questions about rates, extrema, and shape all reduce to algebraic work on a single expression.</p>
+<p><strong>Definition.</strong> The derivative at a point, $f'(a)$, is a single number: the slope of the tangent line to $y=f(x)$ at $x=a$. If we let that point vary, we get a new function, the <strong>derivative function</strong>:</p>
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+<p>Its domain consists of all $x$ in the domain of $f$ where this limit exists. At such points, $f$ is called <em>differentiable</em>. The domain of $f'$ can be smaller than that of $f$. For example, $f(x)=|x|$ is defined at $0$, but the difference quotient there equals $+1$ for $h>0$ and $-1$ for $h<0$, so $f'(0)$ does not exist.</p>
+<p>Other common notations for $f'(x)$ are $\dfrac{dy}{dx}$ and $\dfrac{d}{dx}f(x)$.</p>
+<p><strong>Worked example.</strong> Find $f'(x)$ for $f(x)=\sqrt{x}$.</p>
+<p>For $x>0$, substitute into the definition. Setting $h=0$ immediately would give $0/0$, so first multiply by the conjugate:</p>
+$$\frac{\sqrt{x+h}-\sqrt{x}}{h}\cdot\frac{\sqrt{x+h}+\sqrt{x}}{\sqrt{x+h}+\sqrt{x}}=\frac{h}{h\left(\sqrt{x+h}+\sqrt{x}\right)}=\frac{1}{\sqrt{x+h}+\sqrt{x}}$$
+<p>Now let $h\to 0$:</p>
+$$f'(x)=\frac{1}{2\sqrt{x}},\qquad x>0$$
+<p>One calculation gives every slope: $f'(1)=\tfrac12$ and $f'(9)=\tfrac16$. The curve keeps rising but flattens as $x$ grows. At $x=0$, $f$ is defined but $f'$ is not, because the tangent line is vertical.</p>
+<p><strong>Problem-solving application.</strong> A ball's height in meters after $t$ seconds is $s(t)=20t-5t^2$. When is it highest, and how high does it get?</p>
+<p>The derivative function $s'(t)$ gives the velocity at every instant:</p>
+$$s'(t)=\lim_{h\to0}\frac{20h-10th-5h^2}{h}=\lim_{h\to0}(20-10t-5h)=20-10t$$
+<li>For $t<2$, $s'(t)>0$, so the ball is rising.</li>
+<li>For $t>2$, $s'(t)<0$, so the ball is falling.</li>
+<li>At $t=2$, $s'(t)=0$, and the velocity changes from positive to negative.</li>
+<p>The maximum height is therefore $s(2)=20$ m.</p>
+<p><strong>Strategy.</strong> To analyze how a quantity changes, compute $f'$, solve $f'(x)=0$, and check the sign of $f'$ on each side. Also check points where $f'$ is undefined and any endpoints of the domain. A zero derivative alone does not guarantee a maximum or minimum: $f(x)=x^3$ has $f'(0)=0$ but increases on both sides of $0$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

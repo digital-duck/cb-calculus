@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Approximation | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-approximation">Linear Approximation</h2>
+<p><strong>Definition.</strong> If $f$ is differentiable at $a$, then near $a$ its graph is closely followed by its tangent line. The <strong>linear approximation</strong> (or <strong>linearization</strong>) of $f$ at $a$ is</p>
+$$f(x) \approx L(x) = f(a) + f'(a)(x-a).$$
+<p>$L$ matches both the value and the slope of $f$ at $a$. To use it, choose a point $a$ close to $x$ where $f(a)$ and $f'(a)$ are easy to compute.</p>
+<p><strong>How accurate is it?</strong> Suppose $f''$ exists and $|f''(t)| \le M$ for all $t$ between $a$ and $x$. Then Taylor's theorem gives</p>
+$$|f(x) - L(x)| \le \frac{M}{2}(x-a)^2.$$
+<p>Halving the distance from $a$ therefore cuts this error bound by at least a factor of four. Concavity gives the direction of the error: if $f''>0$ between $a$ and $x$, then $L(x)$ underestimates $f(x)$; if $f''<0$, it overestimates.</p>
+<p><strong>Worked example.</strong> Estimate $\sqrt{4.1}$.</p>
+<p>Let $f(x)=\sqrt{x}$ and $a=4$. Then $f(4)=2$ and $f'(4)=\frac{1}{2\sqrt4}=\frac14$, so</p>
+$$\sqrt{4.1} \approx 2 + \tfrac14(0.1) = 2.025.$$
+<p>Since $f''(x) = -\frac14 x^{-3/2} < 0$, this is an overestimate. On $[4, 4.1]$, $|f''|$ is largest at $x=4$, where it equals $\frac1{32}$. The error is at most $\frac{1}{64}(0.1)^2 \approx 0.000156$. Indeed, $\sqrt{4.1} = 2.024846\ldots$</p>
+<p><strong>Problem-solving application: measurement error.</strong> A sphere's radius is measured as $10$ cm, with a possible error of $\pm 0.05$ cm. How uncertain is its computed volume?</p>
+<p>With $V(r)=\frac43\pi r^3$, linear approximation says that a small change $dr$ in the radius changes the volume by about</p>
+$$\Delta V \approx dV = V'(r)\,dr = 4\pi r^2\,dr.$$
+<p>Substituting gives $|dV| = 4\pi(100)(0.05) = 20\pi \approx 62.8$ cm³.</p>
+<p>The relative error is</p>
+$$\frac{dV}{V} = 3\,\frac{dr}{r} = 3(0.005) = 1.5\%.$$
+<p>A $0.5\%$ error in radius becomes roughly a $1.5\%$ error in volume, because volume depends on the <em>cube</em> of the radius.</p>
+<p><strong>Strategy.</strong> Identify $f$, pick a convenient $a$, compute $f(a)$ and $f'(a)$, evaluate $L(x)$, and then check the error using $f''$.</p>
+<p><strong>Try it.</strong> Estimate $\ln(1.03)$ using $a=1$. Is your answer too high or too low? (You should get $0.03$, a slight overestimate.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

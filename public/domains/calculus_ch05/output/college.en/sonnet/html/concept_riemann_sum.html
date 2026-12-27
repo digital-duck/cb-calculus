@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="riemann-sum">Riemann Sum</h2>
-<p>A <strong>Riemann sum</strong> approximates the area between a curve $y = f(x)$ and the $x$-axis over an interval $[a, b]$ by slicing that interval into $n$ subintervals, erecting a rectangle on each slice, and adding up the rectangle areas. If each subinterval has width $\Delta x = \frac{b - a}{n}$, and we choose a sample point $x_i^*$ in the $i$-th subinterval, the Riemann sum is</p>
-$$S_n = \sum_{i=1}^{n} f(x_i^*)\,\Delta x.$$
-<p>The three standard choices for $x_i^*$ are the <strong>left endpoint</strong>, <strong>right endpoint</strong>, and <strong>midpoint</strong> of each subinterval. As $n \to \infty$ and $\Delta x \to 0$, the sum converges to the definite integral:</p>
-$$\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x.$$
-<p><strong>Worked example.</strong> Estimate $\int_0^2 x^2\,dx$ using a right-endpoint Riemann sum with $n = 4$ rectangles.</p>
-<li>Interval width: $\Delta x = \frac{2 - 0}{4} = 0.5$</li>
-<li>Right endpoints: $x_1 = 0.5,\ x_2 = 1.0,\ x_3 = 1.5,\ x_4 = 2.0$</li>
-<li>Rectangle heights (i.e., $f(x_i) = x_i^2$): $0.25,\ 1.00,\ 2.25,\ 4.00$</li>
-<li>Sum: $S_4 = (0.25 + 1.00 + 2.25 + 4.00)(0.5) = 7.50 \times 0.5 = 3.75$</li>
-<p>The exact value is $\int_0^2 x^2\,dx = \frac{8}{3} \approx 2.667$. The right-endpoint sum overshoots because $f(x) = x^2$ is increasing — each rectangle extends above the curve. A left-endpoint sum would underestimate for the same reason.</p>
-<p><strong>Problem-solving application.</strong> Riemann sums are the basis for numerical integration whenever no closed-form antiderivative exists — for instance, $\int_0^1 e^{-x^2}\,dx$ (the Gaussian integral). To control error, increase $n$: for a right- or left-endpoint sum on a monotone function, the error is bounded by $|f(b) - f(a)|\,\Delta x$, so doubling $n$ halves the error. The midpoint rule converges faster (error $\propto \Delta x^2$), making it the practical default for moderate precision. When you encounter a definite integral numerically, think of the Riemann sum as your ground truth: partition, sample, multiply by width, add. Every quadrature rule — trapezoidal, Simpson's, Gaussian — refines this same idea.</p>
+<p><strong>Definition.</strong> Partition $[a,b]$ into $n$ subintervals of equal width $\Delta x = \frac{b-a}{n}$, with endpoints $x_i = a + i\,\Delta x$. Choose any <strong>sample point</strong> $x_i^* \in [x_{i-1}, x_i]$. The <strong>Riemann sum</strong> is</p>
+$$S_n = \sum_{i=1}^{n} f(x_i^*)\,\Delta x .$$
+<p>Each term is the signed area of a rectangle: area below the $x$-axis counts as negative. Common choices for $x_i^*$ are the left endpoint, right endpoint, and midpoint. (Partitions may also have unequal widths $\Delta x_i$.)</p>
+<p><strong>Theorem.</strong> If $f$ is continuous on $[a,b]$, then every choice of sample points gives the same limit, the <strong>definite integral</strong>:</p>
+$$\lim_{n\to\infty} S_n = \int_a^b f(x)\,dx .$$
+<p><strong>Worked example.</strong> Estimate the area under $f(x)=x^2$ on $[0,2]$ with $n=4$, so $\Delta x = 0.5$.</p>
+<p>| Rule | Sample points | $S_4$ | |---|---|---| | Left | $0,\ 0.5,\ 1,\ 1.5$ | $1.75$ | | Midpoint | $0.25,\ 0.75,\ 1.25,\ 1.75$ | $2.625$ | | Right | $0.5,\ 1,\ 1.5,\ 2$ | $3.75$ |</p>
+<p>Because $f$ is increasing here, the left sum underestimates and the right sum overestimates.</p>
+<p>To get the exact area, take right endpoints $x_i^* = 2i/n$ and use $\sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}$:</p>
+$$S_n = \sum_{i=1}^n \left(\frac{2i}{n}\right)^2 \frac{2}{n} = \frac{4(n+1)(2n+1)}{3n^2} \;\longrightarrow\; \frac{8}{3}.$$
+<p>The midpoint estimate, $2.625$, is already close to $2.667$.</p>
+<p><strong>Problem-solving application: choosing $n$.</strong> How many subintervals guarantee an error of at most $0.01$?</p>
+<p>For a monotonic $f$, both the integral and any Riemann sum on the same partition lie between the left sum $L_n$ and right sum $R_n$. The sums telescope when subtracted, so</p>
+$$\left|S_n - \int_a^b f(x)\,dx\right| \le |R_n - L_n| = |f(b)-f(a)|\,\Delta x .$$
+<p>For our example, we need</p>
+$$4\cdot\frac{2}{n} \le 0.01 \quad\Longrightarrow\quad n \ge 800.$$
+<p>This is a worst-case guarantee, and it shrinks only in proportion to $1/n$. The midpoint rule typically does much better for smooth functions, with error proportional to $1/n^2$.</p>
+<p><strong>Try it.</strong> A car's speed, sampled every $10$ s, is $0, 8, 14, 18, 20$ m/s. Assuming the speed never decreases, bound the distance traveled over these $40$ s. (Left and right sums give $400 \le d \le 600$ meters.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

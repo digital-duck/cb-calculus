@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Of Base Formula | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="change-of-base-formula">Change Of Base Formula</h2>
+<p><strong>换底公式</strong>用于把某一底数的对数或指数表达式改写为另一底数的形式。最常用的新底数是自然常数 $e$。</p>
+<p><strong>定理.</strong> 设 $b>0,\ b\neq1$，$k>0,\ k\neq1$，且 $x>0$，则</p>
+$$\log_b x=\frac{\log_k x}{\log_k b},\qquad\text{特别地}\quad \log_b x=\frac{\ln x}{\ln b}.$$
+<p>对任意实数 $x$，指数形式为</p>
+$$b^x=e^{x\ln b}.$$
+<p><strong>证明.</strong> 令 $y=\log_b x$，则 $b^y=x$。两边取以 $k$ 为底的对数，得 $y\log_k b=\log_k x$。由于 $b\neq1$，故 $\log_k b\neq0$，两边相除即得公式。指数形式则来自 $b=e^{\ln b}$，因此 $b^x=(e^{\ln b})^x=e^{x\ln b}$。$\qquad\blacksquare$</p>
+<p><strong>两个推论：</strong></p>
+<li>$\log_b x$ 与 $\ln x$ 只相差常数因子 $1/\ln b$。因此在算法分析中，只要底数是大于 1 的常数，就可以直接写 $O(\log n)$。</li>
+<li>求导时先换底，立即得到 $\dfrac{d}{dx}\log_b x=\dfrac{1}{x\ln b}$，以及 $\dfrac{d}{dx}b^x=b^x\ln b$。</li>
+<h3 id="例题">例题</h3>
+<p><strong>(1)</strong> 计算 $\log_4 32$。换成以 2 为底：</p>
+$$\log_4 32=\frac{\log_2 32}{\log_2 4}=\frac{5}{2}.$$
+<p>验算：$4^{5/2}=2^5=32$。</p>
+<p><strong>(2)</strong> 将 $P(t)=5\cdot 2^{t/3}$ 改写为以 $e$ 为底：</p>
+$$P(t)=5e^{(\ln 2/3)\,t}\approx 5e^{0.231t}.$$
+<p>由此可直接读出连续增长率约为每单位时间 $23.1\%$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：投资翻倍。</strong> 年利率 $6\%$，按年复利，多少年后本金至少翻倍？</p>
+<p>列式 $1.06^t\ge 2$。两边取自然对数，由于 $\ln 1.06>0$，不等号方向不变：</p>
+$$t\ge\frac{\ln 2}{\ln 1.06}=\log_{1.06}2\approx 11.90.$$
+<p>利息按年结算，所以需要 <strong>12 年</strong>。</p>
+<p><strong>问题二：两边底数不同。</strong> 解 $2^x=5^{x-1}$。</p>
+<p>取自然对数得 $x\ln 2=(x-1)\ln 5$，整理为</p>
+$$x=\frac{\ln 5}{\ln 5-\ln 2}\approx 1.756.$$
+<p><strong>解题策略：</strong> 若各项能化为同一底数的幂（如例题 (1)），优先化同底，可得精确值；否则统一取 $\ln$，把指数“降下来”再解。注意 $\dfrac{\ln x}{\ln b}$ 是两个对数之商，<strong>不等于</strong> $\ln\dfrac{x}{b}$，后者等于 $\ln x-\ln b$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

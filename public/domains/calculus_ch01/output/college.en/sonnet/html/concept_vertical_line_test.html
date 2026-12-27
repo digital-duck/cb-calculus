@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Line Test | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vertical-line-test">Vertical Line Test</h2>
+<p><strong>Definition.</strong> A relation is a set of ordered pairs $(x, y)$. It is a <strong>function</strong> of $x$ if each input $x$ is paired with exactly one output $y$. The <strong>vertical line test</strong> is the graphical form of this rule:</p>
+<p>> A graph represents $y$ as a function of $x$ if and only if every vertical line $x = a$ intersects it <strong>at most once</strong>.</p>
+<p>The reason is that the line $x = a$ contains precisely the points whose input is $a$. Two intersections, $(a, y_1)$ and $(a, y_2)$ with $y_1 \neq y_2$, mean that one input has two outputs. Conversely, any input with two outputs produces two intersections. A line that misses the graph is fine, since it only means $a$ is not in the domain.</p>
+<p><strong>Worked example.</strong> Consider two relations.</p>
+<li>$S = \{(1,2),\ (2,3),\ (3,2),\ (4,5)\}$. No two points share an $x$-coordinate, so $S$ <strong>is a function</strong>. The repeated output $y = 2$ is allowed, because it puts two points on a <em>horizontal</em> line, not a vertical one.</li>
+<li>The circle $x^2 + y^2 = 25$. On the line $x = 3$,</li>
+$$y^2 = 25 - 9 = 16 \quad\Rightarrow\quad y = \pm 4.$$
+<p>The line meets the graph at $(3,4)$ and $(3,-4)$, so the circle <strong>is not a function</strong>. One failing line is enough. To show that a graph passes, however, you must argue about <em>every</em> vertical line.</p>
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem A.</em> For which real $k$ is $\{(4,1),\ (k^2,3),\ (7,k)\}$ a function?</p>
+<p>Check each pair of points for a shared input with different outputs.</p>
+<li>$(4,1)$ and $(k^2,3)$: the outputs differ, so we need $k^2 \neq 4$, giving $k \neq \pm 2$.</li>
+<li>$(4,1)$ and $(7,k)$: the inputs always differ.</li>
+<li>$(k^2,3)$ and $(7,k)$: the inputs match when $k = \pm\sqrt{7}$. The outputs would then be $3$ and $\pm\sqrt{7}$, which differ, so these values also fail.</li>
+<p>Therefore $k \notin \{\pm 2, \pm\sqrt{7}\}$.</p>
+<p><em>Problem B.</em> The parabola $x = y^2$ fails the test, since $x = 4$ gives $y = \pm 2$. Restrict it so that it becomes a function.</p>
+<p>Keep only $y \geq 0$. Each $x \geq 0$ now has exactly one output, $y = \sqrt{x}$. Choosing $y \leq 0$ instead gives the function $y = -\sqrt{x}$.</p>
+<p><strong>Strategy.</strong> Algebraically, fix $x$ and solve for $y$. If any allowed $x$ yields two or more distinct real values of $y$, the relation is not a function.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

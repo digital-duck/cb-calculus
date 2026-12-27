@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combining Functions | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="combining-functions">Combining Functions</h2>
+<h3 id="定义">定义</h3>
+<p>给定函数 $f$ 与 $g$，定义域分别为 $D_f$ 与 $D_g$，可以逐点进行四则运算，构造新函数：</p>
+$$(f\pm g)(x)=f(x)\pm g(x),\qquad (fg)(x)=f(x)\,g(x)$$
+$$\left(\frac{f}{g}\right)(x)=\frac{f(x)}{g(x)}$$
+<p>和、差、积的定义域为 $D_f\cap D_g$，因为两个函数值必须同时存在。商的定义域还须排除分母为零的点：</p>
+$$D_{f/g}=\{x\in D_f\cap D_g : g(x)\neq 0\}$$
+<h3 id="例题">例题</h3>
+<p>设 $f(x)=\sqrt{x}$，$g(x)=\sqrt{4-x}$。求 $f+g$、$fg$、$f/g$ 及其定义域。</p>
+<p><strong>解：</strong> $D_f=[0,\infty)$，$D_g=(-\infty,4]$，故 $D_f\cap D_g=[0,4]$。</p>
+<li>$(f+g)(x)=\sqrt{x}+\sqrt{4-x}$，定义域为 $[0,4]$。</li>
+<li>$(fg)(x)=\sqrt{4x-x^2}$，定义域为 $[0,4]$。</li>
+<li>$(f/g)(x)=\sqrt{\dfrac{x}{4-x}}$，因 $g(4)=0$，定义域为 $[0,4)$。</li>
+<p><strong>易错点：</strong> 定义域必须由<strong>原来的两个函数</strong>决定，不能只看化简后的表达式。例如 $\sqrt{4x-x^2}$ 恰好保留了 $[0,4]$ 的限制；但 $\sqrt{x}\cdot\sqrt{x}$ 化简为 $x$ 后，定义域仍是 $[0,\infty)$，而不是全体实数。</p>
+<h3 id="解题应用-利润分析">解题应用：利润分析</h3>
+<p>某工厂生产 $x$ 件产品（$0\le x\le 100$），单价为 $50-0.5x$ 元，成本为 $C(x)=200+10x$ 元。何时盈利？最大利润是多少？</p>
+<p><strong>第一步：用乘积构造收入函数。</strong></p>
+$$R(x)=x(50-0.5x)=50x-0.5x^2$$
+<p><strong>第二步：用差构造利润函数。</strong></p>
+$$P(x)=(R-C)(x)=-0.5x^2+40x-200$$
+<p><strong>第三步：配方求最值。</strong></p>
+$$P(x)=-0.5(x-40)^2+600$$
+<p>因此生产 $40$ 件时利润最大，为 $600$ 元。</p>
+<p><strong>第四步：解 $P(x)>0$。</strong> 由 $(x-40)^2<1200$ 得</p>
+$$40-20\sqrt3<x<40+20\sqrt3$$
+<p>即约 $5.36<x<74.64$。件数为整数，所以生产 $6$ 至 $74$ 件时盈利。</p>
+<p><strong>延伸：用商构造平均成本。</strong></p>
+$$\bar C(x)=\frac{C(x)}{x}=10+\frac{200}{x},\quad 0<x\le 100$$
+<p>产量增加时，固定成本 $200$ 元被更多产品分摊，平均成本随之下降。但由上面的分析可知，平均成本更低并不代表利润更高。</p>
+<p><strong>解题要领：</strong> 先确定各函数的定义域并取交集，再做运算；遇到商时排除分母零点；应用题中还要加上实际意义的限制。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

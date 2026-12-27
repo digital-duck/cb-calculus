@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometric Limits | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="trigonometric-limits">Trigonometric Limits</h2>
+<p><strong>定义</strong> 三角极限是研究三角函数微积分的基石。以下三个结果中，$\theta$ 均以<strong>弧度</strong>为单位：</p>
+$$\lim_{\theta\to 0}\sin\theta=0,\qquad \lim_{\theta\to 0}\cos\theta=1,\qquad \lim_{\theta\to 0}\frac{\sin\theta}{\theta}=1$$
+<p><strong>定理与证明</strong> 证明依靠<strong>夹逼定理</strong>：若在 $a$ 附近（$a$ 点除外）有 $g\le f\le h$，且 $\lim_{x\to a} g=\lim_{x\to a} h=L$，则 $\lim_{x\to a} f=L$。</p>
+<p>设 $0<\theta<\pi/2$，在单位圆上比较三角形、扇形与外切三角形的面积：</p>
+$$\tfrac12\sin\theta<\tfrac12\theta<\tfrac12\tan\theta$$
+<li>由左侧不等式得 $0<\sin\theta<\theta$，故 $\sin\theta\to 0^+$。由于正弦是奇函数，左极限也为 $0$。</li>
+<li>在 $0$ 附近 $\cos\theta>0$，所以 $\cos\theta=\sqrt{1-\sin^2\theta}\to 1$。</li>
+<li>各项除以 $\tfrac12\sin\theta>0$ 得 $1<\dfrac{\theta}{\sin\theta}<\dfrac{1}{\cos\theta}$，取倒数得</li>
+$$\cos\theta<\frac{\sin\theta}{\theta}<1$$
+<p>由于 $\cos\theta$ 与 $\dfrac{\sin\theta}{\theta}$ 都是偶函数，该式对 $\theta<0$ 同样成立。由夹逼定理，极限为 $1$。$\blacksquare$</p>
+<pre class="mermaid">flowchart TD
+    A["单位圆面积比较"] --> B["sin θ < θ < tan θ"]
+    B --> C["sin θ 趋于 0"]
+    C --> D["cos θ 趋于 1"]
+    B --> E["cos θ < sin θ / θ < 1"]
+    D --> F["夹逼定理"]
+    E --> F
+    F --> G["sin θ / θ 趋于 1"]</pre>
+<p><em>图：从面积不等式到三个基本极限的逻辑链。</em></p>
+<p><strong>例题</strong> 求 $\displaystyle\lim_{x\to 0}\frac{\sin 5x}{3x}$。</p>
+<p>关键是让分母与正弦的自变量一致。令 $u=5x$：</p>
+$$\frac{\sin 5x}{3x}=\frac53\cdot\frac{\sin 5x}{5x}\;\longrightarrow\;\frac53\cdot 1=\frac53$$
+<p><strong>解题应用</strong> 求 $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x^2}$。</p>
+<p>直接代入得 $\tfrac00$。乘以共轭式 $1+\cos x$：</p>
+$$\frac{1-\cos x}{x^2}=\left(\frac{\sin x}{x}\right)^2\cdot\frac{1}{1+\cos x}\;\longrightarrow\;1^2\cdot\frac12=\frac12$$
+<p>由此可得小角近似 $\cos x\approx 1-\dfrac{x^2}{2}$；同理 $\sin x\approx x$，这正是单摆周期公式的依据。</p>
+<p><strong>解题策略</strong> 先代入判断是否为不定式；再通过配系数、共轭式或改写 $\tan x=\dfrac{\sin x}{\cos x}$，凑出 $\dfrac{\sin u}{u}$，其中 $u\to 0$。</p>
+<p><strong>练习</strong> 求 $\displaystyle\lim_{x\to 0}\frac{\tan 2x}{\sin 7x}$。（答案：$\dfrac27$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

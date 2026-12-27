@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Trigonometric Functions | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-trigonometric-functions">Inverse Trigonometric Functions</h2>
+<h3 id="定义">定义</h3>
+<p>三角函数是周期函数，不是一一对应的，因此在整个定义域上没有反函数。解决办法是把每个函数限制在一个严格单调、且能取遍全部值域的区间上，再求反函数：</p>
+<p>| 反函数 | 含义 | 定义域 | 值域（主值区间） | |---|---|---|---| | $y=\arcsin x$ | $\sin y = x$ | $[-1,1]$ | $[-\frac{\pi}{2},\frac{\pi}{2}]$ | | $y=\arccos x$ | $\cos y = x$ | $[-1,1]$ | $[0,\pi]$ | | $y=\arctan x$ | $\tan y = x$ | $\mathbb{R}$ | $(-\frac{\pi}{2},\frac{\pi}{2})$ |</p>
+<p>注意：$\sin^{-1}x$ 表示 $\arcsin x$，<strong>不是</strong> $\dfrac{1}{\sin x}$。</p>
+<p>复合时要分清顺序：对任意 $x\in[-1,1]$，恒有 $\sin(\arcsin x)=x$；但 $\arcsin(\sin\theta)=\theta$ <strong>仅当</strong> $\theta\in[-\frac{\pi}{2},\frac{\pi}{2}]$ 时成立。</p>
+<h3 id="例题">例题</h3>
+<p><strong>(1)</strong> 求 $\arcsin\left(\sin\dfrac{5\pi}{6}\right)$。</p>
+<p>$\dfrac{5\pi}{6}$ 不在主值区间内，不能直接“抵消”。先算内层：$\sin\dfrac{5\pi}{6}=\dfrac12$，故结果为 $\arcsin\dfrac12=\dfrac{\pi}{6}$。</p>
+<p><strong>(2)</strong> 化简 $\cos(\arctan x)$。</p>
+<p>令 $\theta=\arctan x$，则 $\tan\theta=x$ 且 $\theta\in(-\frac{\pi}{2},\frac{\pi}{2})$，所以 $\cos\theta>0$。由 $1+\tan^2\theta=\sec^2\theta$ 得</p>
+$$\cos(\arctan x)=\frac{1}{\sqrt{1+x^2}}$$
+<h3 id="解题应用-最佳观看距离">解题应用：最佳观看距离</h3>
+<p>墙上屏幕的下沿比你的眼睛高 $1$ 米，上沿高 $3$ 米。站在离墙多远处，屏幕的视角 $\theta$ 最大？</p>
+<p><strong>建模</strong>：设水平距离为 $x>0$，视角等于两个仰角之差：</p>
+$$\theta(x)=\arctan\frac{3}{x}-\arctan\frac{1}{x}$$
+<p><strong>求导</strong>：对 $y=\arctan u$，由 $\tan y=u$ 隐函数求导得 $\sec^2 y\cdot y'=u'$，即 $y'=\dfrac{u'}{1+u^2}$。因此</p>
+$$\theta'(x)=-\frac{3}{x^2+9}+\frac{1}{x^2+1}=\frac{2(3-x^2)}{(x^2+1)(x^2+9)}$$
+<p><strong>结论</strong>：当 $0<x<\sqrt3$ 时 $\theta'>0$，当 $x>\sqrt3$ 时 $\theta'<0$，故 $x=\sqrt3\approx1.73$ 米时视角最大：</p>
+$$\theta_{\max}=\arctan\sqrt3-\arctan\frac{1}{\sqrt3}=\frac{\pi}{3}-\frac{\pi}{6}=\frac{\pi}{6}$$
+<p>即最大视角为 $30^\circ$。</p>
+<p><strong>解题要点</strong>：遇到“已知边长求角”的问题，用反三角函数表示角；每次使用时，都要检查所求角是否落在主值区间内。若不在，需借助对称性或周期性进行调整。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

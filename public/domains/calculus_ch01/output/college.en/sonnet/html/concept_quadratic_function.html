@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,48 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="quadratic-function">Quadratic Function</h2>
-<p>A <strong>quadratic function</strong> is any function of the form</p>
-$$f(x) = ax^2 + bx + c, \quad a \neq 0$$
-<p>where $a$, $b$, and $c$ are real constants. The graph is always a <strong>parabola</strong>: opening upward when $a > 0$ and downward when $a < 0$. Three equivalent forms exist, each suited to a different task:</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Form</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Expression</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Best for</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Standard</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$ax^2 + bx + c$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">evaluating $f(x)$, identifying $c = f(0)$</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Vertex</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$a(x-h)^2 + k$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">reading off vertex $(h,k)$ directly</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Factored</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$a(x-r_1)(x-r_2)$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">reading off roots $r_1, r_2$ directly</td>
-    </tr>
-  </tbody>
-</table>
-<p>The <strong>vertex</strong> is the parabola's turning point. In standard form, its $x$-coordinate is $x = -\tfrac{b}{2a}$; substitute back to get $y$. The vertex gives the minimum (or maximum) value of $f$, which is why it appears constantly in optimization problems.</p>
-<p><strong>Worked example.</strong> A ball is launched upward from a 2 m platform with an initial velocity of 12 m/s. Its height in meters is</p>
-$$h(t) = -4.9t^2 + 12t + 2$$
-<p>Find the maximum height and the time the ball hits the ground.</p>
-<p><em>Maximum height.</em> The vertex time is $t^* = -\tfrac{12}{2(-4.9)} \approx 1.22\ \text{s}$. Substituting:</p>
-$$h(1.22) = -4.9(1.22)^2 + 12(1.22) + 2 \approx 9.31\ \text{m}$$
-<p><em>Time of impact.</em> Set $h(t) = 0$ and apply the quadratic formula:</p>
-$$t = \frac{-12 \pm \sqrt{144 + 4(4.9)(2)}}{2(-4.9)} = \frac{-12 \pm \sqrt{183.2}}{-9.8}$$
-<p>The positive root gives $t \approx 2.61\ \text{s}$.</p>
-<p><strong>Problem-solving application.</strong> Quadratics appear whenever a quantity depends on the square of something: projectile motion, area optimization, revenue models ($R = p \cdot q$ when $q$ is linear in price $p$), and break-even analysis. A reliable workflow: (1) identify which form exposes what you need — vertex form for max/min, factored form for roots; (2) if the coefficients are messy, the quadratic formula always works; (3) check whether both roots are physically or contextually valid, since algebra does not know you need $t \geq 0$ or $0 \leq p \leq 100$.</p>
-<p>Mastering the conversion between the three forms — completing the square to reach vertex form, factoring or using the formula to reach factored form — unlocks almost every quadratic problem you will encounter.</p>
+<p><strong>Definition.</strong> A <em>quadratic function</em> is a polynomial function of degree 2:</p>
+$$f(x) = ax^2 + bx + c, \qquad a,b,c\in\mathbb{R},\ a\neq 0.$$
+<p>Its graph is a <strong>parabola</strong>, opening upward if $a>0$ and downward if $a<0$. Completing the square gives <strong>vertex form</strong>:</p>
+$$f(x) = a(x-h)^2 + k, \qquad h=-\frac{b}{2a},\quad k=f(h).$$
+<p>Since $(x-h)^2 \ge 0$, the vertex $(h,k)$ is the minimum when $a>0$ and the maximum when $a<0$. The line $x=h$ is the axis of symmetry.</p>
+<p>Setting $f(x)=0$ in vertex form and solving for $x$ yields the <strong>quadratic formula</strong>:</p>
+$$x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}.$$
+<p>The <strong>discriminant</strong> $\Delta = b^2-4ac$ counts the real zeros: two if $\Delta>0$, one (repeated) if $\Delta=0$, and none if $\Delta<0$.</p>
+<p><strong>Worked example.</strong> Analyze $f(x) = 2x^2 - 8x + 6$.</p>
+<li><em>Vertex:</em> $h = -\frac{-8}{4} = 2$ and $k = f(2) = -2$, so $f(x) = 2(x-2)^2 - 2$.</li>
+<li><em>Zeros:</em> $\Delta = 64 - 48 = 16$, so $x = \frac{8\pm 4}{4}$, giving $x=1$ and $x=3$.</li>
+<li><em>Shape:</em> $a=2>0$, so the minimum value is $-2$. The $y$-intercept is $(0,6)$.</li>
+<p>As a check, the zeros are symmetric about $x=2$.</p>
+<p><strong>Problem-solving application.</strong> A ball is thrown upward from a 20 m platform at 15 m/s. Ignoring air resistance and taking $g \approx 10\ \text{m/s}^2$, its height in meters after $t$ seconds is</p>
+$$y(t) = -5t^2 + 15t + 20.$$
+<p><em>How high does it go?</em> Because $a=-5<0$, the vertex is a maximum:</p>
+$$t = -\frac{15}{2(-5)} = 1.5\ \text{s}, \qquad y(1.5) = 31.25\ \text{m}.$$
+<p><em>When does it land?</em> Solve $y(t)=0$. Dividing by $-5$ gives $t^2 - 3t - 4 = 0$, or $(t-4)(t+1)=0$. The root $t=-1$ precedes the throw, so the ball lands at $t = 4$ s.</p>
+<p><strong>Strategy.</strong> Match the question to the feature:</p>
+<p>| Question asks for | Compute | |---|---| | Maximum or minimum | Vertex | | When the quantity equals a value $d$ | Roots of $f(x)-d=0$ | | Whether value $d$ is ever reached | Discriminant of $f(x)-d$ |</p>
+<p>For instance, can the ball reach 35 m? The equation $-5t^2+15t-15=0$ has $\Delta = 225-300<0$, so it cannot. Finally, always check that your answers make sense within the problem's domain, here $0\le t\le 4$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

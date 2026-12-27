@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,24 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="natural-exponential-function">Natural Exponential Function</h2>
-<p>The <strong>natural exponential function</strong> is $f(x) = e^x$, where $e \approx 2.71828$ is Euler's number. What makes $e$ special is that $e^x$ is its own derivative — the rate at which $e^x$ grows at any point equals the value of the function at that point. This self-referential property makes it the natural model for any process where the growth rate is proportional to the current size: populations, radioactive decay, compound interest, and cooling.</p>
-<p>The domain is all real numbers, the range is $(0, \infty)$, and the graph is always increasing with a horizontal asymptote at $y = 0$ as $x \to -\infty$.</p>
-<p><strong>Worked example.</strong> A bacterial culture starts with 500 cells and doubles every 20 minutes. Model the population $P(t)$ using the natural exponential function, where $t$ is measured in minutes.</p>
-<p>Doubling every 20 minutes means the growth rate constant $k$ satisfies $e^{k \cdot 20} = 2$, so:</p>
-$$k = \frac{\ln 2}{20} \approx 0.0347 \text{ min}^{-1}$$
-<p>The model is:</p>
-$$P(t) = 500 \, e^{0.0347t}$$
-<p>At $t = 60$ minutes (three hours): $P(60) = 500 \, e^{0.0347 \times 60} = 500 \, e^{2.08} \approx 500 \times 8.00 = 4000$ cells. This matches the expected result of $500 \times 2^3 = 4000$, confirming the model.</p>
-<p><strong>Problem-solving application.</strong> Newton's Law of Cooling states that an object's temperature approaches the ambient temperature exponentially:</p>
-$$T(t) = T_{\text{env}} + (T_0 - T_{\text{env}}) \, e^{-kt}$$
-<p>Suppose a cup of coffee at $90°C$ sits in a $20°C$ room. After 10 minutes it measures $70°C$. Find the temperature at 30 minutes.</p>
-<p>First, solve for $k$:</p>
-$$70 = 20 + 70 \, e^{-10k} \implies e^{-10k} = \frac{50}{70} \implies k = -\frac{\ln(5/7)}{10} \approx 0.0336$$
-<p>Then at $t = 30$:</p>
-$$T(30) = 20 + 70 \, e^{-0.0336 \times 30} = 20 + 70 \, e^{-1.008} \approx 20 + 25.5 \approx 45.5°C$$
-<p>The key problem-solving moves are always the same: identify the initial value, find $k$ from one data point using $\ln$, then substitute the target time. Recognizing the exponential structure of a scenario — growth or decay proportional to current value — is the signal to reach for $e^x$.</p>
+<p><strong>Definition.</strong> The <strong>natural exponential function</strong> is $f(x)=e^x$, where $e \approx 2.71828$ is the unique base whose graph has tangent slope exactly $1$ at $x=0$:</p>
+$$\lim_{h\to 0}\frac{e^h-1}{h}=1$$
+<p>Its domain is all real numbers, its range is $(0,\infty)$, and its inverse is the natural logarithm $\ln x$.</p>
+<p><strong>Key theorem.</strong> $\dfrac{d}{dx}e^x=e^x$.</p>
+<p><em>Proof.</em> By the definition of the derivative and the law $e^{x+h}=e^x e^h$,</p>
+$$f'(x)=\lim_{h\to0}\frac{e^{x+h}-e^x}{h}=e^x\lim_{h\to0}\frac{e^h-1}{h}=e^x\cdot 1=e^x. \qquad \blacksquare$$
+<p>So the slope of the graph at any point equals its height there. With the chain rule, $\frac{d}{dx}e^{kx}=ke^{kx}$.</p>
+<p><strong>Worked example.</strong> Find the tangent line to $g(x)=e^{2x}-3x$ at $x=0$.</p>
+<li>Point: $g(0)=e^0-0=1$.</li>
+<li>Derivative: $g'(x)=2e^{2x}-3$.</li>
+<li>Slope: $g'(0)=2-3=-1$.</li>
+<li>Tangent line: $y=1-x$.</li>
+<p>This line also gives a quick estimate near zero: $g(0.01)\approx 0.99$.</p>
+<p><strong>Problem-solving application.</strong> Whenever a quantity changes at a rate proportional to its current size, $\frac{dN}{dt}=kN$, the solution is $N(t)=N_0e^{kt}$. Here $N_0$ is the starting amount, $k>0$ means growth, and $k<0$ means decay.</p>
+<p><em>Problem:</em> A culture starts with $500$ bacteria and doubles every $3$ hours. When will it reach $10{,}000$, and how fast will it be growing then?</p>
+<p><em>Find $k$:</em> Doubling means $e^{3k}=2$, so $k=\frac{\ln 2}{3}\approx 0.2310$ per hour.</p>
+<p><em>Solve for time:</em></p>
+$$500e^{kt}=10{,}000 \;\Rightarrow\; e^{kt}=20 \;\Rightarrow\; t=\frac{\ln 20}{k}\approx 12.97 \text{ hours}$$
+<p><em>Find the rate:</em> No further differentiation is needed, because $N'(t)=kN$:</p>
+$$N'\approx 0.2310\times 10{,}000 = 2{,}310 \text{ bacteria per hour}$$
+<p><em>Sanity check:</em> $10{,}000$ is $20$ times the initial population. Since $2^4=16$ and $2^5=32$, the time should fall between four and five doubling periods, or $12$ to $15$ hours. It does.</p>
+<p><strong>Strategy to remember:</strong> write the model, use one data point to find $k$, apply $\ln$ to free any variable trapped in an exponent, and check the answer against a rough estimate.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

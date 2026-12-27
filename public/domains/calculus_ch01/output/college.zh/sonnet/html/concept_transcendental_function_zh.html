@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcendental Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="transcendental-function-超越函数">Transcendental Function（超越函数）</h2>
+<p><strong>定义。</strong> 若函数 $y=f(x)$ 在其定义区间上满足某个非零二元多项式方程</p>
+$$P(x,y)=0,$$
+<p>则称 $f$ 为<strong>代数函数</strong>；不满足任何此类方程的函数称为<strong>超越函数</strong>。例如 $y=\sqrt{x^2+1}$ 是代数函数，因为 $y^2-x^2-1=0$。而 $e^x$、$\ln x$、$\sin x$ 都是超越函数。注意，“超越”并不只是“写不成加减乘除和开方”：有些代数函数（如某些五次方程的根）同样无法用根式表示。</p>
+<p><strong>定理：$e^x$ 是超越函数。</strong></p>
+<p><em>证明</em>：假设存在多项式 $p_0,\dots,p_n$，其中 $p_n\neq 0$，使得对所有 $x$ 有 $\sum_{k=0}^{n}p_k(x)e^{kx}=0$。两边除以 $e^{nx}$：</p>
+$$p_n(x)=-\sum_{k=0}^{n-1}p_k(x)e^{-(n-k)x}.$$
+<p>当 $x\to\infty$ 时，指数衰减快于任何多项式增长，故右边趋于 $0$。但非零多项式不可能趋于 $0$，矛盾。$\blacksquare$</p>
+<p><strong>例题：证明 $\sin x$ 是超越函数。</strong></p>
+<p>假设 $P(x,\sin x)=0$。将 $P$ 中因子 $y$ 全部提出，写成 $P=y^mQ(x,y)$，其中 $Q(x,0)\not\equiv 0$。当 $\sin x\neq 0$ 时有 $Q(x,\sin x)=0$，由连续性知它对所有 $x$ 成立。代入 $x=k\pi$（$k\in\mathbb{Z}$），得 $Q(k\pi,0)=0$。于是非零多项式 $Q(x,0)$ 有无穷多个零点，矛盾。</p>
+<p><strong>解题应用：求解超越方程 $e^x+x=3$。</strong></p>
+<p>这个方程无法用初等运算和初等函数解出 $x$，需要数值方法。</p>
+<li><strong>判断根的个数</strong>：令 $f(x)=e^x+x-3$。由于 $f'(x)=e^x+1>0$，且 $f(0)<0<f(1)$，所以恰有一个实根，位于 $(0,1)$。</li>
+<li><strong>牛顿迭代</strong>：</li>
+$$x_{n+1}=x_n-\frac{e^{x_n}+x_n-3}{e^{x_n}+1}.$$
+<p>取 $x_0=1$，依次得 $x_1\approx 0.80682$，$x_2\approx 0.79214$，$x_3\approx 0.79206$。</p>
+<li><strong>检验</strong>：$e^{0.79206}+0.79206\approx 3.0000$。</li>
+<p><strong>解题要点</strong>：遇到指数、对数或三角函数与多项式混合的方程时，先用单调性和介值定理确定根的个数与范围，再用二分法或牛顿法逼近。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

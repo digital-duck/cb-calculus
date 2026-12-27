@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Range | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="domain-range">Domain Range</h2>
+<p><strong>Definition.</strong> For a function $f: A \to B$, the <strong>domain</strong> $A$ is the set of allowed inputs, and the <strong>range</strong> is the set of outputs the function actually produces:</p>
+$$\text{Range}(f) = \{\, f(x) : x \in A \,\}$$
+<p>The range can be smaller than the <strong>codomain</strong> $B$. For example, $f:\mathbb{R}\to\mathbb{R}$ with $f(x)=x^2$ has codomain $\mathbb{R}$ but range $[0,\infty)$.</p>
+<p>When a formula is given without a stated domain, we use its <strong>natural domain</strong>: all real $x$ for which the formula yields a real number. In particular, denominators cannot be zero, even roots require nonnegative arguments, and logarithms require positive arguments.</p>
+<p><strong>Worked example.</strong> Find the domain and range of $f(x) = 3 + \sqrt{6-2x}$.</p>
+<p><em>Domain:</em> We need $6 - 2x \ge 0$, so $x \le 3$. The domain is $(-\infty, 3]$.</p>
+<p><em>Range:</em> A square root is never negative, so $f(x) \ge 3$. To show that <em>every</em> $y \ge 3$ is reached, solve $y = f(x)$ for $x$:</p>
+$$x = \frac{6-(y-3)^2}{2}$$
+<p>This $x$ exists and satisfies $x \le 3$ for every $y \ge 3$. The range is $[3,\infty)$.</p>
+<p><strong>Problem-solving application.</strong> The "solve for $x$" method finds ranges that are not obvious. Consider</p>
+$$g(x) = \frac{2x+1}{x-3}, \qquad x \ne 3$$
+<p>Set $y = g(x)$ and rearrange:</p>
+$$y(x-3) = 2x+1 \;\Longrightarrow\; x(y-2) = 3y+1 \;\Longrightarrow\; x = \frac{3y+1}{y-2}$$
+<p>An input exists for every $y$ except $y=2$, so the range is $\{y \in \mathbb{R} : y \ne 2\}$.</p>
+<p><strong>Domains from context.</strong> Physical meaning can restrict a domain further than algebra does. Cut squares of side $x$ cm from the corners of a $20 \times 12$ cm sheet and fold up the sides to make an open box. Its volume is</p>
+$$V(x) = x(20-2x)(12-2x)$$
+<p>The polynomial accepts any real number, but all three box dimensions must be positive: $x>0$, $20-2x>0$, and $12-2x>0$. The domain is therefore $0<x<6$. Identifying this interval <em>before</em> maximizing $V$ prevents you from accepting an impossible answer.</p>
+<p><strong>Strategy:</strong> find the domain by listing every restriction. Find the range by determining which values of $y$ allow $y=f(x)$ to be solved with $x$ in that domain.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

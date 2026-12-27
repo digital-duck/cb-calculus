@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Sided Limit | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="单侧极限">单侧极限</h2>
+<p><strong>定义</strong>　单侧极限描述 $x$ 只从一侧趋近 $a$ 时，$f(x)$ 趋近的值。</p>
+<li><strong>左极限</strong> $\lim_{x\to a^-}f(x)=L$：对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $0<a-x<\delta$ 时，$|f(x)-L|<\varepsilon$。</li>
+<li><strong>右极限</strong> $\lim_{x\to a^+}f(x)=L$：把上述条件换成 $0<x-a<\delta$。</li>
+<p>单侧极限与 $f(a)$ 的值无关，$f$ 在 $a$ 处甚至可以没有定义。</p>
+<p><strong>定理</strong>　$\lim_{x\to a}f(x)=L$ 当且仅当 $\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L$。</p>
+<p><strong>证明</strong>　（⇒）双侧极限的条件 $0<|x-a|<\delta$ 同时覆盖左右两侧，故两个单侧极限都等于 $L$。（⇐）给定 $\varepsilon>0$，设左、右两侧分别有 $\delta_1,\delta_2$ 满足要求，取 $\delta=\min(\delta_1,\delta_2)$。当 $0<|x-a|<\delta$ 时，无论 $x$ 在哪一侧，都有 $|f(x)-L|<\varepsilon$。∎</p>
+<p><strong>例题</strong>　考察 $f(x)=\dfrac{|x-2|}{x-2}$ 在 $x=2$ 处的极限。</p>
+<p>解题关键是按 $x$ 所在的一侧去掉绝对值：</p>
+<li>当 $x<2$ 时，$|x-2|=-(x-2)$，故 $\lim_{x\to 2^-}f(x)=-1$。</li>
+<li>当 $x>2$ 时，$|x-2|=x-2$，故 $\lim_{x\to 2^+}f(x)=1$。</li>
+<p>左右极限不相等，因此 $\lim_{x\to 2}f(x)$ 不存在。图像在 $x=2$ 处出现“跳跃”。</p>
+<p><strong>解题应用</strong>　求常数 $k$ 和 $f(1)$，使下面的函数在 $x=1$ 处连续：</p>
+$$f(x)=\begin{cases}kx+3, & x<1\\[2pt] \dfrac{x^2-1}{x-1}, & x>1\end{cases}$$
+<p><strong>第一步</strong>，求左极限：$\lim_{x\to1^-}(kx+3)=k+3$。</p>
+<p><strong>第二步</strong>，求右极限。因为 $x\neq1$，可以约分：$\lim_{x\to1^+}(x+1)=2$。</p>
+<p><strong>第三步</strong>，令左右极限相等：$k+3=2$，得 $k=-1$。</p>
+<p><strong>第四步</strong>，连续性还要求函数值等于极限值，所以必须定义 $f(1)=2$。</p>
+<p><strong>解题策略</strong>　遇到分段函数的分界点、绝对值、取整函数或分母趋于零时，应分别检查两侧。注意，单侧极限也可能是无穷大。例如 $\lim_{x\to0^-}\frac1x=-\infty$，而 $\lim_{x\to0^+}\frac1x=+\infty$。这里的 $\pm\infty$ 表示函数无界增大或减小的趋势，并不是实数极限值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

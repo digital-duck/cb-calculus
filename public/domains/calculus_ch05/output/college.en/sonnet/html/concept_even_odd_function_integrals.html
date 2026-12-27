@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Even Odd Function Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="even-odd-function-integrals">Even Odd Function Integrals</h2>
+<p><strong>Definition.</strong> Let $f$ be defined on a domain symmetric about $0$. It is <strong>even</strong> if $f(-x)=f(x)$, so its graph mirrors across the $y$-axis. It is <strong>odd</strong> if $f(-x)=-f(x)$, so its graph has $180^\circ$ rotational symmetry about the origin.</p>
+<p><strong>Theorem.</strong> If $f$ is integrable on $[-a,a]$, then</p>
+$$\int_{-a}^{a} f(x)\,dx=\begin{cases}2\displaystyle\int_0^a f(x)\,dx, & f \text{ even},\\[4pt] 0, & f \text{ odd}.\end{cases}$$
+<p><strong>Proof.</strong> Split the integral at $0$. In the left piece, substitute $x=-u$, so $dx=-du$:</p>
+$$\int_{-a}^{0} f(x)\,dx=\int_0^a f(-u)\,du.$$
+<p>Therefore</p>
+$$\int_{-a}^{a} f(x)\,dx=\int_0^a \big[f(-x)+f(x)\big]\,dx.$$
+<p>The bracket equals $2f(x)$ if $f$ is even and $0$ if $f$ is odd. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Evaluate $\displaystyle\int_{-2}^{2}(x^4-3x^3+5x-1)\,dx$.</p>
+<p>The terms $-3x^3+5x$ are odd, so they integrate to zero. The terms $x^4-1$ are even, so</p>
+$$\int_{-2}^{2}(x^4-1)\,dx=2\left[\frac{x^5}{5}-x\right]_0^2=2\left(\frac{32}{5}-2\right)=\frac{44}{5}.$$
+<p><strong>Problem-solving application.</strong> Some integrands are neither even nor odd, yet symmetry still helps. Evaluate</p>
+$$I=\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+e^x}\,dx.$$
+<p>No elementary antiderivative is apparent. However, the identity from the proof, $\int_{-a}^{a}f=\int_0^a[f(x)+f(-x)]\,dx$, holds for <em>any</em> integrable $f$. Here</p>
+$$f(x)+f(-x)=\cos x\left(\frac{1}{1+e^x}+\frac{1}{1+e^{-x}}\right)=\cos x,$$
+<p>because the two fractions sum to $1$. Hence</p>
+$$I=\int_0^{\pi/2}\cos x\,dx=1.$$
+<p><strong>Strategy and pitfalls.</strong></p>
+<li>Confirm that the limits are symmetric. If they are not, split the interval into a symmetric part and a remainder.</li>
+<li>Test $f(-x)$, term by term if helpful. Products follow sign rules: odd × odd is even, and even × odd is odd.</li>
+<li>Check integrability. Although $1/x$ is odd, $\int_{-1}^{1}dx/x$ <strong>diverges</strong>, so it does not equal $0$ as an ordinary improper integral.</li>
+<p><strong>Try it:</strong> Show that $\displaystyle\int_{-1}^{1}\left(x^2+x^7\cos x\right)dx=\frac{2}{3}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indeterminate Form Evaluation | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="indeterminate-form-evaluation">Indeterminate Form Evaluation</h2>
+<p><strong>定义。</strong> 若 $\lim_{x\to a}f(x)=0$ 且 $\lim_{x\to a}g(x)=0$，则称 $\lim_{x\to a}\dfrac{f(x)}{g(x)}$ 为 $\dfrac{0}{0}$ 型<strong>不定式</strong>。“不定”是指仅凭这一形式无法确定结果。例如当 $x\to 0$ 时，$\dfrac{2x}{x}\to 2$，$\dfrac{x^2}{x}\to 0$，而 $\dfrac{x}{x^2}$ 的极限不存在。</p>
+<p>求值的依据是下面的定理。</p>
+<p><strong>定理。</strong> 若在 $a$ 的某个去心邻域内 $F(x)=G(x)$，且 $\lim_{x\to a}G(x)=L$，则 $\lim_{x\to a}F(x)=L$。</p>
+<p>原因在于，极限只取决于 $a$ 附近的函数值，与 $x=a$ 处的值无关。因此当 $x\ne a$ 时，可以放心约去导致分子、分母同时为零的因子。</p>
+<h3 id="例题">例题</h3>
+<p><strong>1. 因式分解</strong>（适用于多项式）</p>
+$$\lim_{x\to 3}\frac{x^2-9}{x^2-4x+3}=\lim_{x\to 3}\frac{(x-3)(x+3)}{(x-3)(x-1)}=\lim_{x\to 3}\frac{x+3}{x-1}=3$$
+<p><strong>2. 乘以共轭式</strong>（适用于根式）</p>
+$$\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}=\lim_{x\to 0}\frac{(x+4)-4}{x\left(\sqrt{x+4}+2\right)}=\lim_{x\to 0}\frac{1}{\sqrt{x+4}+2}=\frac14$$
+<p><strong>3. 化简繁分式</strong>（先通分）</p>
+$$\lim_{h\to 0}\frac{\frac{1}{2+h}-\frac12}{h}=\lim_{h\to 0}\frac{-h}{2h(2+h)}=\lim_{h\to 0}\frac{-1}{2(2+h)}=-\frac14$$
+<p>这正是函数 $y=1/x$ 在 $x=2$ 处的导数。导数的定义式通常就是 $\dfrac{0}{0}$ 型极限。</p>
+<h3 id="解题应用-反求参数">解题应用：反求参数</h3>
+<p><strong>问题：</strong> 已知 $\displaystyle\lim_{x\to 2}\frac{x^2+kx-6}{x-2}$ 存在（为有限值），求 $k$ 和该极限。</p>
+<p><strong>分析：</strong> 设极限为 $L$。分母趋于 $0$，所以分子的极限必须满足</p>
+$$\lim_{x\to2}(x^2+kx-6)=\lim_{x\to2}\left[\frac{x^2+kx-6}{x-2}\cdot(x-2)\right]=L\cdot 0=0$$
+<p><strong>求解：</strong> 由 $4+2k-6=0$ 得 $k=1$，于是</p>
+$$\lim_{x\to2}\frac{(x-2)(x+3)}{x-2}=5$$
+<p><strong>解题步骤小结：</strong> 先直接代入。若得到非零常数除以零，则有限极限不存在；若得到 $\dfrac{0}{0}$，则根据式子结构选择因式分解、有理化或通分，约去公因子后再代入。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restricted Domain | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="restricted-domain">Restricted Domain</h2>
+<p><strong>定义。</strong> 设函数 $f: D \to \mathbb{R}$。若子集 $A \subseteq D$ 使得 $f$ 在 $A$ 上是<strong>一一对应</strong>的（单射），即对任意 $x_1, x_2 \in A$，</p>
+$$f(x_1)=f(x_2)\implies x_1=x_2,$$
+<p>则称限制在 $A$ 上的函数 $f|_A$ 可逆，$A$ 就是一个合适的<strong>限制定义域</strong>（restricted domain）。其反函数满足：$f|_A^{-1}$ 的定义域是 $f(A)$，值域是 $A$。</p>
+<p><strong>判定定理。</strong> 若 $f$ 在区间 $I$ 上严格单调，则 $f$ 在 $I$ 上是单射。 <em>证明：</em> 任取 $x_1 \neq x_2$，不妨设 $x_1<x_2$。严格单调意味着 $f(x_1)<f(x_2)$ 或 $f(x_1)>f(x_2)$，两种情况都有 $f(x_1)\neq f(x_2)$。$\blacksquare$</p>
+<p>因此实践中常在<strong>转折点</strong>处分割定义域。限制方式通常不唯一；为了不丢失函数值，一般选取能使 $f(A)=f(D)$ 的尽可能大的区间。</p>
+<p><strong>例题。</strong> 求 $f(x)=x^2-4x+1$ 的一个限制定义域及相应的反函数。</p>
+<li>配方：$f(x)=(x-2)^2-3$，顶点为 $(2,-3)$。</li>
+<li>$f(0)=f(4)=1$，所以 $f$ 在 $\mathbb{R}$ 上不可逆。</li>
+<li>取 $A=[2,\infty)$，此时 $f$ 严格递增，值域为 $[-3,\infty)$。</li>
+<li>由 $y=(x-2)^2-3$ 及 $x\ge 2$ 得</li>
+$$f^{-1}(y)=2+\sqrt{y+3},\qquad y\ge -3.$$
+<p>若改取 $A=(-\infty,2]$，反函数则为 $2-\sqrt{y+3}$。<strong>限制定义域决定了根号前的符号。</strong></p>
+<p><strong>解题应用。</strong> 在 $[0,2\pi]$ 上解方程 $\sin x=\tfrac12$。</p>
+<p>正弦函数不是单射，标准做法是将它限制在 $\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]$ 上，由此定义 $\arcsin$。于是</p>
+$$x_1=\arcsin\tfrac12=\tfrac{\pi}{6}.$$
+<p>但反函数只返回限制定义域内的<strong>一个</strong>解。利用对称性 $\sin(\pi-x)=\sin x$，可得另一个解 $x_2=\tfrac{5\pi}{6}$。</p>
+<p><strong>常见陷阱：</strong> $\arcsin(\sin x)=x$ 仅当 $x\in\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]$ 时成立。例如 $\arcsin\left(\sin\tfrac{5\pi}{6}\right)=\tfrac{\pi}{6}$，而不是 $\tfrac{5\pi}{6}$。</p>
+<p><strong>练习。</strong> 对 $g(x)=|x+1|$，取 $A=(-\infty,-1]$，求 $g^{-1}$ 及其定义域。（答案：$g^{-1}(y)=-y-1$，$y\ge 0$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

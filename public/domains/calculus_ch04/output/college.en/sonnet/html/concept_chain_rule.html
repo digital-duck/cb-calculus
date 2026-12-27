@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chain Rule | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chain-rule">Chain Rule</h2>
+<p>A <strong>composite function</strong> $h(x)=f(g(x))$ feeds the output of an inner function $g$ into an outer function $f$. The chain rule says how fast $h$ changes.</p>
+<p><strong>Theorem.</strong> If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then</p>
+$$h'(x)=f'(g(x))\cdot g'(x).$$
+<p>In Leibniz notation, with $u=g(x)$ and $y=f(u)$:</p>
+$$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
+<p>Rates multiply: if $y$ changes 3 times as fast as $u$, and $u$ changes 2 times as fast as $x$, then $y$ changes 6 times as fast as $x$.</p>
+<p><strong>Why it works.</strong> Let $u=g(x)$ and $\Delta u=g(x+\Delta x)-u$. Differentiability of $f$ means</p>
+$$\Delta y = \big[f'(u)+\varepsilon\big]\Delta u,$$
+<p>where $\varepsilon\to 0$ as $\Delta u\to 0$ (set $\varepsilon=0$ when $\Delta u=0$). Divide by $\Delta x$ and let $\Delta x\to 0$. Then $\Delta u\to 0$, so $\varepsilon\to 0$, and $\Delta y/\Delta x \to f'(u)\,g'(x)$. This argument never divides by $\Delta u$, which could be zero.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Differentiate $h(x)=(3x^2+1)^5$.</p>
+<li>Outer function: $f(u)=u^5$, so $f'(u)=5u^4$.</li>
+<li>Inner function: $g(x)=3x^2+1$, so $g'(x)=6x$.</li>
+<p>Therefore</p>
+$$h'(x)=5(3x^2+1)^4\cdot 6x=30x(3x^2+1)^4.$$
+<p>For deeper nesting, apply the rule once per layer, working from the outside in:</p>
+$$\frac{d}{dx}\sin^3(2x)=3\sin^2(2x)\cdot\cos(2x)\cdot 2.$$
+<h3 id="problem-solving-application-related-rates">Problem-Solving Application: Related Rates</h3>
+<p>Air enters a spherical balloon at $100\ \text{cm}^3/\text{s}$. How fast is the radius growing when $r=5$ cm?</p>
+<li><strong>Relate the quantities:</strong> $V=\frac{4}{3}\pi r^3$, where both $V$ and $r$ depend on time $t$.</li>
+<li><strong>Differentiate with the chain rule:</strong> $\dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}$.</li>
+<li><strong>Substitute:</strong> $100=4\pi(5)^2\dfrac{dr}{dt}$.</li>
+<li><strong>Solve:</strong> $\dfrac{dr}{dt}=\dfrac{1}{\pi}\approx 0.318\ \text{cm/s}$.</li>
+<p>Notice that $dr/dt$ is proportional to $1/r^2$: at a constant inflow, the radius grows more slowly as the balloon gets larger.</p>
+<p><strong>Common pitfall:</strong> forgetting the inner derivative. The derivative of $e^{-x^2}$ is not $e^{-x^2}$ but $-2x\,e^{-x^2}$.</p>
+<p><strong>Try it:</strong> Differentiate $\ln(\cos x)$ on an interval where $\cos x>0$. You should get $-\tan x$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

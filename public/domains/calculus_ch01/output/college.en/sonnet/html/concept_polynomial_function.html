@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="polynomial-function">Polynomial Function</h2>
-<p>A <strong>polynomial function</strong> is a function built by adding terms of the form $a_n x^n$, where $a_n$ is a real-number coefficient and $n$ is a non-negative integer. In general:</p>
-$$f(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0, \quad a_n \neq 0$$
-<p>The highest exponent with a nonzero coefficient is the <strong>degree</strong> of the polynomial. The degree controls the function's long-run behavior: even-degree polynomials open up or down (both ends go the same direction), while odd-degree polynomials have opposite end behaviors. The leading coefficient $a_n$ determines which way those ends point.</p>
-<p><strong>Worked example.</strong> Consider $f(x) = 2x^3 - 5x^2 + x - 4$.</p>
-<li><em>Degree</em>: 3 (odd), so end behaviors are opposite.</li>
-<li><em>Leading coefficient</em>: $2 > 0$, so $f(x) \to -\infty$ as $x \to -\infty$ and $f(x) \to +\infty$ as $x \to +\infty$.</li>
-<li><em>$y$-intercept</em>: $f(0) = -4$.</li>
-<li><em>Roots</em>: set $f(x) = 0$ and solve numerically or by factoring. A degree-3 polynomial has at most 3 real roots.</li>
-<p>To evaluate at a specific input efficiently, use <strong>synthetic substitution</strong> (Horner's method), which rewrites the computation as nested multiplications:</p>
-$$f(x) = ((2x - 5)x + 1)x - 4$$
-<p>This reduces the number of multiplications and is the standard algorithm used in computer implementations.</p>
-<p><strong>Problem-solving application.</strong> Polynomial functions appear whenever a quantity depends on a variable raised to integer powers — projectile height, beam deflection, revenue curves. A common task is finding where two polynomials intersect, which reduces to finding the roots of their difference.</p>
-<p>Suppose a company's profit is modeled by $P(x) = -x^3 + 6x^2 - 9x + 4$ (in thousands of dollars, $x$ = units sold in hundreds). To find break-even points, solve $P(x) = 0$. Testing $x = 1$: $-1 + 6 - 9 + 4 = 0$ ✓. Factor out $(x - 1)$:</p>
-$$P(x) = (x-1)(-x^2 + 5x - 4) = -(x-1)(x-1)(x-4) = -(x-1)^2(x-4)$$
-<p>Break-even occurs at $x = 1$ (a repeated root — the curve touches zero without crossing) and $x = 4$. Profit is positive only on $(1, 4)$, meaning the company is profitable only between 100 and 400 units sold.</p>
+<p>A <strong>polynomial function</strong> has the form</p>
+$$f(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0,$$
+<p>where $n$ is a nonnegative integer, the coefficients $a_i$ are constants (real numbers here), and $a_n \neq 0$. The <strong>degree</strong> is $n$, $a_n$ is the <strong>leading coefficient</strong>, and $a_0 = f(0)$ is the $y$-intercept. (The zero function $f(x)=0$ is also a polynomial, but it is usually assigned no degree.) So $5x^4 - x + 2$ is a polynomial, while $\sqrt{x}$, $1/x$, and $2^x$ are not.</p>
+<p>Two facts drive most problem solving:</p>
+<li><strong>End behavior:</strong> for large $|x|$, the leading term $a_nx^n$ dominates.</li>
+<li><strong>Factor Theorem:</strong> $f(r)=0$ exactly when $(x-r)$ is a factor of $f(x)$. Each distinct root contributes its own factor, so a polynomial of degree $n$ has <strong>at most $n$ real roots</strong>.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>Analyze $f(x) = 2x^3 - 3x^2 - 11x + 6$.</p>
+<p>The degree is 3 and the leading coefficient is positive, so $f(x)\to-\infty$ as $x\to-\infty$ and $f(x)\to\infty$ as $x\to\infty$.</p>
+<p>The Rational Root Theorem says any rational root $p/q$ (in lowest terms) has $p$ dividing 6 and $q$ dividing 2. Testing $x=3$ gives $f(3) = 54 - 27 - 33 + 6 = 0$. Dividing by $(x-3)$ then yields</p>
+$$f(x) = (x-3)(2x^2+3x-2) = (x-3)(2x-1)(x+2).$$
+<p>The roots are $-2$, $\tfrac12$, and $3$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Squares of side $x$ are cut from the corners of a $20 \times 12$ cm sheet, and the sides are folded up to make an open box. Which cuts give a volume of $256\text{ cm}^3$?</p>
+<p><strong>Model:</strong> $V(x) = x(20-2x)(12-2x)$, a cubic. Physical lengths require $0 < x < 6$.</p>
+<p><strong>Solve:</strong> Setting $V(x)=256$ and simplifying gives</p>
+$$x^3 - 16x^2 + 60x - 64 = 0.$$
+<p>Testing small integers shows that $x=2$ works, so</p>
+$$(x-2)(x^2 - 14x + 32) = 0.$$
+<p>The quadratic formula gives $x = 7 \pm \sqrt{17}$.</p>
+<p><strong>Interpret:</strong> $7+\sqrt{17}\approx 11.12$ lies outside the domain, so reject it. Both $x=2$ cm and $x = 7-\sqrt{17} \approx 2.88$ cm are valid: two differently shaped boxes hold the same volume.</p>
+<p><strong>Your turn:</strong> Show that $x=1$ gives $V=180$, then find the other allowable cut size that produces this volume.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

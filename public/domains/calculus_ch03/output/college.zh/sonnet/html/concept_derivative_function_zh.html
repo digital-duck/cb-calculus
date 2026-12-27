@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-function">Derivative Function</h2>
+<p><strong>定义</strong>　设函数 $f$ 定义在开区间上。$f$ 的<strong>导函数</strong> $f'$ 定义为</p>
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h},$$
+<p>其定义域是使该极限存在（且有限）的所有 $x$。差商 $\dfrac{f(x+h)-f(x)}{h}$ 是过点 $(x,f(x))$ 与 $(x+h,f(x+h))$ 的割线斜率；当 $h\to0$ 时，它趋于切线斜率。注意区别：$f'(a)$ 是一个<strong>数</strong>，而 $f'$ 是一个<strong>函数</strong>，它把每个 $x$ 对应到该处的瞬时变化率。求极限时 $h$ 是变量，$x$ 视为固定。</p>
+<p><strong>定理（可导必连续）</strong>　若 $f'(a)$ 存在，则 $f$ 在 $a$ 处连续。</p>
+<p><strong>证明</strong>：当 $h\to0$ 时，</p>
+$$f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h\to f'(a)\cdot 0=0.\qquad\blacksquare$$
+<p>逆命题不成立：$f(x)=|x|$ 在 $0$ 处连续，但差商 $|h|/h$ 的左、右极限分别为 $-1$ 和 $1$，故 $f'(0)$ 不存在。</p>
+<p><strong>例题</strong>　用定义求 $f(x)=\sqrt{x}$（$x>0$）的导函数。</p>
+<p>直接代入 $h=0$ 会得到 $0/0$，因此先将分子有理化：</p>
+$$\frac{\sqrt{x+h}-\sqrt{x}}{h}=\frac{(x+h)-x}{h(\sqrt{x+h}+\sqrt{x})}=\frac{1}{\sqrt{x+h}+\sqrt{x}}.$$
+<p>令 $h\to0$，得 $f'(x)=\dfrac{1}{2\sqrt{x}}$。定义域为 $(0,\infty)$，比 $f$ 的定义域 $[0,\infty)$ 小：在 $x=0$ 右侧，割线斜率趋于无穷大。</p>
+<p><strong>解题应用</strong>　小球竖直上抛，高度（单位：米）为 $s(t)=20t-5t^2$，$t$ 的单位为秒。何时到达最高点？最大高度是多少？</p>
+<p>先求速度函数：</p>
+$$s'(t)=\lim_{h\to0}\frac{20h-10th-5h^2}{h}=\lim_{h\to0}(20-10t-5h)=20-10t.$$
+<p>当 $t<2$ 时 $s'(t)>0$，小球上升；当 $t>2$ 时 $s'(t)<0$，小球下降。因此 $t=2$ 秒时到达最高点，高度为 $s(2)=20$ 米。</p>
+<p>可见，求出一次导函数，就能回答所有时刻的变化率问题，而不必对每个时刻单独求极限。</p>
+<p><strong>解题步骤小结</strong>：写出差商 → 代数化简（展开、通分或有理化）以消去 $h$ → 取极限 → 注明定义域。</p>
+<pre class="mermaid">flowchart LR
+    A["函数 f"] --> B["写出差商"]
+    B --> C["化简并约去 h"]
+    C --> D["令 h 趋于 0"]
+    D --> E["导函数 f′"]
+    E --> F["判断增减与极值"]</pre>
+<p><em>图：从原函数出发，经差商与极限得到导函数，再用它分析函数的变化。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

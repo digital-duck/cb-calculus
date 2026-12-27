@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piecewise Defined Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="piecewise-defined-function">Piecewise Defined Function</h2>
+<p><strong>Definition.</strong> A <strong>piecewise defined function</strong> uses different formulas on different parts of its domain. A general form is</p>
+$$
+f(x)=\begin{cases} f_1(x), & x\in D_1 \\ f_2(x), & x\in D_2 \\ \;\;\vdots \\ f_n(x), & x\in D_n \end{cases}
+$$
+<p>The sets $D_i$ must not overlap (or the formulas must agree where they do), so that each input has exactly one output. The domain of $f$ is $D_1\cup\cdots\cup D_n$. A familiar case is absolute value: $|x| = x$ if $x\ge 0$, and $-x$ if $x<0$.</p>
+<p>To evaluate $f(a)$, <strong>first</strong> find the piece whose condition $a$ satisfies, <strong>then</strong> apply that formula.</p>
+<p><strong>Worked example.</strong> Let</p>
+$$
+f(x)=\begin{cases} x^2, & x<1 \\ 3-x, & x\ge 1 \end{cases}
+$$
+<li>$f(-2)=(-2)^2=4$, since $-2<1$.</li>
+<li>$f(1)=3-1=2$, since the condition $x\ge 1$ includes $1$.</li>
+<p>On the graph, the parabola ends in an <strong>open circle</strong> at $(1,1)$, and the line begins with a <strong>closed circle</strong> at $(1,2)$. Because these heights differ, $f$ has a jump at $x=1$.</p>
+<p><strong>Continuity at a boundary.</strong> A function is continuous at a boundary point $c$ exactly when</p>
+$$
+\lim_{x\to c^-}f(x)=\lim_{x\to c^+}f(x)=f(c).
+$$
+<p>In the example, the left limit is $1$ but the right limit and $f(1)$ are $2$, so $f$ is not continuous there.</p>
+<p><strong>Problem-solving application.</strong> Find $a$ and $b$ so that $g$ is continuous everywhere:</p>
+$$
+g(x)=\begin{cases} 2x+a, & x<-1 \\ x^2+1, & -1\le x\le 2 \\ bx-3, & x>2 \end{cases}
+$$
+<p>Each formula is a polynomial, so only the boundaries $x=-1$ and $x=2$ need checking.</p>
+<li>At $x=-1$: the left limit is $-2+a$, and $g(-1)=2$. So $-2+a=2$, giving $a=4$.</li>
+<li>At $x=2$: $g(2)=5$, and the right limit is $2b-3$. So $2b-3=5$, giving $b=4$.</li>
+<p><strong>Strategy.</strong> Identify the boundary points, evaluate the neighboring formulas there, and set them equal. Note that continuity does not guarantee differentiability. Here, at $x=-1$ the slope changes from $2$ to $-2$, producing a corner.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

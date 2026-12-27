@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Increasing Decreasing Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="increasing-decreasing-function">Increasing Decreasing Function</h2>
+<p><strong>定义</strong>　设函数 $f$ 定义在区间 $I$ 上，任取 $x_1,x_2\in I$ 且 $x_1<x_2$：</p>
+<li>若总有 $f(x_1)\le f(x_2)$，则称 $f$ 在 $I$ 上<strong>递增</strong>；</li>
+<li>若总有 $f(x_1)\ge f(x_2)$，则称 $f$ 在 $I$ 上<strong>递减</strong>。</li>
+<p>若不等号是严格的（$<$ 或 $>$），则称<strong>严格递增</strong>或<strong>严格递减</strong>。单调性总是相对于区间而言的：$f(x)=x^2$ 在 $(-\infty,0]$ 上递减，在 $[0,\infty)$ 上递增，但在整个 $\mathbb{R}$ 上两者都不是。</p>
+<p><strong>导数判别法</strong>　设 $f$ 在区间 $I$ 上连续，在 $I$ 内部可导。若内部处处有 $f'(x)\ge 0$，则 $f$ 递增；若处处有 $f'(x)\le 0$，则 $f$ 递减。</p>
+<p><strong>证明</strong>　任取 $x_1<x_2$。由拉格朗日中值定理，存在 $c\in(x_1,x_2)$ 使</p>
+$$f(x_2)-f(x_1)=f'(c)\,(x_2-x_1).$$
+<p>因为 $x_2-x_1>0$，所以左边与 $f'(c)$ 同号或同为零。$\qquad\blacksquare$</p>
+<p>同理，若内部处处 $f'(x)>0$，则 $f$ 严格递增。反过来不成立：$x^3$ 严格递增，但在 $x=0$ 处导数为零。</p>
+<p><strong>例题</strong>　求 $f(x)=x^3-3x^2-9x+5$ 的单调区间。</p>
+<p>求导并因式分解：$f'(x)=3(x+1)(x-3)$。临界点 $x=-1,\,3$ 把数轴分成三段：</p>
+<p>| 区间 | $(-\infty,-1)$ | $(-1,3)$ | $(3,\infty)$ | |---|---|---|---| | $f'(x)$ 的符号 | $+$ | $-$ | $+$ | | $f(x)$ 的变化 | 递增 | 递减 | 递增 |</p>
+<p>因此 $f(-1)=10$ 是极大值，$f(3)=-22$ 是极小值。</p>
+<p><strong>解题应用：证明不等式</strong>　证明对一切实数 $x$，都有 $e^x\ge 1+x$。</p>
+<p>构造差函数 $g(x)=e^x-1-x$，则 $g'(x)=e^x-1$。当 $x<0$ 时 $g'(x)<0$，当 $x>0$ 时 $g'(x)>0$。所以 $g$ 先减后增，在 $x=0$ 处取得最小值 $g(0)=0$。故 $g(x)\ge 0$，即 $e^x\ge 1+x$，当且仅当 $x=0$ 时取等号。</p>
+<p><strong>解题要领</strong>：先确定定义域，再求 $f'$，找出导数为零或不存在的点，最后逐段判断符号。定义域的间断点也必须用来分段。例如 $f(x)=1/x$ 在 $(-\infty,0)$ 和 $(0,\infty)$ 上分别递减，但在它们的并集上并不递减，因为 $f(-1)<f(1)$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

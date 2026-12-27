@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrals Logarithmic Functions | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="integrals-logarithmic-functions">Integrals Logarithmic Functions</h2>
+<p><strong>Definition.</strong> The power rule $\int x^n\,dx = \frac{x^{n+1}}{n+1}+C$ fails at $n=-1$ because it would divide by zero. The natural logarithm fills this gap:</p>
+$$\int \frac{1}{x}\,dx = \ln|x| + C, \qquad x \neq 0$$
+<p><strong>Why the absolute value?</strong> For $x>0$, $\frac{d}{dx}\ln x = \frac1x$. For $x<0$, the chain rule gives $\frac{d}{dx}\ln(-x) = \frac{-1}{-x} = \frac1x$. Both cases combine into $\ln|x|$.</p>
+<p>Substituting $u=g(x)$ and $du=g'(x)\,dx$ gives the most useful form:</p>
+$$\int \frac{g'(x)}{g(x)}\,dx = \ln|g(x)| + C$$
+<p>To integrate logarithms themselves, use integration by parts with $u=\ln x$ and $dv=dx$:</p>
+$$\int \ln x\,dx = x\ln x - \int x\cdot\frac1x\,dx = x\ln x - x + C$$
+<p>For other bases, apply $\log_b x = \frac{\ln x}{\ln b}$, where $b>0$ and $b\neq1$:</p>
+$$\int \log_b x\,dx = \frac{x\ln x - x}{\ln b} + C, \qquad \int \frac{dx}{x\ln b} = \log_b|x| + C$$
+<p><strong>Worked example.</strong> Evaluate $\int \tan x\,dx$.</p>
+<p>Write it as $\int \frac{\sin x}{\cos x}\,dx$ and let $u=\cos x$, so $du=-\sin x\,dx$:</p>
+$$\int \tan x\,dx = -\int\frac{du}{u} = -\ln|\cos x| + C$$
+<p>The key pattern is a numerator that is the derivative of the denominator, up to a constant factor.</p>
+<p><strong>Problem-solving application.</strong> An ideal gas expands at constant temperature from $V_1 = 2.0$ L to $V_2 = 6.0$ L. It contains $n=0.50$ mol at $T=300$ K. How much work does it do?</p>
+<p>Pressure is $P = nRT/V$, so</p>
+$$W=\int_{V_1}^{V_2}\frac{nRT}{V}\,dV = nRT\ln\frac{V_2}{V_1}$$
+<p>Substituting values:</p>
+$$W = (0.50)(8.314)(300)\ln 3 \approx 1.37\times10^3 \text{ J}$$
+<p>Only the volume <em>ratio</em> matters: expanding from 20 L to 60 L at the same $n$ and $T$ produces identical work.</p>
+<p><strong>Check before you integrate.</strong> A definite integral of $1/x$ cannot cross $x=0$. Writing $\int_{-1}^{1}\frac{dx}{x} = \ln 1 - \ln 1 = 0$ is invalid: the integrand is unbounded at $0$, and the improper integral diverges.</p>
+<p><strong>Practice.</strong> Evaluate $\int_0^2 \frac{x}{x^2+1}\,dx$. With $u=x^2+1$, the limits become $1$ and $5$, and $du = 2x\,dx$. The result is $\frac12\ln 5 \approx 0.805$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebraic Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="algebraic-function">Algebraic Function</h2>
+<p><strong>Definition.</strong> A function $y=f(x)$ is <strong>algebraic</strong> if it satisfies a polynomial equation</p>
+$$p_n(x)\,y^n+p_{n-1}(x)\,y^{n-1}+\cdots+p_0(x)=0,$$
+<p>where each $p_k$ is a polynomial and $p_n$ is not identically zero. Any function built from $x$ and constants using finitely many additions, subtractions, multiplications, divisions, roots, and constant rational powers is algebraic. The converse is false: some solutions of polynomial equations, such as a root of $y^5+y+x=0$, cannot be written with radicals. Functions that are not algebraic, such as $e^x$, $\ln x$, and $\sin x$, are called <strong>transcendental</strong>.</p>
+<p><strong>Worked example.</strong> Show that $f(x)=\dfrac{\sqrt{x+3}}{x-1}$ is algebraic, and find its domain.</p>
+<p>Set $y=f(x)$, clear the denominator, and square:</p>
+$$(x-1)y=\sqrt{x+3}\;\Longrightarrow\;(x-1)^2y^2-(x+3)=0.$$
+<p>This is a polynomial equation in $y$ with polynomial coefficients, so $f$ is algebraic. For the domain, the square root requires $x\ge -3$ and the denominator requires $x\ne 1$, giving $[-3,1)\cup(1,\infty)$.</p>
+<p><strong>Problem-solving application.</strong> Solve $f(x)=1$.</p>
+<p>Substituting $y=1$ into the polynomial equation gives</p>
+$$(x-1)^2=x+3\;\Longrightarrow\;x^2-3x-2=0\;\Longrightarrow\;x=\frac{3\pm\sqrt{17}}{2}.$$
+<p>Squaring can introduce <strong>extraneous solutions</strong>, because $y$ and $-y$ have the same square. Check both candidates in the original function:</p>
+<li>$x\approx 3.56$ gives $f(x)=1$. ✓</li>
+<li>$x\approx -0.56$ gives $f(x)=-1$. ✗</li>
+<p>The only solution is $x=\dfrac{3+\sqrt{17}}{2}$.</p>
+<p><strong>Why $e^x$ is not algebraic.</strong> Suppose $y=e^x$ satisfied the defining equation with $p_n\neq 0$. Dividing by $e^{nx}$ gives</p>
+$$p_n(x)+p_{n-1}(x)e^{-x}+\cdots+p_0(x)e^{-nx}=0.$$
+<p>As $x\to\infty$, exponential decay overpowers polynomial growth, so every term after the first tends to $0$. This forces $p_n(x)\to 0$. The only polynomial with that limit is the zero polynomial, which contradicts $p_n\neq 0$. Therefore $e^x$ is transcendental.</p>
+<p><strong>Practice strategy.</strong> To analyze an algebraic function, first record restrictions (nonzero denominators and nonnegative radicands of even roots), then isolate radicals before raising to powers, and finally verify every candidate in the original equation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

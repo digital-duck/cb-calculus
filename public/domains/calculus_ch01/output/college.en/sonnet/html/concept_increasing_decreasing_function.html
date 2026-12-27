@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Increasing Decreasing Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="increasing-decreasing-function">Increasing Decreasing Function</h2>
+<p><strong>Definition.</strong> Let $f$ be defined on an interval $I$, and take any $x_1 < x_2$ in $I$.</p>
+<li>$f$ is <strong>increasing</strong> on $I$ if $f(x_1) \le f(x_2)$.</li>
+<li>$f$ is <strong>decreasing</strong> on $I$ if $f(x_1) \ge f(x_2)$.</li>
+<p>If the inequality is always strict ($<$ or $>$), $f$ is <strong>strictly</strong> increasing or decreasing. Under this definition, a constant function is both increasing and decreasing.</p>
+<p><strong>Derivative test (theorem).</strong> Suppose $f$ is continuous on $I$ and differentiable at its interior points. If $f'(x) \ge 0$ at every interior point, then $f$ is increasing on $I$. If $f'(x) \le 0$, it is decreasing.</p>
+<p><em>Proof.</em> For $x_1 < x_2$ in $I$, the Mean Value Theorem gives some $c \in (x_1, x_2)$ with</p>
+$$f(x_2) - f(x_1) = f'(c)(x_2 - x_1).$$
+<p>Since $x_2 - x_1 > 0$, the change in $f$ has the same sign as $f'(c)$, or is zero when $f'(c)=0$. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Find where $f(x) = x^3 - 3x^2 - 9x + 5$ increases and decreases.</p>
+<li>Differentiate and factor: $f'(x) = 3x^2 - 6x - 9 = 3(x-3)(x+1)$.</li>
+<li>Find the critical points: $x = -1$ and $x = 3$.</li>
+<li>Test one point in each region:</li>
+<p>| Interval | Test value | Sign of $f'$ | Behavior | |---|---|---|---| | $(-\infty, -1]$ | $f'(-2) = 15$ | $+$ | increasing | | $[-1, 3]$ | $f'(0) = -9$ | $-$ | decreasing | | $[3, \infty)$ | $f'(4) = 15$ | $+$ | increasing |</p>
+<p>So $f(-1) = 10$ is a local maximum and $f(3) = -22$ is a local minimum.</p>
+<p><strong>Problem-solving application: counting solutions.</strong> Show that $x^3 + x - 5 = 0$ has exactly one real solution.</p>
+<p>Let $g(x) = x^3 + x - 5$.</p>
+<li><strong>At least one:</strong> $g$ is continuous, $g(1) = -3 < 0$, and $g(2) = 5 > 0$. By the Intermediate Value Theorem, $g$ has a root in $(1, 2)$.</li>
+<li><strong>At most one:</strong> $g'(x) = 3x^2 + 1 > 0$ for all $x$, so $g$ is strictly increasing. It can therefore take the value $0$ only once.</li>
+<p>Note that strictness matters here: a function that is merely increasing could stay at zero over an entire interval.</p>
+<p><strong>Your turn.</strong> A company's profit from selling $x$ hundred units is $P(x) = -2x^2 + 24x - 40$, for $0 \le x \le 10$. Where is profit increasing, and what production level maximizes it? (Check: $P'(x) = 24 - 4x$, so profit rises on $[0, 6]$, falls on $[6, 10]$, and peaks at $x = 6$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

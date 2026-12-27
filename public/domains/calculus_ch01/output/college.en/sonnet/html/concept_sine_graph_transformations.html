@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sine Graph Transformations | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sine-graph-transformations">Sine Graph Transformations</h2>
+<p><strong>Definition.</strong> The function $f(x) = A\sin\big(B(x-\alpha)\big) + C$, with $A \neq 0$ and $B > 0$, is a stretched and shifted copy of $y = \sin x$:</p>
+<p>| Feature | Value | Effect on the graph | |---|---|---| | Amplitude | $\lvert A\rvert$ | Distance from midline to peak; $A<0$ reflects the graph over the midline | | Period | $\dfrac{2\pi}{B}$ | Horizontal length of one cycle | | Phase shift | $\alpha$ | Shifts right if $\alpha>0$, left if $\alpha<0$ | | Vertical shift | $C$ | Midline is $y=C$ |</p>
+<p>The period formula follows from the fact that one cycle is complete when the input to sine increases by $2\pi$, so $B\,\Delta x = 2\pi$. The range is $[C-\lvert A\rvert,\; C+\lvert A\rvert]$.</p>
+<p><strong>Worked example.</strong> Graph $f(x) = -3\sin\left(2x - \frac{\pi}{2}\right) + 1$.</p>
+<p>First factor out $B$:</p>
+$$f(x) = -3\sin\left(2\left(x-\tfrac{\pi}{4}\right)\right) + 1$$
+<p>The amplitude is $3$, the period is $\pi$, the phase shift is $\frac{\pi}{4}$ to the right (not $\frac{\pi}{2}$), and the midline is $y=1$.</p>
+<p>Start at $x=\frac{\pi}{4}$ and step by a quarter period, $\frac{\pi}{4}$. Because $A<0$, the curve goes <em>down</em> first:</p>
+<p>| $x$ | $\frac{\pi}{4}$ | $\frac{\pi}{2}$ | $\frac{3\pi}{4}$ | $\pi$ | $\frac{5\pi}{4}$ | |---|---|---|---|---|---| | $f(x)$ | $1$ | $-2$ | $1$ | $4$ | $1$ |</p>
+<p><strong>Problem-solving application.</strong> A harbor has a high tide of $9$ m at 3 a.m. and the next low tide of $1$ m at 9 a.m. A boat needs at least $7$ m of water. When can it enter?</p>
+<p><em>Build the model</em>, with $t$ in hours after midnight:</p>
+<li>$A = \frac{9-1}{2} = 4$ and $C = \frac{9+1}{2} = 5$.</li>
+<li>High to low is half a cycle, so the period is $12$ and $B = \frac{\pi}{6}$.</li>
+<li>A sine peaks a quarter period after its starting point, so $\alpha = 3 - 3 = 0$.</li>
+$$h(t) = 4\sin\left(\tfrac{\pi}{6}t\right) + 5$$
+<p><em>Solve the inequality</em> $h(t) \ge 7$:</p>
+$$\sin\left(\tfrac{\pi}{6}t\right) \ge \tfrac12 \iff \tfrac{\pi}{6} \le \tfrac{\pi}{6}t \le \tfrac{5\pi}{6} \pmod{2\pi}$$
+<p>This gives $1 \le t \le 5$, repeating every $12$ hours. The boat can enter from <strong>1 a.m. to 5 a.m.</strong> or from <strong>1 p.m. to 5 p.m.</strong></p>
+<p><strong>Strategy.</strong> Find $C$ and $A$ from the maximum and minimum, $B$ from the period, and $\alpha$ from a known point. Then check your model against the data: here $h(3)=9$ and $h(9)=1$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

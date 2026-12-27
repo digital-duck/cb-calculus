@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="natural-logarithm-integral-def">Natural Logarithm Integral Def</h2>
-<p>The natural logarithm is usually introduced as the inverse of the exponential function $e^x$, but there is a cleaner, self-contained way to <em>define</em> it that reveals exactly where it comes from and why it behaves the way it does.</p>
-<p><strong>Definition.</strong> For any $x > 0$,</p>
-$$\ln x = \int_1^x \frac{1}{t} \, dt$$
-<p>Geometrically, $\ln x$ is the signed area under the curve $y = 1/t$ from $t = 1$ to $t = x$. When $x > 1$ the area is positive; when $0 < x < 1$ the area is negative (you are integrating leftward from 1); and $\ln 1 = 0$ because the interval has zero width.</p>
-<p>This definition immediately explains the derivative: by the Fundamental Theorem of Calculus, if $f(x) = \int_1^x \frac{1}{t}\,dt$, then $f'(x) = \frac{1}{x}$. So $\frac{d}{dx}\ln x = \frac{1}{x}$—no circular reasoning, no hand-waving.</p>
-<p><strong>Worked example.</strong> Show that $\ln(ab) = \ln a + \ln b$ for $a, b > 0$.</p>
-<p>Split the integral at $t = a$:</p>
-$$\ln(ab) = \int_1^{ab} \frac{dt}{t} = \int_1^{a} \frac{dt}{t} + \int_a^{ab} \frac{dt}{t}$$
-<p>In the second integral, substitute $t = au$ so $dt = a\,du$. When $t = a$, $u = 1$; when $t = ab$, $u = b$:</p>
-$$\int_a^{ab} \frac{dt}{t} = \int_1^{b} \frac{a\,du}{au} = \int_1^{b} \frac{du}{u} = \ln b$$
-<p>Therefore $\ln(ab) = \ln a + \ln b$. The product rule for logarithms is a direct consequence of how the integral scales under substitution—it is built into the definition, not a separate fact to memorize.</p>
-<p><strong>Problem-solving application.</strong> Evaluate $\int_1^{e^3} \frac{2}{x}\,dx$.</p>
-<p>Recognize $\frac{1}{x}$ as the integrand of $\ln x$:</p>
-$$\int_1^{e^3} \frac{2}{x}\,dx = 2\ln x \Big|_1^{e^3} = 2\ln(e^3) - 2\ln 1 = 2(3) - 0 = 6$$
-<p>More broadly, whenever you see $\int \frac{f'(x)}{f(x)}\,dx$, the substitution $u = f(x)$ converts it to $\int \frac{du}{u} = \ln|u| + C$. Recognizing this pattern—a derivative in the numerator over the original function—is one of the most frequently tested integration techniques in calculus.</p>
+<p><strong>Definition.</strong> For every $x>0$, the natural logarithm is</p>
+$$\ln x=\int_1^x \frac{1}{t}\,dt .$$
+<p>It is the signed area under $y=1/t$ from $1$ to $x$. Hence $\ln 1=0$, $\ln x>0$ for $x>1$, and $\ln x<0$ for $0<x<1$, because the limits of integration run backward. The number $e$ is defined as the unique number satisfying $\ln e=1$.</p>
+<p>The Fundamental Theorem of Calculus gives</p>
+$$\frac{d}{dx}\ln x=\frac1x>0,$$
+<p>so $\ln x$ is continuous and strictly increasing. It is also concave down, since its second derivative is $-1/x^2<0$.</p>
+<p><strong>Theorem (product law).</strong> For $a,b>0$, $\ln(ab)=\ln a+\ln b$.</p>
+<p><strong>Proof.</strong> Let $f(x)=\ln(ax)-\ln x$. By the chain rule, $f'(x)=\dfrac{a}{ax}-\dfrac1x=0$, so $f$ is constant. Since $f(1)=\ln a$, we have $f(b)=\ln a$, which gives $\ln(ab)-\ln b=\ln a$. $\qquad\blacksquare$</p>
+<p><strong>Worked example: estimating $\ln 2$.</strong> Split $[1,2]$ into two subintervals of width $0.5$. Because $1/t$ is concave up, the midpoint rule underestimates the integral and the trapezoidal rule overestimates it.</p>
+$$M_2=0.5\left(\frac{1}{1.25}+\frac{1}{1.75}\right)\approx 0.6857$$
+$$T_2=\frac{0.5}{2}\left(1+2\cdot\frac{1}{1.5}+\frac12\right)\approx 0.7083$$
+<p>Therefore $0.6857<\ln 2<0.7083$. The true value is about $0.6931$.</p>
+<p><strong>Problem-solving application: does the harmonic series converge?</strong> Let</p>
+$$H_n=1+\frac12+\cdots+\frac1n .$$
+<p>On each interval $[k,k+1]$ we have $1/t\le 1/k$, with equality only at $t=k$. Integrating,</p>
+$$\int_k^{k+1}\frac{dt}{t}<\frac1k .$$
+<p>Adding these inequalities for $k=1,\dots,n$ joins the integrals end to end:</p>
+$$\ln(n+1)=\int_1^{n+1}\frac{dt}{t}<H_n .$$
+<p>The product law gives $\ln(2^m)=m\ln 2$, so $\ln x$ grows without bound. Since $H_n$ exceeds $\ln(n+1)$, <strong>the harmonic series diverges</strong>, even though its terms approach zero.</p>
+<p>The divergence is very slow. A similar comparison gives $H_n\le 1+\ln n$, so the first million terms sum to less than $1+\ln(10^6)\approx 14.82$.</p>
+<p><strong>Your turn.</strong> For $x>0$, define $F(x)=\displaystyle\int_x^{3x}\frac{dt}{t}$. Compute $F'(x)$ and explain what it says about $F$. You should find $F'(x)=0$ and $F(x)=\ln 3$: stretching both endpoints by the same factor leaves the area under $1/t$ unchanged.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

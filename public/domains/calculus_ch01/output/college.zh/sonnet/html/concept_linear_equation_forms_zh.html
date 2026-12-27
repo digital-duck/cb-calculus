@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Equation Forms | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-equation-forms">Linear Equation Forms</h2>
+<p><strong>定义</strong>：平面上的直线可以用二元一次方程表示。常用形式有三种，描述的是同一几何对象，区别在于直接显示的信息不同。</p>
+<p>| 形式 | 方程 | 直接读出的信息 | 适用范围 | |---|---|---|---| | 点斜式 | $y-y_1=m(x-x_1)$ | 斜率 $m$、线上一点 $(x_1,y_1)$ | 非竖直线 | | 斜截式 | $y=mx+b$ | 斜率 $m$、$y$ 轴截距 $b$ | 非竖直线 | | 一般式（标准式） | $Ax+By=C$（$A,B$ 不全为零） | 便于求两轴截距、联立方程组 | 所有直线 |</p>
+<p>点斜式直接来自斜率的定义：直线上任一异于 $(x_1,y_1)$ 的点 $(x,y)$ 都满足 $\dfrac{y-y_1}{x-x_1}=m$，两边同乘 $x-x_1$ 即得。竖直线 $x=k$ 的斜率不存在，只能写成一般式（$A=1,\ B=0,\ C=k$）。当 $B\neq 0$ 时，一般式的斜率为 $m=-\dfrac{A}{B}$。</p>
+<p><strong>例题</strong>：求过点 $(2,3)$ 和 $(6,-5)$ 的直线，并写出三种形式。</p>
+<li>求斜率：$m=\dfrac{-5-3}{6-2}=-2$</li>
+<li>点斜式：$y-3=-2(x-2)$</li>
+<li>展开得斜截式：$y=-2x+7$</li>
+<li>移项得一般式：$2x+y=7$</li>
+<p>检验：代入 $(6,-5)$，得 $2(6)+(-5)=7$，成立。</p>
+<p><strong>解题应用</strong>：直线 $\ell$ 过点 $(6,1)$，且垂直于 $3x-4y=12$。求 $\ell$ 与两坐标轴围成的三角形面积。</p>
+<li><strong>提取斜率</strong>：已知直线的斜率为 $-\dfrac{3}{-4}=\dfrac34$。两条非竖直、非水平的直线垂直时，$m_1m_2=-1$，故 $\ell$ 的斜率为 $-\dfrac43$。</li>
+<li><strong>选点斜式建立方程</strong>（已知一点和斜率）：$y-1=-\dfrac43(x-6)$</li>
+<li><strong>化为一般式</strong>（便于求截距）：$4x+3y=27$</li>
+<li><strong>求截距</strong>：令 $y=0$，得 $x=\dfrac{27}{4}$；令 $x=0$，得 $y=9$。</li>
+<li><strong>计算面积</strong>：</li>
+$$S=\frac12\cdot\frac{27}{4}\cdot 9=\frac{243}{8}$$
+<p><strong>选择策略</strong>：已知“点与斜率”或“两点”时，用点斜式起步；需要作图或比较变化率时，用斜截式；需要求截距、解方程组或处理竖直线时，用一般式。解题时应根据下一步的需要灵活转换。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

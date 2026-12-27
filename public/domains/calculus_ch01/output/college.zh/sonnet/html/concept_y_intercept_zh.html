@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y Intercept | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="y-intercept">Y Intercept</h2>
+<p><strong>定义</strong>　设函数 $f$ 的定义域为 $D$。若 $0 \in D$，则点 $(0, f(0))$ 称为 $f$ 图像的 <strong>$y$ 轴截距点</strong>，数值 $f(0)$ 称为 <strong>$y$ 截距</strong>。若 $0 \notin D$，则 $y$ 截距不存在。</p>
+<p>求法只有一步：<strong>令 $x=0$，计算函数值。</strong></p>
+<p><strong>为什么至多只有一个？</strong>　函数对定义域中的每个输入只指定一个输出，因此 $x=0$ 至多对应一个值 $f(0)$，图像与 $y$ 轴最多相交一次。相比之下，$x$ 截距是方程 $f(x)=0$ 的解，可以有零个、一个或许多个。</p>
+<p><strong>例题</strong>　判断下列函数的 $y$ 截距。</p>
+<li>$f(x)=\dfrac{2x-6}{x+1}$：$f(0)=\dfrac{-6}{1}=-6$，截距点为 $(0,-6)$。</li>
+<li>$g(x)=\dfrac{3}{x}$：$g(0)$ 无定义，所以没有 $y$ 截距。</li>
+<li>$h(x)=\ln(x+e)$：$h(0)=\ln e=1$，截距点为 $(0,1)$。</li>
+<li>$p(x)=ax^2+bx+c$：$p(0)=c$，常数项就是 $y$ 截距。</li>
+<p>注意：只有当式子写成按 $x$ 的幂展开的形式时，才能直接读出常数项。例如 $q(x)=(x-2)^2+5$ 的 $y$ 截距是 $q(0)=9$，而不是 $5$。</p>
+<p><strong>解题应用一：利用截距确定函数</strong>　一条抛物线的 $x$ 截距为 $1$ 和 $2$，$y$ 截距为 $4$，求其解析式。</p>
+<p>由两个零点可设 $f(x)=a(x-1)(x-2)$。代入 $x=0$：</p>
+$$f(0)=a(-1)(-2)=2a=4 \implies a=2$$
+<p>因此 $f(x)=2(x-1)(x-2)=2x^2-6x+4$。零点确定了抛物线与 $x$ 轴的交点位置，$y$ 截距则确定了开口方向和伸缩程度。</p>
+<p><strong>解题应用二：解释实际意义</strong>　水箱中的水量（单位：升）为 $V(t)=500-20t$，其中 $t$ 是分钟数，$0\le t\le 25$。纵轴截距 $V(0)=500$ 表示<strong>初始水量</strong>。在实际模型中，截距通常代表初始值或固定成本。但若 $t=0$ 不在合理的定义域内，就不应作此解释。</p>
+<p><strong>练习</strong>　已知 $f(x)=x^2-4x+7$，求 $g(x)=f(x-3)$ 的 $y$ 截距。</p>
+<p>提示：$g(0)=f(-3)=28$。图像平移后，新的 $y$ 截距来自原函数在另一点的值，不能直接沿用 $f(0)=7$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

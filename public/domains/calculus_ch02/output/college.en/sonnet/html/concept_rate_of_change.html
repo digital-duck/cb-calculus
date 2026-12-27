@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="rate-of-change">Rate Of Change</h2>
-<p><strong>Rate of change</strong> measures how much one quantity shifts relative to another — most commonly, how a output variable changes as an input variable increases. When both quantities change by fixed amounts, the rate is constant and the relationship is linear. When the rate itself varies, you need calculus to pin it down at a single instant.</p>
-<p>The <strong>average rate of change</strong> of a function $f$ over an interval $[a, b]$ is:</p>
-$$\frac{\Delta f}{\Delta x} = \frac{f(b) - f(a)}{b - a}$$
-<p>This is the slope of the secant line connecting two points on the graph. The <strong>instantaneous rate of change</strong> at a point $x = a$ is the limit of that ratio as the interval shrinks to zero — the derivative $f'(a)$.</p>
-<h3 id="worked-example">Worked Example</h3>
-<p>A car's position (in miles) at time $t$ hours is given by $s(t) = 3t^2 + 2t$. Find the average rate of change from $t = 1$ to $t = 3$, then find the instantaneous rate at $t = 1$.</p>
-<p><strong>Average rate:</strong></p>
-$$\frac{s(3) - s(1)}{3 - 1} = \frac{(27 + 6) - (3 + 2)}{2} = \frac{33 - 5}{2} = 14 \text{ mph}$$
-<p><strong>Instantaneous rate:</strong> Differentiate $s(t) = 3t^2 + 2t$ to get $s'(t) = 6t + 2$. At $t = 1$:</p>
-$$s'(1) = 6(1) + 2 = 8 \text{ mph}$$
-<p>The car is moving at 8 mph exactly at $t = 1$, even though its average over the whole interval is 14 mph — the two answers differ because the car accelerates throughout.</p>
-<h3 id="problem-solving-application">Problem-Solving Application</h3>
-<p>Rate of change appears wherever you track how systems evolve. In epidemiology, $\frac{dI}{dt}$ tells you how fast infections are spreading today, which is far more actionable than the total case count. In finance, a stock's instantaneous rate of change signals momentum; the average rate over a quarter tells a different, slower story. The key skill is choosing the right rate for the question: use the <strong>average</strong> when comparing across an interval (unit costs, quarterly growth), and the <strong>instantaneous</strong> when you need the current trend or need to optimize (minimize waste, maximize efficiency). Recognizing which one a problem calls for is usually half the work.</p>
+<p><strong>Definition.</strong> The <em>rate of change</em> of a function measures how much its output changes per unit change in its input. For $y = f(x)$, the <strong>average rate of change</strong> from $x = a$ to $x = b$ (with $a \neq b$) is</p>
+$$\frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a}.$$
+<p>Geometrically, this is the slope of the <em>secant line</em> through $(a, f(a))$ and $(b, f(b))$. Its units are output units per input unit, such as meters per second or dollars per item.</p>
+<p><strong>Why linear functions are special.</strong> If $f(x) = mx + c$, then for any $a \neq b$,</p>
+$$\frac{f(b) - f(a)}{b - a} = \frac{(mb + c) - (ma + c)}{b - a} = \frac{m(b - a)}{b - a} = m.$$
+<p>So a linear function has a <strong>constant</strong> rate of change, equal to its slope. The interval you choose does not matter. For nonlinear functions, it generally does.</p>
+<p><strong>Worked example.</strong> A ball is thrown upward, and its height in meters after $t$ seconds is $h(t) = 20t - 5t^2$. Find the average rate of change on $[0, 1]$ and on $[1, 3]$.</p>
+$$\frac{h(1) - h(0)}{1 - 0} = \frac{15 - 0}{1} = 15 \text{ m/s}$$
+$$\frac{h(3) - h(1)}{3 - 1} = \frac{15 - 15}{2} = 0 \text{ m/s}$$
+<p>The zero does <em>not</em> mean the ball stood still. It rose and then fell back to the same height. An average rate of change describes only the net change between the endpoints.</p>
+<p><strong>Problem-solving application.</strong> A taxi fare is linear in distance. A 3 km ride costs \$10, and an 8 km ride costs \$20. Predict the cost of a 14 km ride.</p>
+<li><strong>Find the rate:</strong> $m = \dfrac{20 - 10}{8 - 3} = 2$ dollars per km.</li>
+<li><strong>Find the starting value:</strong> $10 = 2(3) + c$, so $c = 4$.</li>
+<li><strong>Build the model:</strong> $C(d) = 2d + 4$.</li>
+<li><strong>Predict:</strong> $C(14) = 32$ dollars.</li>
+<p>Here $m$ is the price of each additional kilometer, and $c$ is the fee charged before the taxi moves.</p>
+<p><strong>Looking ahead.</strong> To find the ball's speed at the single instant $t = 1$, compute the average rate on $[1, 1 + k]$:</p>
+$$\frac{h(1+k) - h(1)}{k} = 10 - 5k, \quad k \neq 0.$$
+<p>As $k$ approaches $0$, this approaches $10$ m/s. This limiting value is the <em>instantaneous rate of change</em>, called the <strong>derivative</strong>, a central idea of calculus.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

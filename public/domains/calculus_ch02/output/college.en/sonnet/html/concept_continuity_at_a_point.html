@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,28 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="continuity-at-a-point">Continuity At A Point</h2>
-<p>A function $f$ is <strong>continuous at a point</strong> $x = a$ when three conditions all hold simultaneously: the function is defined at $a$, the limit of $f(x)$ as $x \to a$ exists, and that limit equals the function's value. Formally:</p>
-$$f \text{ is continuous at } a \iff \lim_{x \to a} f(x) = f(a)$$
-<p>Intuitively, continuity at a point means you can draw through that point without lifting your pen — no holes, no jumps, no vertical blowup exactly at $a$.</p>
-<p><strong>Worked Example</strong></p>
-<p>Consider $f(x) = \dfrac{x^2 - 4}{x - 2}$. Is $f$ continuous at $x = 2$?</p>
-<p>Check each condition:</p>
-<li><strong>Defined?</strong> Substituting $x = 2$ gives $\frac{0}{0}$, so $f(2)$ is undefined. The first condition fails immediately.</li>
-<p>$f$ is <em>not</em> continuous at $x = 2$ — it has a removable discontinuity there. Notice, however, that $\lim_{x \to 2} f(x) = \lim_{x \to 2}(x + 2) = 4$ exists. The discontinuity is removable because defining $f(2) = 4$ would restore all three conditions.</p>
-<p>Now consider $g(x) = x^2 + 3$ at $x = 2$.</p>
-<li>Defined: $g(2) = 7$. ✓  </li>
-<li>Limit exists: $\lim_{x \to 2}(x^2 + 3) = 7$. ✓  </li>
-<li>Limit equals value: $7 = 7$. ✓  </li>
-<p>$g$ is continuous at $x = 2$.</p>
-<p><strong>Problem-Solving Application</strong></p>
-<p>When a problem asks you to find constants that make a piecewise function continuous at a junction point, apply all three conditions as a system. Suppose</p>
-$$h(x) = \begin{cases} ax + 1 & x < 3 \\ x^2 - b & x \geq 3 \end{cases}$$
-<p>and you need continuity at $x = 3$. The left-hand limit is $3a + 1$, the right-hand limit (and the value, since $x = 3$ falls in the second piece) is $9 - b$. Setting them equal:</p>
-$$3a + 1 = 9 - b \implies 3a + b = 8$$
-<p>This single equation gives a family of solutions; a second constraint (such as $h(3) = 7$) pins down both constants. The strategy generalizes: <strong>translate "continuous at $a$" into an equation by equating left-hand limit, right-hand limit, and function value</strong>, then solve algebraically.</p>
-<p>This pattern appears throughout calculus — in the intermediate value theorem, differentiability arguments, and integral bounds — so internalizing the three-condition checklist pays dividends far beyond this definition alone.</p>
+<p><strong>Definition.</strong> A function $f$ is <strong>continuous at $a$</strong> if</p>
+$$\lim_{x\to a} f(x) = f(a).$$
+<p>This single equation makes three demands:</p>
+<li>$f(a)$ is defined.</li>
+<li>$\lim_{x\to a} f(x)$ exists, so both one-sided limits exist and are equal.</li>
+<li>The limit equals the value $f(a)$.</li>
+<p>In $\varepsilon$–$\delta$ form: for every $\varepsilon>0$ there is a $\delta>0$ such that for all $x$ in the domain with $|x-a|<\delta$, we have $|f(x)-f(a)|<\varepsilon$. Informally, keeping the input close enough to $a$ keeps the output as close as you like to $f(a)$.</p>
+<p>If any condition fails, $f$ is <strong>discontinuous</strong> at $a$. The common types are <em>removable</em> (the limit exists but $f(a)$ is missing or different), <em>jump</em> (the one-sided limits are finite but unequal), and <em>infinite</em> (the function grows without bound near $a$).</p>
+<p><strong>Worked example.</strong> Is the following function continuous at $x=2$?</p>
+$$f(x)=\begin{cases}\dfrac{x^2-4}{x-2}, & x\neq 2\\[4pt] 5, & x=2\end{cases}$$
+<li>The value is defined: $f(2)=5$.</li>
+<li>For $x\neq 2$, $f(x)=\dfrac{(x-2)(x+2)}{x-2}=x+2$, so $\lim_{x\to2}f(x)=4$.</li>
+<li>Since $4\neq 5$, condition 3 fails.</li>
+<p>So $f$ has a removable discontinuity at $2$. Redefining $f(2)=4$ repairs it.</p>
+<p><strong>Problem-solving application.</strong> Find $k$ and $m$ so that $g$ is continuous at $x=1$:</p>
+$$g(x)=\begin{cases}kx+1, & x<1\\ m, & x=1\\ x^2+3, & x>1\end{cases}$$
+<p><em>Strategy:</em> set the left-hand limit, the right-hand limit, and the function value equal.</p>
+<li>Left: $\lim_{x\to1^-}g(x)=k+1$</li>
+<li>Right: $\lim_{x\to1^+}g(x)=4$</li>
+<li>Value: $g(1)=m$</li>
+<p>Continuity requires $k+1=4=m$, so $k=3$ and $m=4$.</p>
+<p><strong>Check your reasoning.</strong> Could any choice of $c$ make $h(x)=1/x$ (for $x\ne0$), with $h(0)=c$, continuous at $0$? No. The function is unbounded near $0$, so no finite limit exists. Changing a single value cannot repair an infinite discontinuity. Always examine the limit first, and only then ask whether the function value matches it.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

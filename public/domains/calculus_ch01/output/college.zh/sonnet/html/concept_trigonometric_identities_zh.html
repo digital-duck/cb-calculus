@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometric Identities | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="trigonometric-identities">Trigonometric Identities</h2>
+<p><strong>定义</strong>　<strong>三角恒等式</strong>是含三角函数、并对<strong>使两边都有定义的一切角</strong>都成立的等式。它不同于只在特定角成立的<strong>三角方程</strong>：$\sin^2\theta+\cos^2\theta=1$ 是恒等式，$\sin\theta=\tfrac12$ 只是方程。</p>
+<p><strong>基本定理</strong>　单位圆上角 $\theta$ 对应点 $(\cos\theta,\sin\theta)$，它到原点的距离为 1，故</p>
+$$\sin^2\theta+\cos^2\theta=1$$
+<p>两边分别除以 $\cos^2\theta$ 或 $\sin^2\theta$（除数不为零时），得</p>
+$$1+\tan^2\theta=\sec^2\theta,\qquad 1+\cot^2\theta=\csc^2\theta$$
+<p>另一组核心工具是和角公式：</p>
+$$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$$
+$$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$$
+<p>令 $\alpha=\beta=\theta$，即得倍角公式：</p>
+$$\sin2\theta=2\sin\theta\cos\theta,\qquad \cos2\theta=1-2\sin^2\theta=2\cos^2\theta-1$$
+<p><strong>例题</strong>　证明 $\dfrac{\sin2\theta}{1+\cos2\theta}=\tan\theta$（其中 $\cos\theta\ne0$）。</p>
+<p>从较复杂的左边入手。选用 $\cos2\theta=2\cos^2\theta-1$，可消去分母中的常数 1：</p>
+$$\frac{\sin2\theta}{1+\cos2\theta}=\frac{2\sin\theta\cos\theta}{2\cos^2\theta}=\frac{\sin\theta}{\cos\theta}=\tan\theta\qquad\blacksquare$$
+<p><strong>解题应用</strong>　求 $\cos2x+3\sin x-2=0$ 在 $[0,2\pi)$ 内的所有解。</p>
+<p>方程中同时出现 $2x$ 与 $x$，应先统一角和函数名。代入 $\cos2x=1-2\sin^2x$：</p>
+$$-2\sin^2x+3\sin x-1=0\;\Longrightarrow\;(2\sin x-1)(\sin x-1)=0$$
+<p>因此 $\sin x=\tfrac12$ 或 $\sin x=1$，解得</p>
+$$x=\frac{\pi}{6},\ \frac{\pi}{2},\ \frac{5\pi}{6}$$
+<pre class="mermaid">flowchart TD
+    A["观察式子"] --> B{"角是否一致？"}
+    B -- "否" --> C["用和角或倍角公式统一角"]
+    B -- "是" --> D{"函数名是否一致？"}
+    C --> D
+    D -- "否" --> E["用平方关系或商数关系转化"]
+    D -- "是" --> F["因式分解或化简"]
+    E --> F
+    F --> G["检查定义域与解的范围"]</pre>
+<p><em>三角式化简与解方程的常用决策流程：先统一角，再统一函数名，最后检验。</em></p>
+<p><strong>解题提醒</strong>　证明恒等式时，应从一边推到另一边，或将两边分别化为同一式子，不能先假定结论成立。解方程时，避免直接约去可能为零的因式，否则会丢解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

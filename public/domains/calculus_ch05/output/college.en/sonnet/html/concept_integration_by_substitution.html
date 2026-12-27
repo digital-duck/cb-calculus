@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="integration-by-substitution">Integration By Substitution</h2>
-<p>Integration by substitution — often called $u$-substitution — is the integration counterpart of the chain rule. When an integrand contains a composite function and its derivative lurking as a factor, you can replace the inner function with a new variable $u$, simplify the integral, evaluate it, and substitute back. The technique works because the chain rule guarantees that $\frac{d}{dx}[F(g(x))] = F'(g(x)) \cdot g'(x)$, so reading that identity right-to-left gives:</p>
-$$\int F'(g(x))\, g'(x)\, dx = F(g(x)) + C$$
-<p>In practice, you don't need to identify $F$ in advance. You only need to spot a piece of the integrand that, when called $u$, makes everything else collapse neatly.</p>
-<p><strong>The substitution rule.</strong> If $u = g(x)$ is differentiable and $f$ is continuous on the range of $g$, then:</p>
-$$\int f(g(x))\, g'(x)\, dx = \int f(u)\, du$$
-<p><strong>Worked example.</strong> Evaluate $\displaystyle\int 2x\cos(x^2)\, dx$.</p>
-<p>Set $u = x^2$, so $\frac{du}{dx} = 2x$, which means $du = 2x\, dx$. The factor $2x\, dx$ is already present in the integrand, so substitute directly:</p>
-$$\int \cos(u)\, du = \sin(u) + C = \sin(x^2) + C$$
-<p>Differentiate to verify: $\frac{d}{dx}[\sin(x^2)] = \cos(x^2) \cdot 2x$. ✓</p>
-<p><strong>Problem-solving application.</strong> The real skill is recognizing which piece to call $u$. A reliable heuristic: look for a function whose derivative (possibly up to a constant) also appears in the integrand.</p>
-<p>Consider $\displaystyle\int \frac{3x^2}{1 + x^3}\, dx$. Set $u = 1 + x^3$, so $du = 3x^2\, dx$:</p>
-$$\int \frac{du}{u} = \ln|u| + C = \ln|1 + x^3| + C$$
-<p>When the derivative is off by a constant factor, adjust: to compute $\displaystyle\int xe^{x^2}\, dx$, set $u = x^2$, $du = 2x\, dx$, so $x\, dx = \tfrac{1}{2}\, du$:</p>
-$$\int e^u \cdot \tfrac{1}{2}\, du = \tfrac{1}{2}e^{x^2} + C$$
-<p>For definite integrals, convert the limits: if $u = g(x)$, replace $x = a$ with $u = g(a)$ and $x = b$ with $u = g(b)$, then integrate entirely in $u$ without back-substituting. This avoids a common error — mixing $x$-bounds with a $u$-integral.</p>
+<p><strong>Integration by substitution</strong> (or <em>$u$-substitution</em>) finds antiderivatives by renaming an inner expression $u = g(x)$. It reverses the chain rule.</p>
+<p><strong>Theorem.</strong> If $g$ is differentiable and $f$ is continuous on an interval containing the values of $g$, then</p>
+$$\int f(g(x))\,g'(x)\,dx = \int f(u)\,du, \qquad u = g(x).$$
+<p><strong>Proof.</strong> Let $F' = f$. By the chain rule, $\frac{d}{dx}F(g(x)) = f(g(x))\,g'(x)$. So $F(g(x)) + C$ is the antiderivative on the left, and it equals $F(u) + C$ on the right. $\blacksquare$</p>
+<p>In practice, we write $du = g'(x)\,dx$ and convert <em>every</em> part of the integral to $u$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Evaluate $\displaystyle\int x^2(x^3+5)^4\,dx$.</p>
+<li><strong>Choose $u$.</strong> The inner expression is $u = x^3+5$.</li>
+<li><strong>Differentiate.</strong> $du = 3x^2\,dx$, so $x^2\,dx = \tfrac{1}{3}du$.</li>
+<li><strong>Substitute and integrate.</strong></li>
+$$\int u^4 \cdot \tfrac{1}{3}\,du = \frac{u^5}{15} + C$$
+<li><strong>Return to $x$.</strong></li>
+$$\frac{(x^3+5)^5}{15} + C$$
+<p>Differentiating this result recovers the original integrand, which confirms the answer.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A good choice for $u$ is often an inside function, a denominator, or an expression under a radical. Constant factors can be adjusted, but a missing <em>variable</em> factor cannot simply be moved outside the integral. Sometimes you can instead solve for $x$ in terms of $u$.</p>
+<p>For definite integrals, change the limits along with the variable:</p>
+$$\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du,$$
+<p>where $g'$ is continuous on $[a,b]$.</p>
+<p><strong>Problem.</strong> Evaluate $\displaystyle\int_0^3 x\sqrt{x+1}\,dx$.</p>
+<p>Let $u = x+1$. Then $du = dx$ and $x = u-1$. The limits $x = 0$ and $x = 3$ become $u = 1$ and $u = 4$:</p>
+$$\int_1^4 (u-1)\sqrt{u}\,du = \int_1^4 \left(u^{3/2} - u^{1/2}\right)du$$
+$$= \left[\tfrac{2}{5}u^{5/2} - \tfrac{2}{3}u^{3/2}\right]_1^4 = \frac{116}{15}.$$
+<p>No return to $x$ is needed because the limits already refer to $u$.</p>
+<p><strong>Try it:</strong> Find $\int \tan x\,dx$ by writing $\tan x = \frac{\sin x}{\cos x}$. With $u = \cos x$, you should obtain $-\ln|\cos x| + C$ on any interval where $\cos x \neq 0$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

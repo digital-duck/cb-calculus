@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logarithmic Differentiation | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="logarithmic-differentiation">Logarithmic Differentiation</h2>
+<p><strong>Logarithmic differentiation</strong> finds $y'$ by taking the natural logarithm of $y=F(x)$ <em>before</em> differentiating. Logarithms turn products into sums, quotients into differences, and exponents into factors. By the chain rule,</p>
+$$\frac{d}{dx}\ln|y| = \frac{y'}{y}, \qquad \text{so} \qquad y' = y\cdot\frac{d}{dx}\ln|y|.$$
+<p>The method has four steps: take $\ln$ of both sides, expand using log laws, differentiate implicitly, and multiply by $y$. It requires $y\neq 0$. For a variable power $y=g(x)^{f(x)}$, we also require $g(x)>0$, and then</p>
+$$y' = g^f\left(f'\ln g + f\,\frac{g'}{g}\right).$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Differentiate $y=x^x$ for $x>0$. The power rule does not apply because the exponent varies, and the exponential rule $a^x$ does not apply because the base varies.</p>
+$$\ln y = x\ln x$$
+$$\frac{y'}{y} = \ln x + 1$$
+$$y' = x^x(\ln x+1)$$
+<h3 id="problem-solving-applications">Problem-Solving Applications</h3>
+<p><strong>1. Taming a messy quotient.</strong> Find $y'(1)$ for $y=\dfrac{x^2\sqrt{3x-2}}{(x+1)^4}$, where $x>\tfrac23$.</p>
+$$\ln y = 2\ln x+\tfrac12\ln(3x-2)-4\ln(x+1)$$
+$$\frac{y'}{y}=\frac{2}{x}+\frac{3}{2(3x-2)}-\frac{4}{x+1}$$
+<p>At $x=1$, we have $y=\tfrac1{16}$ and $\dfrac{y'}{y}=2+\tfrac32-2=\tfrac32$. Therefore $y'(1)=\tfrac{3}{32}$. No quotient rule is needed, and there is no need to simplify before substituting.</p>
+<p><strong>2. Optimization.</strong> Which is larger, $e^\pi$ or $\pi^e$?</p>
+<p>Study $y=x^{1/x}$ for $x>0$. Since $\ln y=\dfrac{\ln x}{x}$,</p>
+$$y' = x^{1/x}\cdot\frac{1-\ln x}{x^2}.$$
+<p>The factors $x^{1/x}$ and $x^2$ are positive, so the sign of $y'$ is the sign of $1-\ln x$. Thus $y$ increases for $x<e$ and decreases for $x>e$, giving an absolute maximum at $x=e$. Consequently,</p>
+$$e^{1/e}>\pi^{1/\pi}.$$
+<p>Raising both sides to the positive power $e\pi$ gives $e^\pi>\pi^e$, with no calculator required.</p>
+<p><strong>Strategy check:</strong> use this technique when the variable appears in both base and exponent, or when many factors are multiplied and divided. It does not split sums: $\ln(u+v)\neq\ln u+\ln v$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

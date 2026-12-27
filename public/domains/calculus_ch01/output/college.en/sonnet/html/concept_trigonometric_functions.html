@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometric Functions | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="trigonometric-functions">Trigonometric Functions</h2>
+<p>For a right triangle with an angle $\theta$, the three basic trigonometric ratios relate that angle to the lengths of the triangle's sides:</p>
+$$\sin\theta = \frac{\text{opposite}}{\text{hypotenuse}}, \qquad \cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}}, \qquad \tan\theta = \frac{\text{opposite}}{\text{adjacent}} = \frac{\sin\theta}{\cos\theta}$$
+<p>These ratios extend naturally to describe vectors. Any vector $\vec{v}$ in the plane, drawn from the origin, makes an angle $\theta$ with the positive $x$-axis and has a length (magnitude) $|\vec{v}|$. Its horizontal and vertical components are then:</p>
+$$v_x = |\vec{v}|\cos\theta, \qquad v_y = |\vec{v}|\sin\theta$$
+<p>This is exactly the right-triangle relationship, with the vector as the hypotenuse and its components as the legs. Running the relationship in reverse — using the Pythagorean theorem and the inverse tangent — recovers magnitude and direction from known components:</p>
+$$|\vec{v}| = \sqrt{v_x^2 + v_y^2}, \qquad \theta = \tan^{-1}\!\left(\frac{v_y}{v_x}\right)$$
+<p><strong>Worked example.</strong> A force vector has magnitude $50\text{ N}$ directed at $\theta = 37°$ above the horizontal. Decomposing it:</p>
+$$F_x = 50\cos(37°) \approx 50(0.799) \approx 39.9\text{ N}$$
+$$F_y = 50\sin(37°) \approx 50(0.602) \approx 30.1\text{ N}$$
+<p>Conversely, if only the components are known — say $v_x = 3$ and $v_y = 4$ — the same reverse relationship gives $|\vec{v}| = \sqrt{9+16} = 5$ and $\theta = \tan^{-1}(4/3) \approx 53.1°$.</p>
+<p><strong>Problem-solving application.</strong> A common use of decomposition is finding how much of a vector acts along a particular direction. Suppose a $100\text{ N}$ force is applied at $30°$ to the direction of motion of a crate. Only the component along the motion, $F_x = 100\cos(30°) \approx 86.6\text{ N}$, does work moving the crate; the perpendicular component, $F_y = 100\sin(30°) = 50\text{ N}$, does not. Given the resulting horizontal and vertical effects instead, the inverse relationship recovers the original applied force and angle. This decompose-then-recombine cycle, using only the ratios above, is the core skill needed before tackling problems that involve combining several vectors at once.</p>
+<pre class="mermaid">graph LR
+    A["Vector v, angle θ, magnitude |v|"] --> B["Decompose: vx = |v| cos θ, vy = |v| sin θ"]
+    B --> C["Recombine: |v| = sqrt(vx² + vy²), θ = atan(vy / vx)"]
+    C --> A</pre>
+<p><em>How trigonometric ratios decompose a vector into components and recover magnitude and direction from those components.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

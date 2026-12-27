@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizontal Line Test | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="horizontal-line-test">Horizontal Line Test</h2>
+<p><strong>Definition.</strong> A function $f$ with domain $D$ is <strong>one-to-one</strong> (injective) if different inputs always give different outputs. That is, for all $a,b\in D$,</p>
+$$f(a)=f(b)\implies a=b.$$
+<p><strong>Theorem (Horizontal Line Test).</strong> $f$ is one-to-one if and only if every horizontal line $y=c$ intersects its graph at most once.</p>
+<p><strong>Proof.</strong> The line $y=c$ meets the graph at exactly the points $(x,c)$ with $x\in D$ and $f(x)=c$. So some horizontal line meets the graph twice precisely when there are $a\neq b$ in $D$ with $f(a)=f(b)=c$, which is precisely when $f$ is not one-to-one. $\blacksquare$</p>
+<p>The test matters because a function has an inverse function $f^{-1}$, defined on its range, exactly when it is one-to-one. Each output must trace back to a single input.</p>
+<p><strong>Worked example.</strong> Is $f(x)=x^2-4x+5$ one-to-one on $\mathbb{R}$?</p>
+<p>Complete the square: $f(x)=(x-2)^2+1$. The graph is a parabola with vertex $(2,1)$. The line $y=5$ gives $(x-2)^2=4$, so $x=0$ or $x=4$. Two intersections mean $f$ is <strong>not</strong> one-to-one.</p>
+<p>Now restrict the domain to $x\ge 2$, keeping only the right half of the parabola. Each line $y=c$ with $c\ge 1$ meets it once, and lines with $c<1$ miss it. The restricted function is one-to-one. Solving $y=(x-2)^2+1$ with $x\ge2$ gives</p>
+$$f^{-1}(y)=2+\sqrt{y-1},\qquad y\ge 1.$$
+<p><strong>Problem-solving application.</strong> For which real $k$ is $g(x)=x^3+kx$ one-to-one?</p>
+<p>A picture suggests the answer, but a proof needs algebra or monotonicity.</p>
+<li><strong>If $k\ge 0$:</strong> for $a<b$ we have $a^3<b^3$ and $ka\le kb$, so $g(a)<g(b)$. A strictly increasing function cannot repeat a value, so $g$ passes the test.</li>
+<li><strong>If $k<0$:</strong> test the line $y=0$. Then $x(x^2+k)=0$ has three solutions, $x=0$ and $x=\pm\sqrt{-k}$, so $g$ fails.</li>
+<p>Therefore $g$ is one-to-one exactly when $k\ge 0$.</p>
+<p><strong>Strategy.</strong> To <em>disprove</em> injectivity, find one horizontal line with two intersections. To <em>prove</em> it, one successful line is not enough: show that $f(a)=f(b)$ forces $a=b$, or that $f$ is strictly monotonic on its whole domain (an interval or otherwise). A graphing window can hide repeated values, so treat the picture as a guide rather than a proof.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

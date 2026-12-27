@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hookes Law | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hookes-law">Hookes Law</h2>
+<p><strong>Hooke's law</strong> states that the force needed to hold a spring stretched or compressed is proportional to its displacement $x$ from equilibrium (its natural, unloaded position):</p>
+$$F_{\text{applied}}(x) = kx$$
+<p>The <strong>spring constant</strong> $k>0$, measured in N/m, describes stiffness: a larger $k$ means a stiffer spring. By Newton's third law, the spring pushes or pulls back with the <strong>restoring force</strong></p>
+$$F_{\text{spring}} = -kx,$$
+<p>where the minus sign means the force points back toward equilibrium. The law is a linear approximation that holds only for sufficiently small deformations. Beyond the <em>proportional limit</em>, force and displacement are no longer proportional, and beyond the <em>elastic limit</em>, the spring is permanently deformed.</p>
+<p>Because the force changes as the spring stretches, work cannot be computed as a single force times a distance. Instead, integrate:</p>
+$$W = \int_0^{x} ks\,ds = \tfrac{1}{2}kx^2$$
+<p>This work is stored as <strong>elastic potential energy</strong>, $U = \tfrac{1}{2}kx^2$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $2.0\text{ kg}$ mass hung at rest from a vertical spring stretches it $4.9\text{ cm}$. Find $k$, then find the work needed to stretch this spring from $5\text{ cm}$ to $10\text{ cm}$ beyond its natural length.</p>
+<p>At rest, the spring force balances gravity, so $kx = mg$:</p>
+$$k = \frac{(2.0)(9.8)}{0.049} = 400\text{ N/m}$$
+<p>The work equals the change in potential energy:</p>
+$$W = \tfrac{1}{2}(400)\left(0.10^2 - 0.05^2\right) = 1.5\text{ J}$$
+<p>Stretching the first $5\text{ cm}$ takes only $0.5\text{ J}$. The second $5\text{ cm}$ takes three times as much because the opposing force is larger.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A spring is $14\text{ cm}$ long under a $10\text{ N}$ load and $18\text{ cm}$ long under a $30\text{ N}$ load. How long will it be under $45\text{ N}$?</p>
+<p><strong>Key insight:</strong> Displacement is <em>not</em> the spring's total length. With natural length $L_0$, the law reads $F = k(L - L_0)$.</p>
+<p>Subtracting the two measurements eliminates $L_0$:</p>
+$$k = \frac{\Delta F}{\Delta L} = \frac{30 - 10}{0.18 - 0.14} = 500\text{ N/m}$$
+<p>Then use the first measurement:</p>
+$$L_0 = 0.14 - \frac{10}{500} = 0.12\text{ m}$$
+<p>Therefore, under $45\text{ N}$:</p>
+$$L = 0.12 + \frac{45}{500} = 0.21\text{ m} = 21\text{ cm}$$
+<p>This assumes the spring remains within its proportional range at $45\text{ N}$. Since this load exceeds the measured data, the prediction is an extrapolation that should be checked experimentally.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

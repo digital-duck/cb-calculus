@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeros Of Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="zeros-of-function">Zeros Of Function</h2>
+<p><strong>Definition.</strong> A <strong>zero</strong> (or <strong>root</strong>) of a function $f$ is an input $x$ in the domain of $f$ such that $f(x) = 0$. Each <em>real</em> zero $r$ gives an <strong>x-intercept</strong> $(r, 0)$ on the graph of $y = f(x)$. Non-real zeros, such as $x = \pm i$ for $x^2 + 1$, do not appear on the real plane.</p>
+<p>For polynomials, zeros connect directly to factors.</p>
+<p><strong>Factor Theorem.</strong> For a polynomial $p$, $p(r) = 0$ if and only if $(x - r)$ is a factor of $p(x)$.</p>
+<p><em>Proof.</em> Polynomial division by $(x-r)$ gives $p(x) = (x-r)q(x) + c$, where $c$ is a constant. Substituting $x = r$ gives $p(r) = c$. So $p(r) = 0$ exactly when the remainder $c$ is zero. $\blacksquare$</p>
+<p>It follows that a nonzero polynomial of degree $n$ has at most $n$ zeros. If $(x-r)^m$ is the highest power of $(x-r)$ dividing $p$, then $r$ has <strong>multiplicity</strong> $m$. The graph crosses the axis at $r$ when $m$ is odd and touches it without crossing when $m$ is even.</p>
+<p><strong>Worked example.</strong> Find the zeros of $f(x) = x^3 - 3x + 2$.</p>
+<p>Testing divisors of the constant term, we find $f(1) = 1 - 3 + 2 = 0$, so $(x-1)$ is a factor. Dividing gives</p>
+$$f(x) = (x-1)(x^2 + x - 2) = (x-1)^2(x+2).$$
+<p>The zeros are $x = 1$ (multiplicity 2, graph touches) and $x = -2$ (multiplicity 1, graph crosses).</p>
+<p><strong>Problem-solving application.</strong> Many equations, such as $\cos x = x$, have no convenient algebraic solution. Rewrite the equation as $g(x) = \cos x - x = 0$. The <strong>Intermediate Value Theorem</strong> states that if $g$ is continuous on $[a,b]$ and $g(a)$, $g(b)$ have opposite signs, then $g$ has a zero in $(a,b)$.</p>
+<p>Here $g(0) = 1 > 0$ and $g(1) \approx -0.460 < 0$, so a zero lies in $(0,1)$. <strong>Bisection</strong> repeatedly halves the interval, keeping the half with the sign change:</p>
+<p>| Midpoint $x$ | $g(x)$ | New interval | |---|---|---| | $0.5$ | $+0.378$ | $(0.5,\ 1)$ | | $0.75$ | $-0.018$ | $(0.5,\ 0.75)$ | | $0.625$ | $+0.186$ | $(0.625,\ 0.75)$ |</p>
+<p>After $n$ steps the interval width is $(b-a)/2^n$. Continuing converges to $x \approx 0.739$.</p>
+<p><strong>Caution:</strong> a sign change guarantees a zero only for continuous functions: $1/x$ changes sign but is never zero. Also, an even-multiplicity zero may produce no sign change at all.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

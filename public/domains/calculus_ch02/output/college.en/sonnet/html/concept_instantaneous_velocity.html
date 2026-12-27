@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Velocity | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-velocity">Instantaneous Velocity</h2>
+<p><strong>Definition.</strong> Average velocity over an interval from $t$ to $t+h$ is displacement divided by elapsed time. <strong>Instantaneous velocity</strong> is the value this ratio approaches as $h$ shrinks toward zero. For position $s(t)$,</p>
+$$v(t)=\lim_{h\to 0}\frac{s(t+h)-s(t)}{h}=s'(t),$$
+<p>provided the limit exists. We cannot simply set $h=0$, since that gives the undefined form $0/0$. The limit asks what the ratio tends to for small nonzero $h$, positive or negative. Geometrically, $v(t)$ is the slope of the line tangent to the position–time graph. Its sign gives the direction of motion, and its magnitude $|v(t)|$ is the <strong>speed</strong>.</p>
+<p><strong>Worked example.</strong> A ball is thrown upward, with height $s(t)=20t-5t^2$ (meters, seconds). Find its velocity at $t=1$.</p>
+<p>First form the average velocity on $[1,1+h]$, where $s(1)=15$:</p>
+$$\frac{s(1+h)-s(1)}{h}=\frac{[20(1+h)-5(1+h)^2]-15}{h}=\frac{10h-5h^2}{h}=10-5h \quad (h\neq 0).$$
+<p>| $h$ | $0.1$ | $0.01$ | $0.001$ | $-0.001$ | |---|---|---|---|---| | average velocity (m/s) | $9.5$ | $9.95$ | $9.995$ | $10.005$ |</p>
+<p>Both sides approach $v(1)=\lim_{h\to0}(10-5h)=10$ m/s. The ball is rising at that instant.</p>
+<p><strong>Problem-solving application.</strong> How high does the ball go, and how fast is it moving when it lands?</p>
+<p><em>Strategy:</em> find $v(t)$ for any $t$, then translate each physical event into an equation.</p>
+<p>Repeating the limit at a general time $t$:</p>
+$$v(t)=\lim_{h\to0}(20-10t-5h)=20-10t.$$
+<li><strong>Highest point:</strong> the ball stops rising and starts falling, so $v(t)=0$. This gives $t=2$ s and a maximum height of $s(2)=20$ m.</li>
+<li><strong>Landing:</strong> the height is zero, so $5t(4-t)=0$. Discarding the launch time $t=0$ leaves $t=4$ s. Then $v(4)=-20$ m/s: the ball lands moving downward at a speed of $20$ m/s.</li>
+<p>Notice that the average velocity over the whole flight is $\frac{s(4)-s(0)}{4}=0$, even though the ball is motionless only for an instant. Average velocity summarizes an interval; instantaneous velocity describes a moment.</p>
+<p><strong>Check yourself:</strong> when is the ball's speed $5$ m/s? Solve $|20-10t|=5$. You should find two times, $t=1.5$ s and $t=2.5$ s, one on the way up and one on the way down.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

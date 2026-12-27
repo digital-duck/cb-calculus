@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constant Multiple Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="constant-multiple-rule">Constant Multiple Rule</h2>
+<p><strong>Definition.</strong> If $f$ is differentiable at $x$ and $c$ is a constant, then $cf$ is differentiable at $x$, and</p>
+$$\frac{d}{dx}\big[c\,f(x)\big] = c\,f'(x).$$
+<p>In words, a constant factor passes through the derivative unchanged.</p>
+<p><strong>Why it is true.</strong> Apply the limit definition of the derivative to $g(x) = c\,f(x)$:</p>
+$$g'(x) = \lim_{h\to 0}\frac{c f(x+h) - c f(x)}{h} = \lim_{h\to 0} c\cdot\frac{f(x+h)-f(x)}{h} = c\,f'(x).$$
+<p>The last step uses the limit law $\lim c\,u(h) = c \lim u(h)$, which is valid because $f'(x)$ exists. Geometrically, multiplying by $c$ stretches the graph vertically by a factor of $c$, so every tangent slope is multiplied by $c$ too. If $c<0$, the slopes also change sign.</p>
+<p><strong>Worked example.</strong> Differentiate $y = 7x^4 - \dfrac{3}{x^2} + \dfrac{\sin x}{5}$.</p>
+<p>First, rewrite each term as a constant times a function:</p>
+$$y = 7\cdot x^4 + (-3)\cdot x^{-2} + \tfrac{1}{5}\cdot \sin x.$$
+<p>Then differentiate term by term, using the sum rule, the power rule, and the constant multiple rule:</p>
+$$y' = 7(4x^3) + (-3)(-2x^{-3}) + \tfrac{1}{5}\cos x = 28x^3 + \frac{6}{x^3} + \frac{\cos x}{5}.$$
+<p><strong>Problem-solving application.</strong> A ball is thrown upward on the Moon, with height $s(t) = 12t - 0.81t^2$ meters after $t$ seconds. When does it reach its highest point, and how high is it?</p>
+<p>The velocity is the derivative of height:</p>
+$$v(t) = s'(t) = 12(1) - 0.81(2t) = 12 - 1.62t.$$
+<p>At the highest point, $v(t)=0$, so $t = 12/1.62 \approx 7.41$ s. The height then is $s(7.41) \approx 44.4$ m.</p>
+<p><strong>Watch out.</strong> The rule applies only to <em>constant</em> factors. In $x^2 \sin x$, the factor $x^2$ varies with $x$, so you need the product rule. Letters can still be constants: when differentiating with respect to $r$, the expression $\pi h r^2$ (with $h$ fixed) has derivative $\pi h\,(2r) = 2\pi r h$. Before using the rule, always identify which symbol is the variable.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

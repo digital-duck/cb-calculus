@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrable Function | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="integrable-function">Integrable Function</h2>
+<p><strong>Definition.</strong> A bounded function $f$ on $[a,b]$ is <strong>(Riemann) integrable</strong> if the limit of its Riemann sums exists. Partition $[a,b]$ into subintervals of widths $\Delta x_i$ and choose any sample point $x_i^*$ in each. Then $f$ is integrable if there is a number $I$ such that</p>
+$$\lim_{\max \Delta x_i \to 0} \sum_{i=1}^{n} f(x_i^*)\,\Delta x_i = I,$$
+<p>with the <em>same</em> $I$ for every choice of partitions and sample points. We write $I=\int_a^b f(x)\,dx$.</p>
+<p><strong>Theorem.</strong> If $f$ is continuous on $[a,b]$, then $f$ is integrable.</p>
+<p><em>Proof idea.</em> Let $M_i$ and $m_i$ be the maximum and minimum of $f$ on the $i$th subinterval, and let $U$ and $L$ be the corresponding upper and lower sums. Every Riemann sum lies between $L$ and $U$. Continuity on a closed interval is <em>uniform</em>, so for any $\varepsilon>0$, sufficiently narrow subintervals give $M_i-m_i<\varepsilon/(b-a)$. Hence $U-L=\sum (M_i-m_i)\Delta x_i<\varepsilon$, which squeezes all Riemann sums toward one value.</p>
+<p>The converse is false. A bounded function with finitely many discontinuities is still integrable.</p>
+<p><strong>Worked example.</strong> Evaluate $\int_0^2 x^2\,dx$. Since $x^2$ is continuous, the limit exists, so we may pick the most convenient sums: equal widths $\Delta x = 2/n$ and right endpoints $x_i = 2i/n$.</p>
+$$\sum_{i=1}^n \left(\frac{2i}{n}\right)^2 \frac{2}{n} = \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} \;\longrightarrow\; \frac{8}{3}.$$
+<p><strong>Problem-solving application.</strong> To decide whether $\int_a^b f$ exists, check in order:</p>
+<li><strong>Is $f$ bounded?</strong> If not, it is not Riemann integrable. For $f(x)=1/x$ on $(0,1]$, with any value assigned at $0$, a sample point near $0$ can make a sum arbitrarily large.</li>
+<li><strong>Is $f$ continuous?</strong> If so, it is integrable.</li>
+<li><strong>Are there only finitely many discontinuities?</strong> If so, it is integrable. For example, a step function $f(x)=1$ for $x<1$ and $f(x)=3$ for $x\ge 1$ gives $\int_0^2 f = 1+3 = 4$.</li>
+<li><strong>Otherwise,</strong> test whether $U-L$ can be made arbitrarily small. The Dirichlet function ($1$ on rationals, $0$ on irrationals) has $U=1$ and $L=0$ on $[0,1]$ for every partition, so it is not integrable.</li>
+<pre class="mermaid">flowchart TD
+    A[f on closed interval a, b] --> B{Bounded?}
+    B -- No --> N[Not Riemann integrable]
+    B -- Yes --> C{Finitely many discontinuities, or none?}
+    C -- Yes --> Y[Integrable]
+    C -- No --> D{Can U minus L be made arbitrarily small?}
+    D -- Yes --> Y
+    D -- No --> N</pre>
+<p><em>A decision procedure for testing Riemann integrability.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

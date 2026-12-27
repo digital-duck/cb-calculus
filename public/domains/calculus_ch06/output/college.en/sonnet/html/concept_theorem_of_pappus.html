@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theorem Of Pappus | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="theorem-of-pappus">Theorem Of Pappus</h2>
+<p><strong>Definition.</strong> Let $R$ be a plane region of area $A$, and let $L$ be a line in the same plane that does not pass through the interior of $R$. The <strong>Theorem of Pappus</strong> states that the volume of the solid formed by revolving $R$ once about $L$ is</p>
+$$V = A \cdot d = 2\pi \bar{r} A,$$
+<p>where $\bar{r}$ is the distance from the centroid of $R$ to $L$, and $d = 2\pi\bar{r}$ is the distance the centroid travels.</p>
+<p><strong>Why it is true.</strong> Take $L$ as the $y$-axis, with $R$ lying in $x \ge 0$. Slice $R$ into vertical strips of height $h(x)$ over $a \le x \le b$. By the shell method,</p>
+$$V = \int_a^b 2\pi x\, h(x)\,dx = 2\pi \int_a^b x\,h(x)\,dx.$$
+<p>The centroid's $x$-coordinate is defined by $\bar{x} = \frac{1}{A}\int_a^b x\,h(x)\,dx$. Substituting gives $V = 2\pi \bar{x} A$. $\blacksquare$</p>
+<pre class="mermaid">flowchart LR
+    R["Region R"] --> A["Find area A"]
+    R --> C["Find centroid distance to axis"]
+    C --> D["Path length d = 2π × distance"]
+    A --> V["Volume V = A × d"]
+    D --> V</pre>
+<p><em>To apply the theorem, find the area and the centroid's path length, then multiply.</em></p>
+<p><strong>Worked example.</strong> A torus (doughnut) is formed by revolving a disk of radius $a$ about a line at distance $c > a$ from its center. By symmetry, the centroid is the center of the disk, so $\bar{r} = c$ and $A = \pi a^2$. Therefore</p>
+$$V = (\pi a^2)(2\pi c) = 2\pi^2 a^2 c.$$
+<p>No integral is needed.</p>
+<p><strong>Problem-solving application.</strong> The theorem can also run backward to locate a centroid. Find the centroid of a semicircular region of radius $a$ bounded below by the $x$-axis.</p>
+<li>By symmetry, $\bar{x} = 0$; only $\bar{y}$ is unknown.</li>
+<li>Revolving the region about the $x$-axis produces a sphere, so $V = \tfrac{4}{3}\pi a^3$.</li>
+<li>The area is $A = \tfrac{1}{2}\pi a^2$.</li>
+<li>By Pappus, $\tfrac{4}{3}\pi a^3 = (2\pi \bar{y})\left(\tfrac{1}{2}\pi a^2\right)$.</li>
+<p>Solving gives</p>
+$$\bar{y} = \frac{4a}{3\pi} \approx 0.424a.$$
+<p><strong>Strategy check.</strong> Pappus links three quantities: $V$, $A$, and $\bar{r}$. If you know any two, you can find the third. Always measure $\bar{r}$ <em>perpendicular</em> to the axis, and confirm that the axis does not cut through the region. If it does, the two sides sweep overlapping volume, and the formula no longer gives the volume of the solid.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
