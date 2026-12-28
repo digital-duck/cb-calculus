@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Even Odd Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="even-odd-function">Even Odd Function</h2>
+<p><strong>定义</strong>　设函数 $f$ 的定义域 $D$ 关于原点对称（即 $x\in D \Rightarrow -x\in D$）。</p>
+<li>若对所有 $x\in D$ 都有 $f(-x)=f(x)$，则 $f$ 为<strong>偶函数</strong>，图像关于 $y$ 轴对称。</li>
+<li>若对所有 $x\in D$ 都有 $f(-x)=-f(x)$，则 $f$ 为<strong>奇函数</strong>，图像关于原点对称。</li>
+<p>定义域对称是前提。例如 $f(x)=x^2,\ x\in[-1,2]$ 既非奇函数也非偶函数。另外，若奇函数在 $0$ 处有定义，则 $f(0)=-f(0)$，故 $f(0)=0$。</p>
+<p><strong>例题</strong>　判断 $f(x)=\ln\left(x+\sqrt{x^2+1}\right)$ 的奇偶性。</p>
+<p>由于 $\sqrt{x^2+1}>|x|$，定义域为 $\mathbb{R}$，关于原点对称。计算</p>
+$$f(-x)=\ln\left(\sqrt{x^2+1}-x\right)=\ln\frac{1}{\sqrt{x^2+1}+x}=-f(x)$$
+<p>所以 $f$ 是奇函数。关键技巧是<strong>分子有理化</strong>。当 $f(-x)$ 的形式不易辨认时，也可检验 $f(-x)+f(x)$ 是否恒为 $0$。</p>
+<p><strong>分解定理</strong>　定义域对称的任意函数都可唯一地写成一个偶函数与一个奇函数之和。</p>
+<p><strong>证明</strong>　假设 $f=E+O$，其中 $E$ 为偶函数，$O$ 为奇函数，则 $f(-x)=E(x)-O(x)$。与 $f(x)=E(x)+O(x)$ 联立，解得</p>
+$$E(x)=\frac{f(x)+f(-x)}{2},\qquad O(x)=\frac{f(x)-f(-x)}{2}$$
+<p>这说明分解若存在则必唯一；直接验证可知，这两个函数分别为偶函数和奇函数，且和为 $f$。$\qquad\blacksquare$</p>
+<p>例如，$e^x$ 的偶部和奇部分别是 $\cosh x$ 与 $\sinh x$。</p>
+<p><strong>解题应用：对称区间上的积分</strong>　若 $f$ 在 $[-a,a]$ 上可积，作代换 $x\to -x$ 可得：</p>
+$$\int_{-a}^{a}f(x)\,dx=\begin{cases}2\displaystyle\int_0^a f(x)\,dx, & f \text{ 为偶函数}\\[2mm] 0, & f \text{ 为奇函数}\end{cases}$$
+<p>求 $I=\displaystyle\int_{-2}^{2}\left(x^5\cos x+3x^2\right)dx$。</p>
+<p>直接积分 $x^5\cos x$ 非常繁琐。但它是“奇 × 偶 = 奇”，积分为 $0$；而 $3x^2$ 是偶函数，因此</p>
+$$I=0+2\int_0^2 3x^2\,dx=16$$
+<p><strong>解题步骤</strong>：先查定义域，再拆分被积函数，逐项判断奇偶性，最后利用对称性化简。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="product-rule">Product Rule</h2>
+<p><strong>定义（乘积法则）</strong> 若函数 $f$ 与 $g$ 在 $x$ 处均可导，则乘积 $fg$ 在 $x$ 处也可导，且</p>
+$$\big(f(x)g(x)\big)' = f'(x)g(x) + f(x)g'(x).$$
+<p>即“前导乘后，加上前乘后导”。注意：一般而言 $(fg)' \neq f'g'$。例如 $f=g=x$ 时，$(x^2)'=2x$，而 $f'g'=1$。</p>
+<p><strong>证明</strong> 在差商的分子中同时减去并加上 $f(x)g(x+h)$：</p>
+$$\frac{f(x+h)g(x+h)-f(x)g(x)}{h} = \frac{f(x+h)-f(x)}{h}\,g(x+h) + f(x)\,\frac{g(x+h)-g(x)}{h}.$$
+<p>令 $h\to 0$。由于可导必连续，$g(x+h)\to g(x)$，两个差商分别趋于 $f'(x)$ 与 $g'(x)$，公式得证。$\qquad\blacksquare$</p>
+<p>直观上，可把 $fg$ 看作长方形的面积。两边各有微小增量时，面积增量为 $g\,\Delta f + f\,\Delta g + \Delta f\,\Delta g$，其中角落的小块 $\Delta f\,\Delta g$ 是高阶小量，取极限后消失。</p>
+<p><strong>例题</strong> 求 $y = x^2\sin x$ 的导数。</p>
+<p>取 $f=x^2$，$g=\sin x$，则 $f'=2x$，$g'=\cos x$。因此</p>
+$$y' = 2x\sin x + x^2\cos x.$$
+<p><strong>解题应用：收益最大化</strong> 某商品定价为 $p$ 元时，销量为 $q(p)=100e^{-0.05p}$。问定价多少时收益最大？</p>
+<p>收益是“价格×销量”，两个因子都依赖 $p$：</p>
+$$R(p) = p\cdot 100e^{-0.05p}.$$
+<p>应用乘积法则（对指数因子还需用链式法则）：</p>
+$$R'(p) = 100e^{-0.05p} + p\cdot(-5e^{-0.05p}) = 100e^{-0.05p}(1-0.05p).$$
+<p>指数项恒为正，故令 $1-0.05p=0$，得 $p=20$。当 $p<20$ 时 $R'>0$，当 $p>20$ 时 $R'<0$，所以 $p=20$ 是最大值点，最大收益为 $R(20)=2000/e\approx 736$ 元。</p>
+<p>导数中的两项有明确含义：第一项是涨价使每件多收钱带来的增益，第二项是销量下降造成的损失。最优价格处，二者恰好抵消。</p>
+<p><strong>练习</strong> 将法则用两次，推导 $(uvw)' = u'vw+uv'w+uvw'$，并据此求 $x e^x \cos x$ 的导数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

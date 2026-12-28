@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Period Of Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="period-of-function">Period Of Function</h2>
+<p><strong>定义</strong>　设函数 $f$ 的定义域为 $D$。若存在常数 $p\neq 0$，使得对一切 $x\in D$ 都有 $x\pm p\in D$，且</p>
+$$f(x+p)=f(x),$$
+<p>则称 $f$ 为<strong>周期函数</strong>，$p$ 是它的一个周期。所有正周期中若存在最小者，就称为<strong>最小正周期</strong>。注意它未必存在：常数函数以任意正数为周期，其中没有最小的。</p>
+<p><strong>定理</strong>　若 $f$ 的最小正周期为 $T$，且 $a\neq 0$，则 $g(x)=f(ax+b)$ 的最小正周期为 $T/|a|$。</p>
+<p><strong>证明</strong>　$g(x+p)=g(x)$ 对一切允许的 $x$ 成立，等价于 $f(u+ap)=f(u)$ 对一切 $u\in D$ 成立（其中 $u=ax+b$），即 $ap$ 是 $f$ 的周期。因此满足条件的最小正数 $p$ 是 $T/|a|$。$\blacksquare$</p>
+<p><strong>例题</strong>　求 $y=3\sin(2x-\frac{\pi}{3})+1$ 的最小正周期。</p>
+<p>$\sin u$ 的最小正周期是 $2\pi$，且 $a=2$，故 $T=\dfrac{2\pi}{2}=\pi$。振幅 $3$、相位 $-\frac{\pi}{3}$ 和竖直平移 $1$ 都不影响周期。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>1. 函数之和</strong>　求 $h(x)=\sin\dfrac{2\pi x}{3}+\cos\dfrac{\pi x}{2}$ 的最小正周期。</p>
+<p>两项的周期分别为 $3$ 和 $4$，所以 $12$ 是 $h$ 的一个周期。还需证明它最小：若 $p$ 是 $h$ 的周期，则 $p$ 也是 $h''$ 的周期。两项求二阶导后所乘的系数不同，将 $h''$ 与 $h$ 作线性组合可分离出每一项，故 $p$ 必须同时是 $3$ 和 $4$ 的整数倍。因此 $T=12$。</p>
+<p><strong>2. 警惕“直接取公倍数”</strong>　$F(x)=|\sin x|+|\cos x|$ 的两项周期都是 $\pi$，但</p>
+$$F\left(x+\tfrac{\pi}{2}\right)=|\cos x|+|\sin x|=F(x).$$
+<p>又因 $F(x)=1$ 当且仅当 $x=\frac{k\pi}{2}$（$k\in\mathbb{Z}$），不存在更小的正周期，故 $T=\frac{\pi}{2}$。可见公倍数只保证“是周期”，不保证“最小”。</p>
+<p><strong>3. 利用递推关系</strong>　已知 $f(x+3)=-f(x)$，$f(1)=5$，求 $f(2026)$。</p>
+<p>连用两次条件得 $f(x+6)=-f(x+3)=f(x)$，故 $6$ 是一个周期。由 $2026=6\times 337+4$，得</p>
+$$f(2026)=f(4)=-f(1)=-5.$$
+<p><strong>方法小结</strong>：先找出一个周期，需要最小正周期时，再证明没有更小的正周期。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

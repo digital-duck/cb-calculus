@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Method | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="newtons-method">Newtons Method</h2>
+<p><strong>Definition.</strong> Newton's method approximates a root of a differentiable function $f$ (a number $r$ with $f(r)=0$). Starting from a guess $x_0$, follow the tangent line at $(x_n, f(x_n))$ down to the $x$-axis. The tangent line is</p>
+$$y = f(x_n) + f'(x_n)(x - x_n).$$
+<p>Setting $y=0$ and solving for $x$ gives the next guess:</p>
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \qquad f'(x_n)\neq 0.$$
+<p><strong>Worked example.</strong> To approximate $\sqrt{2}$, take $f(x)=x^2-2$, so $f'(x)=2x$. Starting at $x_0=1.5$:</p>
+<p>| $n$ | $x_n$ | error $\lvert x_n-\sqrt2\rvert$ | |---|---|---| | 0 | 1.500000 | $8.6\times10^{-2}$ | | 1 | 1.416667 | $2.5\times10^{-3}$ | | 2 | 1.414216 | $2.1\times10^{-6}$ |</p>
+<p>The number of correct digits roughly doubles at each step.</p>
+<p><strong>Why it is so fast.</strong></p>
+<p><em>Theorem.</em> Suppose $f''$ is continuous, $f(r)=0$, and $f'(r)\neq0$. If $x_0$ is close enough to $r$, then $x_n\to r$ quadratically.</p>
+<p><em>Key step.</em> Let $e_n=x_n-r$. Taylor's theorem gives, for some $c$ between $r$ and $x_n$,</p>
+$$0=f(r)=f(x_n)-f'(x_n)e_n+\tfrac12 f''(c)e_n^2.$$
+<p>Dividing by $f'(x_n)$ and using the iteration formula yields</p>
+$$e_{n+1}=\frac{f''(c)}{2f'(x_n)}\,e_n^2.$$
+<p>Each new error is proportional to the <em>square</em> of the previous one.</p>
+<p><strong>Problem-solving application.</strong> Solve $\cos x = x$, which has no elementary closed-form solution.</p>
+<li>Rewrite it as a root problem: $f(x)=\cos x - x$.</li>
+<li>Differentiate: $f'(x)=-\sin x-1$.</li>
+<li>Choose a starting value. Since $f(0)>0$ and $f(1)<0$, a root lies in $(0,1)$. Take $x_0=0.75$ (radians).</li>
+<li>Iterate: $x_1 \approx 0.739111$ and $x_2\approx 0.739085$.</li>
+<li>Check: $f(0.739085)\approx 0$, to within rounding.</li>
+<p><strong>Know when it fails.</strong> The theorem only guarantees success <em>near</em> a simple root. A horizontal tangent ($f'(x_n)=0$) leaves $x_{n+1}$ undefined. A poor start can also cycle: for $f(x)=x^3-2x+2$ with $x_0=0$, the iterates alternate $0,1,0,1,\dots$ forever. At a repeated root, such as $x^2=0$, convergence slows to linear.</p>
+<p>In practice, first bracket the root using a graph or sign change, then iterate until $\lvert x_{n+1}-x_n\rvert$ is below your tolerance, with a maximum iteration count as a safeguard.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

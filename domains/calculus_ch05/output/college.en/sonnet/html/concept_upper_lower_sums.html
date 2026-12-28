@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upper Lower Sums | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="upper-lower-sums">Upper Lower Sums</h2>
+<p><strong>Definition.</strong> Let $f$ be continuous on $[a,b]$, and split the interval into subintervals $[x_{i-1},x_i]$ of width $\Delta x_i$. On each one, the Extreme Value Theorem guarantees a minimum $m_i$ and a maximum $M_i$. The <strong>lower sum</strong> and <strong>upper sum</strong> are</p>
+$$L=\sum_{i=1}^{n} m_i\,\Delta x_i,\qquad U=\sum_{i=1}^{n} M_i\,\Delta x_i .$$
+<p>Since $m_i \le f(x) \le M_i$ on each subinterval, the true area (for $f\ge 0$) is trapped:</p>
+$$L \le \int_a^b f(x)\,dx \le U .$$
+<p>For an increasing function, $m_i$ is at the left endpoint and $M_i$ at the right. For a decreasing function, these swap. If $f$ turns around inside a subinterval, you must also check the critical points there.</p>
+<pre class="mermaid">flowchart TD
+    A[Partition the interval] --> B[Find extremes on each subinterval]
+    B --> C[Minimum values give L]
+    B --> D[Maximum values give U]
+    C --> E[L ≤ integral ≤ U]
+    D --> E</pre>
+<p><em>Building lower and upper sums to bracket a definite integral.</em></p>
+<p><strong>Worked example.</strong> Bound $\int_{-1}^{2} x^2\,dx$ using $n=3$ equal subintervals, so $\Delta x = 1$.</p>
+<p>| Subinterval | $m_i$ | $M_i$ | |---|---|---| | $[-1,0]$ | $0$ | $1$ | | $[0,1]$ | $0$ | $1$ | | $[1,2]$ | $1$ | $4$ |</p>
+<p>Thus $L=1$ and $U=6$. The exact value, $3$, lies between them.</p>
+<p><strong>Problem-solving application.</strong> How many equal subintervals guarantee an estimate of $\int_0^2 e^{x}\,dx$ with error at most $0.01$?</p>
+<p>Because $e^x$ is increasing, $L$ uses left endpoints and $U$ uses right endpoints. Their difference telescopes:</p>
+$$U-L=\sum_{i=1}^{n}\big[f(x_i)-f(x_{i-1})\big]\Delta x=\big[f(b)-f(a)\big]\frac{b-a}{n}.$$
+<p>The integral lies in $[L,U]$, so the midpoint $\tfrac{L+U}{2}$ has error at most $\tfrac{U-L}{2}$. We need</p>
+$$\frac{(e^2-1)\cdot 2}{2n}\le 0.01 \quad\Longrightarrow\quad n \ge 100(e^2-1)\approx 638.9 .$$
+<p>So $n=639$ suffices. If you report $L$ or $U$ alone, you need $U-L\le 0.01$, which requires $n=1278$.</p>
+<p><strong>Strategy.</strong> First determine where $f$ rises and falls. Then choose extremes on each subinterval, and use $U-L$ as a certified error bound. As the widest subinterval shrinks to zero, $U-L\to 0$ for any continuous $f$, and both sums converge to the integral.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

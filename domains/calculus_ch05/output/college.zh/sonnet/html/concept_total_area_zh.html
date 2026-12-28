@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Area | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="total-area-总面积">Total Area（总面积）</h2>
+<p><strong>定义</strong></p>
+<p>定积分 $\int_a^b f(x)\,dx$ 计算的是<strong>净面积</strong>（带符号面积）：$x$ 轴上方的区域记为正，下方的记为负，两者会相互抵消。如果要求函数图像与 $x$ 轴之间实际围成的<strong>总面积</strong>，就必须对绝对值积分：</p>
+$$A=\int_a^b |f(x)|\,dx$$
+<p>其中</p>
+$$|f(x)|=\begin{cases} f(x), & f(x)\ge 0\\ -f(x), & f(x)<0 \end{cases}$$
+<p>对连续函数，实际计算分三步：</p>
+<li>解方程 $f(x)=0$，找出 $[a,b]$ 内的零点；</li>
+<li>以零点为分界，把区间分成若干段；</li>
+<li>分别积分，将各段结果的<strong>绝对值</strong>相加。</li>
+<p><strong>例题</strong></p>
+<p>求 $f(x)=x^2-4x+3$ 在 $[0,4]$ 上与 $x$ 轴之间的总面积。</p>
+<p>因为 $f(x)=(x-1)(x-3)$，零点为 $x=1$ 和 $x=3$。取原函数 $F(x)=\dfrac{x^3}{3}-2x^2+3x$，则</p>
+$$\int_0^1 f\,dx=\frac43,\qquad \int_1^3 f\,dx=-\frac43,\qquad \int_3^4 f\,dx=\frac43$$
+<p>因此</p>
+$$A=\frac43+\left|-\frac43\right|+\frac43=4$$
+<p>而净面积仅为 $\int_0^4 f\,dx=\dfrac43$。可见一般情况下 $\left|\int_a^b f\,dx\right|\ne\int_a^b|f|\,dx$：不能先积分，最后才取绝对值。</p>
+<p><strong>解题应用：路程与位移</strong></p>
+<p>质点沿直线运动，速度为 $v(t)=t^2-6t+8$（单位：米/秒）。求 $0\le t\le 5$ 秒内的位移和路程。</p>
+<p><strong>分析</strong>：位移是速度的积分（净面积），路程是速率 $|v(t)|$ 的积分（总面积）。</p>
+<p>由 $v(t)=(t-2)(t-4)$ 知，质点在 $t=2$ 和 $t=4$ 时速度变号，即运动方向改变。取 $V(t)=\dfrac{t^3}{3}-3t^2+8t$，三段积分依次为</p>
+$$\frac{20}{3},\qquad -\frac43,\qquad \frac43$$
+<p>于是：</p>
+<li><strong>位移</strong>：$\dfrac{20}{3}-\dfrac43+\dfrac43=\dfrac{20}{3}$ 米</li>
+<li><strong>路程</strong>：$\dfrac{20}{3}+\dfrac43+\dfrac43=\dfrac{28}{3}$ 米</li>
+<p><strong>解题要点</strong>：看到“总面积”“总路程”“总变化量（不计方向）”等字眼，应先找零点、判断符号，再分段积分。若题目只问“净变化”或“位移”，则直接积分即可。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

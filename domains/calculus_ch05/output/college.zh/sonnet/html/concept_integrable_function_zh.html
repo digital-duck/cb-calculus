@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrable Function | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="integrable-function-可积函数">Integrable Function（可积函数）</h2>
+<h3 id="定义">定义</h3>
+<p>设 $f$ 在闭区间 $[a,b]$ 上有定义且有界。取分割 $a=x_0<x_1<\cdots<x_n=b$，记 $\Delta x_i=x_i-x_{i-1}$，并在每个子区间内任取样本点 $x_i^*$。若极限</p>
+$$\int_a^b f(x)\,dx=\lim_{\|P\|\to 0}\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i$$
+<p>存在（其中 $\|P\|=\max_i \Delta x_i$），且其值<strong>与分割方式、样本点选取无关</strong>，则称 $f$ 在 $[a,b]$ 上<strong>（黎曼）可积</strong>。</p>
+<p><strong>定理</strong>：</p>
+<li>若 $f$ 在 $[a,b]$ 上连续，则 $f$ 可积。</li>
+<li>若 $f$ 有界且只有有限个间断点，则 $f$ 可积。</li>
+<li>可积函数必有界。</li>
+<p><strong>定理 1 的证明思路</strong>：令 $M_i, m_i$ 为 $f$ 在第 $i$ 个子区间上的最大值与最小值。闭区间上的连续函数一致连续，因此对任意 $\varepsilon>0$，只要 $\|P\|$ 足够小，就有 $M_i-m_i<\varepsilon/(b-a)$。于是上和与下和之差</p>
+$$\sum (M_i-m_i)\,\Delta x_i<\varepsilon$$
+<p>任何黎曼和都夹在下和与上和之间，故极限存在。</p>
+<pre class="mermaid">flowchart TD
+    A["函数 f 定义在闭区间上"] --> B{"f 有界吗？"}
+    B -- 否 --> C["不可积"]
+    B -- 是 --> D{"间断点个数有限吗？（含零个）"}
+    D -- 是 --> E["可积"]
+    D -- 否 --> F["需进一步检验：上和与下和之差能否趋于零"]</pre>
+<p><em>判断函数是否黎曼可积的流程图。</em></p>
+<h3 id="例题">例题</h3>
+<p>用定义计算 $\int_0^1 x^2\,dx$。</p>
+<p>$f(x)=x^2$ 连续，故可积。因此可以放心选取最方便的分割：$\Delta x=\frac1n$，$x_i^*=\frac in$。</p>
+$$\sum_{i=1}^n \left(\frac in\right)^2\frac1n=\frac{(n+1)(2n+1)}{6n^2}\;\longrightarrow\;\frac13$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：判断下列函数在 $[0,1]$ 上是否可积。</p>
+<p><strong>(a)</strong> $g(x)=\begin{cases}1, & x<\tfrac12\\ 3, & x\ge \tfrac12\end{cases}$</p>
+<p>$g$ 有界，且仅有一个间断点，故可积。分段计算得 $\int_0^1 g\,dx=\frac12+\frac32=2$。</p>
+<p><strong>(b)</strong> 狄利克雷函数：$x$ 为有理数时 $D(x)=1$，否则 $D(x)=0$。</p>
+<p>每个子区间都同时含有理数与无理数，所以上和恒为 $1$，下和恒为 $0$。两者之差不趋于零，故<strong>不可积</strong>。</p>
+<p><strong>(c)</strong> $h(x)=1/\sqrt{x}$（$x>0$），$h(0)=0$。</p>
+<p>$h$ 无界，故黎曼不可积。但反常积分 $\lim_{t\to0^+}\int_t^1 x^{-1/2}\,dx=2$ 收敛，两个概念不可混淆。</p>
+<p><strong>解题策略</strong>：先查是否有界，再查间断点；若间断点有无穷多个，则回到上和与下和进行检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

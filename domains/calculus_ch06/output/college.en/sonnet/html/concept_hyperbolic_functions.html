@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperbolic Functions | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hyperbolic-functions">Hyperbolic Functions</h2>
+<p><strong>Definition.</strong> The hyperbolic sine, cosine, and tangent are built from $e^x$ and $e^{-x}$:</p>
+$$\sinh x=\frac{e^x-e^{-x}}{2},\qquad \cosh x=\frac{e^x+e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x}$$
+<p>Here $\cosh$ is even with minimum value $\cosh 0=1$, $\sinh$ is odd and increasing, and $\tanh$ is odd with $-1<\tanh x<1$.</p>
+<p><strong>Fundamental identity.</strong> For all real $x$, $\cosh^2x-\sinh^2x=1$.</p>
+<p><em>Proof.</em> Factor as a difference of squares:</p>
+$$(\cosh x-\sinh x)(\cosh x+\sinh x)=e^{-x}\cdot e^{x}=1.\qquad\blacksquare$$
+<p>Thus the point $(\cosh t,\sinh t)$ lies on the right branch of the hyperbola $X^2-Y^2=1$, just as $(\cos t,\sin t)$ lies on the unit circle. This explains the name.</p>
+<p>Differentiating the definitions gives</p>
+$$\frac{d}{dx}\sinh x=\cosh x,\qquad \frac{d}{dx}\cosh x=\sinh x.$$
+<p>Unlike with cosine, no minus sign appears. Both functions therefore satisfy $y''=y$.</p>
+<p><strong>Worked example.</strong> Solve $5\cosh x+3\sinh x=4$.</p>
+<p>Rewrite in exponentials:</p>
+$$\tfrac{5}{2}(e^x+e^{-x})+\tfrac{3}{2}(e^x-e^{-x})=4e^x+e^{-x}=4$$
+<p>Let $u=e^x>0$ and multiply by $u$:</p>
+$$4u^2-4u+1=(2u-1)^2=0$$
+<p>So $u=\tfrac12$, and therefore $x=-\ln 2$.</p>
+<p><strong>Problem-solving application: a hanging cable.</strong> A uniform, flexible cable hanging under its own weight forms a <em>catenary</em>, $y=a\cosh(x/a)$, where $a$ is the horizontal tension divided by the weight per unit length.</p>
+<p>Suppose two poles of equal height stand $40$ m apart and $a=50$ m. Find the sag and the cable length.</p>
+<p>Place the lowest point at $x=0$, so the supports are at $x=\pm20$.</p>
+<p><em>Sag</em> is the height difference between a support and the lowest point:</p>
+$$s=50\cosh(0.4)-50\cosh(0)\approx 50(1.08107-1)\approx 4.05\text{ m}$$
+<p><em>Length</em> follows from the arc length formula. The identity simplifies the square root:</p>
+$$L=\int_{-20}^{20}\sqrt{1+\sinh^2(x/50)}\,dx=\int_{-20}^{20}\cosh(x/50)\,dx$$
+$$L=100\sinh(0.4)\approx 41.08\text{ m}$$
+<p>The cable is only about $1.08$ m longer than the span, yet it sags over $4$ m.</p>
+<p><strong>Strategy.</strong> To solve hyperbolic equations, convert to $u=e^x$ and keep only positive roots. To simplify integrals, look for $1+\sinh^2x=\cosh^2x$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

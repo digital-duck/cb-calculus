@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Independent Dependent Variable | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="independent-dependent-variable">Independent Dependent Variable</h2>
+<h3 id="定义">定义</h3>
+<p>在函数 $y=f(x)$ 中，$x$ 是<strong>自变量</strong>（independent variable），即输入量，可在定义域 $D$ 内取值；$y$ 是<strong>因变量</strong>（dependent variable），即由 $x$ 决定的输出量。</p>
+<p>函数的关键要求是<strong>唯一性</strong>：对每个 $x\in D$，有且只有一个 $y$ 与之对应。反之则不要求，不同的 $x$ 可以对应同一个 $y$。例如在 $y=x^2$ 中，$x=\pm 2$ 都给出 $y=4$。</p>
+<p>判断两者时可以问：“哪个量是先给定的？哪个量要靠它算出来？”自变量与因变量的划分描述的是计算或建模中的依赖关系，不一定代表因果关系。</p>
+<h3 id="例题">例题</h3>
+<p>某出租车起步价为 13 元（含 3 公里），超出部分每公里 2.3 元。忽略等候费和取整规则，求车费与里程的关系。</p>
+<p><strong>解：</strong> 设里程 $x$（公里）为自变量，车费 $y$（元）为因变量，则</p>
+$$
+y=f(x)=\begin{cases}13, & 0<x\le 3\\ 13+2.3(x-3), & x>3\end{cases}
+$$
+<p>当 $x=8$ 时，$y=13+2.3\times 5=24.5$ 元。</p>
+<p>反过来，若已知车费为 36 元，则解 $13+2.3(x-3)=36$，得 $x=13$ 公里。注意：当 $y=13$ 时，$0<x\le 3$ 中的任何里程都符合，因此在整个定义域上，不能把里程看作车费的函数。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 用长 20 米的绳子围成一个矩形，怎样围面积最大？</p>
+<p><strong>第一步，选自变量。</strong> 设矩形一边长为 $x$ 米。</p>
+<p><strong>第二步，用自变量表示其他量。</strong> 由周长条件知另一边长为 $10-x$。</p>
+<p><strong>第三步，写出因变量。</strong> 面积为</p>
+$$
+A(x)=x(10-x)=-(x-5)^2+25
+$$
+<p><strong>第四步，确定定义域。</strong> 两边长都必须为正，故 $0<x<10$。</p>
+<p><strong>第五步，求解。</strong> 当 $x=5$ 时，$A$ 取最大值 $25$ 平方米，此时矩形为正方形。</p>
+<p><strong>方法小结：</strong> 解应用题时，先明确自变量及其单位，再建立因变量的表达式，最后标明定义域。漏掉定义域，可能得出数学上可算、实际中却无意义的答案，例如 $x=12$ 时边长为负。</p>
+<p><strong>自测：</strong> 圆的面积 $S=\pi r^2$ 中，哪个是自变量？若改为已知面积求半径，又该如何表示？（答：原式中 $r$ 是自变量；改写后 $r=\sqrt{S/\pi}$，$S\ge 0$，此时 $S$ 是自变量。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

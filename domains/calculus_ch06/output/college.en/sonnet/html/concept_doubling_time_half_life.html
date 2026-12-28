@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doubling Time Half Life | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="doubling-time-half-life">Doubling Time Half Life</h2>
+<p>Suppose a quantity changes at a rate proportional to its size. With rate constant $k>0$,</p>
+$$N(t)=N_0e^{kt}\ \text{(growth)} \qquad\text{or}\qquad N(t)=N_0e^{-kt}\ \text{(decay)}.$$
+<p>The <strong>doubling time</strong> $T_2$ is the time needed for a growing quantity to double. The <strong>half-life</strong> $T_{1/2}$ is the time needed for a decaying quantity to fall to half.</p>
+<p><strong>Theorem.</strong> Both times are independent of the starting time and amount, and both equal $\dfrac{\ln 2}{k}$.</p>
+<p><strong>Proof.</strong> For growth, start at any time $t$ and require $N(t+T)=2N(t)$:</p>
+$$N_0e^{k(t+T)}=2N_0e^{kt}\;\Longrightarrow\; e^{kT}=2\;\Longrightarrow\; T=\frac{\ln 2}{k}.$$
+<p>Both $N_0$ and $t$ cancel. For decay, $e^{-kT}=\tfrac12$ gives the same result. $\blacksquare$</p>
+<p>It follows that after $n$ such intervals, the quantity has been multiplied by $2^n$ or $(1/2)^n$:</p>
+$$N(t)=N_0\,2^{t/T_2} \qquad\text{or}\qquad N(t)=N_0\left(\tfrac12\right)^{t/T_{1/2}}.$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Carbon-14 has a half-life of about 5730 years. A wooden artifact retains 35% of its original carbon-14. How old is it?</p>
+<p>Set up the half-life model and solve for $t$:</p>
+$$0.35=\left(\tfrac12\right)^{t/5730}\;\Longrightarrow\; t=5730\cdot\frac{\ln 0.35}{\ln 0.5}\approx 8680\text{ years}.$$
+<p><strong>Sanity check:</strong> 35% lies between 50% (one half-life) and 25% (two), so the age should fall between 5730 and 11,460 years. It does.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A bacterial culture grows exponentially from 500 to 1200 cells in 3 hours. Find its doubling time, and predict when it will reach 10,000 cells.</p>
+<p><strong>Step 1: Find $k$ from the data.</strong></p>
+$$1200=500e^{3k}\;\Longrightarrow\; k=\frac{\ln 2.4}{3}\approx 0.2918\ \text{h}^{-1}$$
+<p><strong>Step 2: Convert to doubling time.</strong></p>
+$$T_2=\frac{\ln 2}{k}\approx 2.38\text{ h}$$
+<p><strong>Step 3: Predict.</strong></p>
+$$10{,}000=500e^{kt}\;\Longrightarrow\; t=\frac{\ln 20}{k}\approx 10.3\text{ h}$$
+<p><strong>Check:</strong> $20$ lies between $2^4=16$ and $2^5=32$, so $t$ should be between 4 and 5 doubling times (9.5 to 11.9 h).</p>
+<h3 id="strategy-and-pitfalls">Strategy and Pitfalls</h3>
+<li>Match the units of $k$ and $t$.</li>
+<li>Do not treat the change as linear. Two half-lives leave 25% of a sample, not 0%.</li>
+<li>These formulas require a constant $k$. A culture running short of nutrients no longer has a fixed doubling time.</li>
+<li>For quick estimates of continuous growth at $r\%$ per period, $T_2\approx 70/r$, because $100\ln 2\approx 69.3$.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

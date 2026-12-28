@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number E | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="number-e">Number E</h2>
+<p><strong>Definition.</strong> The number $e \approx 2.718282$ is the limit</p>
+$$e=\lim_{m\to\infty}\left(1+\frac1m\right)^m .$$
+<p>It arises from compound growth. If \$1 earns 100% annual interest compounded $m$ times a year, you end with $(1+1/m)^m$ dollars.</p>
+<p>| $m$ | 1 | 12 | 365 | 1,000,000 | |---|---|---|---|---| | value | 2 | 2.6130 | 2.7146 | 2.71828 |</p>
+<p><strong>Why the limit exists.</strong> By the binomial theorem,</p>
+$$\left(1+\tfrac1m\right)^m=\sum_{k=0}^{m}\frac{1}{k!}\left(1-\tfrac1m\right)\left(1-\tfrac2m\right)\cdots\left(1-\tfrac{k-1}{m}\right).$$
+<p>As $m$ grows, each factor increases and more positive terms appear, so the sequence is increasing. Each term is at most $1/k!\le 1/2^{k-1}$ for $k\ge1$, so every value is below $1+2=3$. An increasing sequence that is bounded above converges. Taking the limit more carefully also gives $e=\sum_{k=0}^{\infty}1/k!$, which converges much faster.</p>
+<p>The function $e^x$, the <strong>natural exponential</strong>, is special because it is its own derivative: $\frac{d}{dx}e^x=e^x$.</p>
+<p><strong>Worked example.</strong> Evaluate $\lim_{n\to\infty}\left(1+\frac{3}{n}\right)^{2n}$.</p>
+<p>Match the defining form by setting $m=n/3$, so $n=3m$:</p>
+$$\left(1+\frac1m\right)^{6m}=\left[\left(1+\frac1m\right)^{m}\right]^6\to e^6\approx 403.4.$$
+<p>In general, $\left(1+\frac{a}{n}\right)^{bn}\to e^{ab}$.</p>
+<p><strong>Problem-solving application.</strong> You invest \$5,000 at 6% annual interest, compounded continuously. When will it double?</p>
+<p><em>Set up the model.</em> Compounding $n$ times per year gives $A=P(1+r/n)^{nt}$. Letting $n\to\infty$ yields $A=Pe^{rt}$.</p>
+<p><em>Solve.</em></p>
+$$10000=5000e^{0.06t}\;\Rightarrow\; e^{0.06t}=2\;\Rightarrow\; t=\frac{\ln 2}{0.06}\approx 11.55\text{ years}.$$
+<p><em>Check.</em> The "rule of 72" estimates $72/6=12$ years, which is close.</p>
+<p>Notice that the principal canceled: doubling time depends only on the rate. The same method handles population growth ($r>0$) and radioactive decay ($r<0$, solving for half-life instead).</p>
+<p><strong>Try it.</strong> A sample decays as $N=N_0e^{-0.12t}$, with $t$ in days. Find its half-life. (Answer: $\ln 2/0.12\approx 5.78$ days.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

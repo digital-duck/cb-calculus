@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Between Curves | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="area-between-curves-两曲线间的面积">Area Between Curves（两曲线间的面积）</h2>
+<h3 id="定义">定义</h3>
+<p>设 $f,g$ 在 $[a,b]$ 上连续，则曲线 $y=f(x)$、$y=g(x)$ 与直线 $x=a$、$x=b$ 所围区域的面积为</p>
+$$A=\int_a^b \lvert f(x)-g(x)\rvert\,dx$$
+<p><strong>为什么成立：</strong> 把 $[a,b]$ 分成 $n$ 个宽为 $\Delta x$ 的小区间，每一条区域近似为矩形，高是两曲线的竖直距离 $\lvert f(x_i^<em>)-g(x_i^</em>)\rvert$。求和后令 $n\to\infty$，黎曼和的极限就是上述积分。</p>
+<p>若在整个区间上 $f(x)\ge g(x)$，绝对值可直接去掉，即“<strong>上减下</strong>”。面积只取决于两曲线的距离，因此即使区域位于 $x$ 轴下方，公式依然适用。</p>
+<h3 id="例题">例题</h3>
+<p>求 $y=x+2$ 与 $y=x^2$ 所围区域的面积。</p>
+<li><strong>求交点：</strong> 由 $x^2=x+2$ 得 $(x-2)(x+1)=0$，故 $x=-1,\,2$。</li>
+<li><strong>判断上下：</strong> 取 $x=0$，有 $2>0$，所以直线在上。</li>
+<li><strong>积分：</strong></li>
+$$A=\int_{-1}^{2}(x+2-x^2)\,dx=\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}=\frac{9}{2}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情形一：曲线交叉。</strong> 求 $y=\sin x$ 与 $y=\cos x$ 在 $[0,\pi]$ 上围成的总面积。</p>
+<p>两曲线在 $x=\pi/4$ 处相交，上下位置互换，必须分段积分：</p>
+$$A=\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi}(\sin x-\cos x)\,dx$$
+$$=(\sqrt2-1)+(\sqrt2+1)=2\sqrt2$$
+<p>若不分段，直接计算 $\int_0^\pi(\sin x-\cos x)\,dx=2$，得到的是正负相抵后的“净面积”，而不是总面积。</p>
+<p><strong>情形二：对 $y$ 积分。</strong> 求 $x=y^2$ 与 $x=y+2$ 所围面积。若对 $x$ 积分，下边界的表达式会中途改变，需要分两段。改用水平细条，按“<strong>右减左</strong>”计算则一步完成。由 $y^2=y+2$ 得 $y=-1,\,2$，于是</p>
+$$A=\int_{-1}^{2}\big[(y+2)-y^2\big]\,dy=\frac{9}{2}$$
+<h3 id="解题清单">解题清单</h3>
+<li>画草图，找出全部交点。</li>
+<li>选择积分变量，使分段尽可能少。</li>
+<li>每一段都确认“上减下”或“右减左”。</li>
+<li>检查结果：面积不可能为负。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

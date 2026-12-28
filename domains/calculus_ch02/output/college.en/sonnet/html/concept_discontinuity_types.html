@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discontinuity Types | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="discontinuity-types">Discontinuity Types</h2>
+<p><strong>Definition.</strong> A function $f$ is <strong>continuous at $x=a$</strong> if $\lim_{x\to a} f(x) = f(a)$, with both sides existing. When this fails at a point $a$ where $f$ is defined nearby, we classify the failure using the one-sided limits $L^- = \lim_{x\to a^-} f(x)$ and $L^+ = \lim_{x\to a^+} f(x)$.</p>
+<li><strong>Removable:</strong> $L^- = L^+ = L$ is finite, but $f(a)$ is undefined or $f(a) \ne L$. The graph has a hole, and setting $f(a)=L$ repairs it.</li>
+<li><strong>Jump:</strong> $L^-$ and $L^+$ are both finite, but $L^- \ne L^+$. No single value of $f(a)$ can repair it.</li>
+<li><strong>Infinite:</strong> at least one one-sided limit is $+\infty$ or $-\infty$. The graph typically has a vertical asymptote.</li>
+<p>These three types do not cover every case. For example, $\sin(1/x)$ at $0$ oscillates without approaching any value, giving an <strong>oscillatory</strong> discontinuity.</p>
+<pre class="mermaid">flowchart TD
+    A["Find left and right limits at a"] --> B{"Is either one infinite?"}
+    B -- Yes --> C["Infinite"]
+    B -- No --> D{"Do both exist?"}
+    D -- No --> E["Oscillatory"]
+    D -- Yes --> F{"Are they equal?"}
+    F -- No --> G["Jump"]
+    F -- Yes --> H{"Does f(a) equal the limit?"}
+    H -- No --> I["Removable"]
+    H -- Yes --> J["Continuous"]</pre>
+<p><em>Decision procedure for classifying the behavior of a function at a point.</em></p>
+<p><strong>Worked example.</strong> Classify the discontinuities of $f(x)=\dfrac{x^2-x-2}{x^2-4}$.</p>
+<p>Factor first:</p>
+$$f(x)=\frac{(x-2)(x+1)}{(x-2)(x+2)}$$
+<p>The function is undefined at $x=2$ and $x=-2$.</p>
+<li>At $x=2$, cancel the common factor: $\lim_{x\to2} f(x)=\lim_{x\to2}\dfrac{x+1}{x+2}=\dfrac34$. This is <strong>removable</strong>.</li>
+<li>At $x=-2$, the numerator of $\dfrac{x+1}{x+2}$ approaches $-1$ while the denominator approaches $0$. So $L^-=+\infty$ and $L^+=-\infty$. This is <strong>infinite</strong>.</li>
+<p><strong>Problem-solving application.</strong> Find constants $c$ and $d$ that make $g$ continuous everywhere:</p>
+$$g(x)=\begin{cases}\dfrac{\sin 3x}{x}, & x<0\\ c, & x=0\\ x^2+d, & x>0\end{cases}$$
+<p>Each piece is continuous on its own interval, so only $x=0$ needs checking.</p>
+<li>$L^- = \lim_{x\to0^-} 3\cdot\dfrac{\sin 3x}{3x} = 3$.</li>
+<li>$L^+ = \lim_{x\to0^+}(x^2+d)=d$.</li>
+<li>To avoid a jump, require $d=3$.</li>
+<li>To avoid a removable discontinuity, require $c=3$.</li>
+<p>If $d=3$ but $c=0$, the discontinuity is removable. If $d=1$, it is a jump, and no choice of $c$ helps.</p>
+<p><strong>Strategy:</strong> locate suspect points (zero denominators, piecewise boundaries), compute both one-sided limits, and only then compare them with $f(a)$. A zero denominator alone does not tell you the type.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Exponential Logarithm | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="general-exponential-logarithm">General Exponential Logarithm</h2>
+<p><strong>Definition.</strong> The natural exponential $e^x$ and natural logarithm $\ln x$ are enough to build every other base. Since $a = e^{\ln a}$ for any $a>0$, we define</p>
+$$a^x = e^{x\ln a}, \qquad x\in\mathbb{R}.$$
+<p>For $a \neq 1$, the function $a^x$ is one-to-one with range $(0,\infty)$, so it has an inverse, the <strong>logarithm base $a$</strong>:</p>
+$$y=\log_a x \iff a^y = x, \qquad x>0.$$
+<p>Solving $e^{y\ln a}=x$ for $y$ gives the <strong>change-of-base formula</strong>:</p>
+$$\log_a x=\frac{\ln x}{\ln a}.$$
+<p>The base $a=1$ is excluded because $1^x=1$ cannot be inverted (and $\ln 1 = 0$).</p>
+<p><strong>Theorem (derivatives).</strong> For $a>0$, $a\neq1$:</p>
+$$\frac{d}{dx}a^x=a^x\ln a, \qquad \frac{d}{dx}\log_a x=\frac{1}{x\ln a}\quad (x>0).$$
+<p><em>Proof.</em> By the chain rule, $\frac{d}{dx}e^{x\ln a}=e^{x\ln a}\cdot\ln a=a^x\ln a$. For the logarithm, differentiate the constant multiple $\frac{1}{\ln a}\ln x$. $\blacksquare$</p>
+<p>It follows that $\int a^x\,dx = \dfrac{a^x}{\ln a}+C$. The sign of $\ln a$ also determines behavior: $a^x$ and $\log_a x$ increase when $a>1$ and decrease when $0<a<1$.</p>
+<p><strong>Worked example.</strong> Solve $3^{2x-1}=5^x$.</p>
+<p>The bases differ, so take $\ln$ of both sides:</p>
+$$(2x-1)\ln 3 = x\ln 5.$$
+<p>Collect the terms containing $x$:</p>
+$$x(2\ln 3-\ln 5)=\ln 3 \quad\Longrightarrow\quad x=\frac{\ln 3}{\ln(9/5)}\approx 1.869.$$
+<p><strong>Problem-solving application.</strong> A bacterial culture follows $N(t)=500\cdot 2^{t/3}$, with $t$ in hours. When does it reach $10{,}000$ cells, and how fast is it growing then?</p>
+<p><em>Find the time.</em> Isolate the exponential: $2^{t/3}=20$. Therefore</p>
+$$t = 3\log_2 20=\frac{3\ln 20}{\ln 2}\approx 12.97 \text{ hours}.$$
+<p><em>Find the rate.</em> By the theorem and the chain rule,</p>
+$$N'(t)=N(t)\cdot\frac{\ln 2}{3}.$$
+<p>At the target population, $N' = 10{,}000\cdot\dfrac{\ln 2}{3}\approx 2310$ cells per hour.</p>
+<p><strong>Strategy and pitfalls.</strong> To solve for an unknown exponent, isolate the exponential and then take logarithms. To differentiate or integrate, rewrite in base $e$. Note that $\ln(u+v)\neq \ln u+\ln v$. Also, the rule for $a^x$ requires a <em>constant</em> base. For $x^x$ with $x>0$, write $x^x=e^{x\ln x}$, which gives the derivative $x^x(\ln x+1)$, not $x^x\ln x$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

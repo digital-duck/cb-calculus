@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Range | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="定义域与值域">定义域与值域</h2>
+<p><strong>定义。</strong> 设函数 $f: A \to B$。集合 $A$ 是<strong>定义域</strong>，即所有允许的输入。<strong>值域</strong>是实际能取到的输出的集合：</p>
+$$\operatorname{Range}(f)=\{f(x) \mid x\in A\}\subseteq B$$
+<p>注意，$B$（称为陪域）中的元素不一定都能被取到。</p>
+<p>若题目只给出解析式，默认定义域是使表达式有意义的全体实数（自然定义域）。常见限制有三条：分母不为零；偶次根号下非负；对数的真数为正。求值域则要回答：对哪些 $y$，方程 $f(x)=y$ 在定义域内有解？</p>
+<p><strong>例题。</strong> 求 $f(x)=2+\sqrt{9-x^2}$ 的定义域与值域。</p>
+<p><em>定义域：</em> 要求 $9-x^2\ge 0$，即 $-3\le x\le 3$，故定义域为 $[-3,3]$。</p>
+<p><em>值域：</em> 当 $x\in[-3,3]$ 时，$0\le 9-x^2\le 9$，因此 $0\le\sqrt{9-x^2}\le 3$，从而 $2\le f(x)\le 5$。又因为 $f$ 连续，且 $f(3)=2$、$f(0)=5$，由介值定理知中间值都能取到，故值域为 $[2,5]$。</p>
+<p><strong>解题技巧：反解法。</strong> 求 $g(x)=\dfrac{2x+1}{x-3}$（$x\ne 3$）的值域。令 $y=g(x)$，解出 $x$：</p>
+$$y(x-3)=2x+1 \;\Longrightarrow\; x=\frac{3y+1}{y-2}$$
+<p>当且仅当 $y\ne 2$ 时有解，且该解不会等于 $3$。所以值域为 $\{y\in\mathbb{R}\mid y\ne 2\}$。</p>
+<p><strong>实际应用。</strong> 用长 $20$ 米的绳子围一个矩形，设一边长为 $x$ 米，则面积为</p>
+$$S(x)=x(10-x)=25-(x-5)^2$$
+<p>代数式本身对任意实数都有意义，但边长必须为正，即 $x>0$ 且 $10-x>0$，所以<strong>实际定义域</strong>是 $(0,10)$。由配方结果可知 $S\le 25$，当 $x=5$ 时取等号；同时 $S>0$，且可以任意接近 $0$。因此值域为 $(0,25]$。结论是：最大面积为 $25$ 平方米，此时矩形是正方形。</p>
+<p><strong>检查清单：</strong> 先确定定义域，再求值域；实际问题要加上现实约束；区间端点能取到时用方括号，取不到时用圆括号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

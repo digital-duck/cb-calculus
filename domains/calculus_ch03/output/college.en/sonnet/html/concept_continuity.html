@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuity | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="continuity">Continuity</h2>
+<p><strong>Definition.</strong> A function $f$ is <strong>continuous at</strong> $x=a$ if</p>
+$$\lim_{x\to a} f(x) = f(a).$$
+<p>This single equation requires three things:</p>
+<li>$f(a)$ is defined.</li>
+<li>$\lim_{x\to a} f(x)$ exists, so both one-sided limits agree.</li>
+<li>The two values are equal.</li>
+<p>If any condition fails, $f$ is <strong>discontinuous</strong> at $a$. A function is continuous on an open interval if it is continuous at every point there. Polynomials, $\sin x$, $\cos x$, and $e^x$ are continuous everywhere. Rational functions are continuous wherever the denominator is nonzero.</p>
+<p><strong>Worked example.</strong> Find $k$ so that $f$ is continuous at $x=2$:</p>
+$$f(x)=\begin{cases}\dfrac{x^2-4}{x-2}, & x\neq 2\\[4pt] k, & x=2\end{cases}$$
+<p>The value $f(2)=k$ is defined. For $x\neq 2$,</p>
+$$\lim_{x\to 2}\frac{(x-2)(x+2)}{x-2}=\lim_{x\to 2}(x+2)=4.$$
+<p>Continuity requires $k=4$. Any other choice leaves the graph with a hole at $x=2$ and an isolated point at height $k$. Notice that the limit depends only on values <em>near</em> $2$, while $f(2)$ is the value <em>at</em> $2$. Continuity is the requirement that these two agree.</p>
+<p><strong>Problem-solving application.</strong> Find $m$ and $b$ so that $g$ is continuous everywhere:</p>
+$$g(x)=\begin{cases}x^2, & x\le 1\\ mx+b, & 1<x<3\\ 10-x, & x\ge 3\end{cases}$$
+<p>Each piece is a polynomial, so the only possible breaks are at the boundaries $x=1$ and $x=3$.</p>
+<p><em>Step 1: Enforce continuity at $x=1$.</em> The left-hand limit and $g(1)$ equal $1$, and the right-hand limit is $m+b$. Thus $m+b=1$.</p>
+<p><em>Step 2: Enforce continuity at $x=3$.</em> The right-hand limit and $g(3)$ equal $7$, and the left-hand limit is $3m+b$. Thus $3m+b=7$.</p>
+<p><em>Step 3: Solve.</em> Subtracting the first equation from the second gives $2m=6$, so $m=3$ and $b=-2$.</p>
+<p><em>Step 4: Check.</em> The middle piece $3x-2$ approaches $1$ as $x\to 1^+$ and $7$ as $x\to 3^-$, matching the neighboring pieces.</p>
+<p>Both boundary conditions matter. Choosing $m=3$ and $b=-2$ satisfies both, but choosing $m=1$ and $b=0$ satisfies only the first: the middle piece then approaches $3$ at $x=3$, while $g(3)=7$, so the graph breaks there.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

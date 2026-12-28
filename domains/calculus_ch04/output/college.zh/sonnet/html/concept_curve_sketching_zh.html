@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curve Sketching | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="curve-sketching">Curve Sketching</h2>
+<p><strong>曲线描绘</strong>（函数作图）是指用极限和导数系统地分析函数，再据此画出能反映其关键特征的图像。它不依赖大量描点，而是按以下步骤进行：</p>
+<li><strong>基本信息</strong>：定义域、截距、奇偶性与周期性。</li>
+<li><strong>渐近线</strong>：</li>
+<p>   - 若 $x\to a^{+}$ 或 $x\to a^{-}$ 时 $f(x)\to\pm\infty$，则 $x=a$ 是垂直渐近线。    - 若 $\lim_{x\to\infty}[f(x)-(mx+b)]=0$（或 $x\to-\infty$ 时成立），则 $y=mx+b$ 是渐近线；$m=0$ 时为水平渐近线，否则为斜渐近线。</p>
+<li><strong>一阶导数</strong>：$f'>0$ 时递增，$f'<0$ 时递减；$f'$ 变号且函数在该点连续，则该点为极值点。</li>
+<li><strong>二阶导数</strong>：$f''>0$ 时上凹（开口向上），$f''<0$ 时下凹；在连续点处凹凸性改变，即为拐点。</li>
+<li><strong>综合作图</strong>：先画渐近线，标出关键点，再按单调性与凹凸性连线。</li>
+<h3 id="例题">例题</h3>
+<p>描绘 $f(x)=\dfrac{x^2}{x-1}$。</p>
+<li><strong>基本信息</strong>：$x\neq 1$，图像过原点，非奇非偶。</li>
+<li><strong>渐近线</strong>：$\lim_{x\to1^-}f=-\infty$，$\lim_{x\to1^+}f=+\infty$，故 $x=1$ 为垂直渐近线。又因 $f(x)=x+1+\dfrac{1}{x-1}$，故 $y=x+1$ 为斜渐近线。</li>
+<li><strong>导数</strong>：</li>
+$$f'(x)=\frac{x(x-2)}{(x-1)^2},\qquad f''(x)=\frac{2}{(x-1)^3}$$
+<p>| 区间 | $(-\infty,0)$ | $(0,1)$ | $(1,2)$ | $(2,\infty)$ | |---|---|---|---|---| | $f'$ | $+$ | $-$ | $-$ | $+$ | | $f''$ | $-$ | $-$ | $+$ | $+$ | | 形状 | 增，下凹 | 减，下凹 | 减，上凹 | 增，上凹 |</p>
+<p>因此 $(0,0)$ 是极大值点，$(2,4)$ 是极小值点。虽然凹凸性在 $x=1$ 两侧不同，但该点不在定义域内，所以没有拐点。</p>
+<h3 id="解题应用-判断方程根的个数">解题应用：判断方程根的个数</h3>
+<p><strong>问题</strong>：方程 $xe^{-x}=k$ 有几个实根？</p>
+<p>直接解方程很困难，但可以描绘 $g(x)=xe^{-x}$，再看它与水平线 $y=k$ 有几个交点。</p>
+<li>$g'(x)=(1-x)e^{-x}$，故最大值为 $g(1)=1/e$。</li>
+<li>$g''(x)=(x-2)e^{-x}$，故拐点为 $(2,\,2/e^2)$。</li>
+<li>$x\to-\infty$ 时 $g\to-\infty$；$x\to\infty$ 时 $g\to0^+$，故 $y=0$ 是右侧的水平渐近线。</li>
+<p>图像从负无穷上升，经过原点，在 $x=1$ 处达到峰值，之后下降并趋近于零。由此可得：</p>
+<p>| $k$ 的范围 | 实根个数 | |---|---| | $k>1/e$ | $0$ | | $k=1/e$ | $1$ | | $0<k<1/e$ | $2$ | | $k\le 0$ | $1$ |</p>
+<p><strong>要点</strong>：讨论含参数方程的根时，应先确定单调区间、极值和端点极限。渐近值（这里是 $0$）和极值（这里是 $1/e$）往往就是根的个数发生变化的分界点。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

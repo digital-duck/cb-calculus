@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centroid Lamina | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="centroid-lamina">Centroid Lamina</h2>
+<p>A <strong>lamina</strong> is a thin, flat plate idealized as a two-dimensional region $R$. If its density $\rho$ is constant, its center of mass is called the <strong>centroid</strong> $(\bar{x}, \bar{y})$. This is the point where the plate would balance on a pin.</p>
+<p>Suppose $R$ lies between $y=f(x)$ (top) and $y=g(x)$ (bottom) for $a \le x \le b$. Slice it into vertical strips of width $dx$. Each strip has area $[f(x)-g(x)]\,dx$, and its own center is at height $\tfrac{1}{2}[f(x)+g(x)]$. Summing area times distance from each axis gives the <strong>moments</strong>:</p>
+$$A=\int_a^b (f-g)\,dx,\quad M_y=\int_a^b x\,(f-g)\,dx,\quad M_x=\int_a^b \tfrac12\left(f^2-g^2\right)dx$$
+$$\bar{x}=\frac{M_y}{A},\qquad \bar{y}=\frac{M_x}{A}$$
+<p>The density cancels, so the centroid depends only on shape. Note that $M_y$, the moment about the $y$-axis, determines $\bar{x}$. If $R$ has a line of symmetry, the centroid lies on it.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the centroid of the region between $y=x$ and $y=x^2$. The curves meet at $x=0$ and $x=1$.</p>
+$$A=\int_0^1 (x-x^2)\,dx=\frac16$$
+$$M_y=\int_0^1 x(x-x^2)\,dx=\frac1{12},\qquad M_x=\int_0^1 \tfrac12(x^2-x^4)\,dx=\frac1{15}$$
+<p>Therefore $(\bar{x},\bar{y})=\left(\tfrac12,\tfrac25\right)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Composite plates.</strong> A $6 \times 4$ plate, with its lower-left corner at the origin, has a circular hole of radius $1$ centered at $(4.5,\,2)$. Treat the hole as <em>negative area</em>:</p>
+$$\bar{x}=\frac{(24)(3)-(\pi)(4.5)}{24-\pi}\approx 2.77$$
+<p>By symmetry, $\bar{y}=2$. The balance point shifts left, away from the missing material, which is a useful sanity check.</p>
+<p><strong>Volumes of revolution.</strong> The <strong>Theorem of Pappus</strong> states that if a region is revolved about a line in its plane that does not cross its interior, then</p>
+$$V = A \cdot 2\pi d,$$
+<p>where $d$ is the distance from the centroid to the line. Revolving the region from the worked example about the $x$-axis gives</p>
+$$V=\frac16\cdot 2\pi\cdot\frac25=\frac{2\pi}{15}.$$
+<p>The washer method, $\pi\int_0^1 (x^2-x^4)\,dx$, gives the same result.</p>
+<p><strong>Strategy:</strong> sketch the region, exploit symmetry, choose vertical or horizontal strips, and confirm that your answer lies within the plate's overall extent. For non-convex shapes, the centroid may fall outside the material itself.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

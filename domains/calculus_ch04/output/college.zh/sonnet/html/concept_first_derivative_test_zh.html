@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Derivative Test | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="first-derivative-test">First Derivative Test</h2>
+<h3 id="定义">定义</h3>
+<p>若 $f'(c)=0$ 或 $f'(c)$ 不存在，且 $c$ 在 $f$ 的定义域内，则称 $c$ 为<strong>临界点</strong>。临界点只是极值的"候选者"，<strong>一阶导数判别法</strong>通过考察 $f'$ 在 $c$ 两侧的符号来判定它的类型。</p>
+<p><strong>定理</strong>：设 $f$ 在 $c$ 处连续，在 $c$ 附近（$c$ 本身可除外）可导，$c$ 为临界点。当 $x$ 从左向右经过 $c$ 时：</p>
+<li>$f'$ 由正变负：$f(c)$ 是<strong>局部极大值</strong>；</li>
+<li>$f'$ 由负变正：$f(c)$ 是<strong>局部极小值</strong>；</li>
+<li>$f'$ 不变号：$f(c)$ <strong>不是极值</strong>。</li>
+<p><strong>证明（极大值情形）</strong>：取 $c$ 左侧邻近的 $x$。由中值定理，存在 $\xi\in(x,c)$ 使</p>
+$$f(c)-f(x)=f'(\xi)(c-x)>0.$$
+<p>对右侧邻近的 $x$，同理有 $f(x)-f(c)=f'(\eta)(x-c)<0$，其中 $\eta\in(c,x)$。所以两侧都有 $f(x)<f(c)$。其余情形类似。</p>
+<h3 id="例题">例题</h3>
+<p>分类 $f(x)=x^4-4x^3$ 的临界点。</p>
+<p><strong>求导并分解</strong>：$f'(x)=4x^2(x-3)$，临界点为 $x=0$ 和 $x=3$。</p>
+<p><strong>列符号表</strong>：</p>
+<p>| 区间 | $(-\infty,0)$ | $(0,3)$ | $(3,\infty)$ | |---|---|---|---| | $f'(x)$ 的符号 | $-$ | $-$ | $+$ | | $f(x)$ 的增减 | 递减 | 递减 | 递增 |</p>
+<p><strong>下结论</strong>：在 $x=0$ 处 $f'$ 不变号，故不是极值；在 $x=3$ 处 $f'$ 由负变正，故有局部极小值 $f(3)=-27$。</p>
+<p>注意：$f'(c)=0$ <strong>并不保证</strong>有极值。</p>
+<h3 id="解题应用-最大容积">解题应用：最大容积</h3>
+<p>将边长 12 cm 的正方形纸板四角各剪去边长为 $x$ 的小正方形，折成无盖盒子。$x$ 取何值时容积最大？</p>
+<p><strong>建模</strong>：$V(x)=x(12-2x)^2$，定义域为 $0<x<6$。</p>
+<p><strong>求临界点</strong>：$V'(x)=12(x-2)(x-6)$。定义域内只有 $x=2$。</p>
+<p><strong>判别</strong>：在 $(0,2)$ 上 $V'>0$，在 $(2,6)$ 上 $V'<0$，故 $x=2$ 处取局部极大值。由于 $V$ 在整个定义域内先增后减，它也是<strong>全局最大值</strong>：$V(2)=128\ \text{cm}^3$。</p>
+<p><strong>解题要点</strong>：先确定定义域，再找出所有临界点（包括导数不存在的点），然后在每个区间内取一个测试点判断 $f'$ 的符号。例如 $f(x)=|x|$ 在 $0$ 处不可导，但 $f'$ 由负变正，所以 $0$ 仍是极小值点。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sum Difference Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sum-difference-rule">Sum Difference Rule</h2>
+<p><strong>Definition.</strong> If $f$ and $g$ are differentiable at $x$, then $f+g$ and $f-g$ are differentiable at $x$, and</p>
+$$\frac{d}{dx}\big[f(x)\pm g(x)\big] = f'(x)\pm g'(x).$$
+<p>This lets you differentiate an expression term by term.</p>
+<p><strong>Why it works.</strong> For the sum, apply the limit definition and regroup:</p>
+$$(f+g)'(x)=\lim_{h\to0}\left[\frac{f(x+h)-f(x)}{h}+\frac{g(x+h)-g(x)}{h}\right]=f'(x)+g'(x).$$
+<p>The limit can be split because both individual limits exist. For a difference, write $f-g=f+(-1)g$ and use the constant multiple rule. By repetition, the rule extends to any <em>finite</em> number of terms.</p>
+<p><strong>Worked example.</strong> Differentiate $p(x)=4x^3-7x^2+5\sqrt{x}-9$.</p>
+<p>Rewrite $\sqrt{x}=x^{1/2}$, then apply the power and constant multiple rules to each term:</p>
+$$p'(x)=12x^2-14x+\frac{5}{2\sqrt{x}}, \qquad x>0.$$
+<p>The constant $-9$ contributes nothing, since its derivative is $0$.</p>
+<p><strong>Problem-solving application.</strong> A company's revenue and cost, in dollars, for producing and selling $q$ units are</p>
+$$R(q)=50q-0.02q^2,\qquad C(q)=1200+14q+0.01q^2.$$
+<p>What production level maximizes profit?</p>
+<p>Profit is a difference, $P=R-C$, so</p>
+$$P'(q)=R'(q)-C'(q)=(50-0.04q)-(14+0.02q)=36-0.06q.$$
+<p>Setting $P'(q)=0$ gives $q=600$. Since $P'$ changes from positive to negative there, this is a maximum. Note what the rule reveals: at the optimum, $R'(q)=C'(q)$, so <strong>marginal revenue equals marginal cost</strong>.</p>
+<p><strong>Watch out.</strong></p>
+<li>Derivatives do <em>not</em> distribute over products or quotients. For $f=g=x$, the derivative of $x\cdot x=x^2$ is $2x$, not $1\cdot1=1$.</li>
+<li>Simplifying first can turn a quotient into a sum. For $x\neq0$,</li>
+$$\frac{x^3+2}{x}=x^2+2x^{-1},$$
+<p>so the derivative is $2x-2x^{-2}$.</p>
+<p><strong>Try it.</strong> Two particles have positions $s_1(t)=t^3$ and $s_2(t)=12t$. When is the gap $s_1-s_2$ momentarily not changing, for $t\ge0$? Solve $3t^2-12=0$ to get $t=2$, the instant when both velocities are equal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

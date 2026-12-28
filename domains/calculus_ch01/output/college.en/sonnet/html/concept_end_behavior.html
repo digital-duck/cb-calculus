@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End Behavior | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="end-behavior">End Behavior</h2>
+<p><strong>Definition.</strong> The <em>end behavior</em> of a function $f$ describes what $f(x)$ does as $x \to \infty$ and as $x \to -\infty$. For a polynomial</p>
+$$f(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_0, \qquad a_n \neq 0,\ n \ge 1,$$
+<p>the end behavior matches that of the <strong>leading term</strong> $a_nx^n$.</p>
+<p><strong>Why it works.</strong> Factor out $x^n$:</p>
+$$f(x) = x^n\left(a_n + \frac{a_{n-1}}{x} + \cdots + \frac{a_0}{x^n}\right).$$
+<p>As $|x| \to \infty$, every fraction tends to $0$, so the expression in parentheses tends to $a_n$. For large $|x|$, $f(x)$ therefore has the same sign as $a_nx^n$ and grows without bound in magnitude.</p>
+<p>This gives four cases:</p>
+<p>| Degree $n$ | Leading coefficient $a_n$ | As $x \to -\infty$ | As $x \to \infty$ | |---|---|---|---| | Even | Positive | $f(x) \to \infty$ | $f(x) \to \infty$ | | Even | Negative | $f(x) \to -\infty$ | $f(x) \to -\infty$ | | Odd | Positive | $f(x) \to -\infty$ | $f(x) \to \infty$ | | Odd | Negative | $f(x) \to \infty$ | $f(x) \to -\infty$ |</p>
+<p><strong>Worked example.</strong> Describe the end behavior of $f(x) = (2 - x)(x + 1)^2(3x - 4)$.</p>
+<p>You do not need to expand the product. Multiply only the highest-degree term from each factor:</p>
+$$(-x)(x^2)(3x) = -3x^4.$$
+<p>The degree is even and the leading coefficient is negative, so $f(x) \to -\infty$ as $x \to -\infty$ and as $x \to \infty$. Both ends of the graph point down.</p>
+<p><strong>Problem-solving application.</strong> A polynomial's graph rises to the left, falls to the right, and has exactly three turning points. What is the smallest possible degree, and what is the sign of $a_n$?</p>
+<li><strong>Use the ends.</strong> Opposite directions mean the degree is odd. Falling to the right means $a_n < 0$.</li>
+<li><strong>Use the turning points.</strong> A degree-$n$ polynomial has at most $n - 1$ turning points, so $3 \le n - 1$, which gives $n \ge 4$.</li>
+<li><strong>Combine.</strong> The smallest odd integer satisfying $n \ge 4$ is $n = 5$.</li>
+<p>An odd-degree polynomial with simple critical points has an even number of turning points. Exactly three is still possible if the derivative has a repeated root, where the graph flattens without turning. For example, $f'(x) = -x(x-1)(x-2)^{\,}(x-3)$ would give four turning points, but $f'(x) = -(x-1)(x-2)(x-3)$ has degree $3$, forcing $f$ to have even degree. Choosing $f'(x) = -(x-1)(x-2)(x-3)(x^{}-4)$ again gives four. In fact, each turning point is a sign change of $f'$. Since $f'$ has even degree $n-1$ and the same sign at both ends, it changes sign an even number of times. <strong>Three turning points is therefore impossible for this graph</strong>: the stated conditions are contradictory. Checking parity catches errors that the bound $n-1$ alone misses.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

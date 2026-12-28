@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Velocity | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-velocity">Instantaneous Velocity</h2>
+<p><strong>定义。</strong> 设质点沿直线运动，$t$ 时刻的位置为 $x(t)$。在时间段 $[t,\,t+\Delta t]$ 内，平均速度为</p>
+$$\bar v=\frac{\Delta x}{\Delta t}=\frac{x(t+\Delta t)-x(t)}{\Delta t}.$$
+<p>当 $\Delta t$ 趋近于零时，如果平均速度趋近于一个确定的值，这个值就称为 $t$ 时刻的<strong>瞬时速度</strong>：</p>
+$$v(t)=\lim_{\Delta t\to 0}\frac{x(t+\Delta t)-x(t)}{\Delta t}=\frac{dx}{dt}.$$
+<p>注意，不能直接令 $\Delta t=0$，否则会得到没有意义的 $0/0$。应当先化简比值，再取极限。在 $x$–$t$ 图像上，平均速度是割线的斜率，瞬时速度是<strong>切线的斜率</strong>。$v$ 的正负表示运动方向，其大小 $|v|$ 称为瞬时速率。</p>
+<p><strong>例题。</strong> 一物体下落的距离为 $x(t)=5t^2$（$x$ 以米计，$t$ 以秒计，向下为正）。求 $t=2$ 时的瞬时速度。</p>
+<p>先用越来越短的时间段计算平均速度：</p>
+<p>| $\Delta t$ (s) | $1$ | $0.1$ | $0.01$ | |---|---|---|---| | $\bar v$ (m/s) | $25$ | $20.5$ | $20.05$ |</p>
+<p>数值似乎趋近于 $20$。用代数方法可以证实这一点：</p>
+$$\bar v=\frac{5(2+\Delta t)^2-20}{\Delta t}=20+5\Delta t\quad(\Delta t\ne 0),$$
+<p>因此 $v(2)=\lim_{\Delta t\to0}(20+5\Delta t)=20\ \text{m/s}$。</p>
+<p><strong>解题应用。</strong> 质点的位置为 $x(t)=t^3-6t^2+9t$（单位：m、s）。求它在 $0\le t\le 4$ 内走过的总路程。</p>
+<p><strong>第一步：求速度。</strong> 由极限定义可得幂函数求导法则 $\dfrac{d}{dt}t^n=nt^{n-1}$（$n$ 为正整数），因此</p>
+$$v(t)=3t^2-12t+9=3(t-1)(t-3).$$
+<p><strong>第二步：找转向点。</strong> $v=0$ 出现在 $t=1$ 和 $t=3$，且 $v$ 在这两处变号：质点先向正方向运动，然后返回，最后再次向正方向运动。</p>
+<p><strong>第三步：分段计算。</strong> 各关键时刻的位置为 $x(0)=0$，$x(1)=4$，$x(3)=0$，$x(4)=4$。所以总路程为</p>
+$$|4-0|+|0-4|+|4-0|=12\ \text{m}.$$
+<p>而位移只有 $x(4)-x(0)=4\ \text{m}$，全程平均速度仅为 $1\ \text{m/s}$。</p>
+<p><strong>要点：</strong> 平均速度描述一段时间的整体效果，可能掩盖中途的折返；瞬时速度描述每一刻的运动状态。计算路程时，应先解 $v(t)=0$，检查速度是否变号，再分段求和。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

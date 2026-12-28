@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Asymptote | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vertical-asymptote-垂直渐近线">Vertical Asymptote（垂直渐近线）</h2>
+<p><strong>定义</strong>　若下列两个单侧极限中<strong>至少有一个</strong>成立，则称直线 $x=a$ 是函数 $y=f(x)$ 图像的垂直渐近线：</p>
+$$\lim_{x\to a^-}f(x)=\pm\infty \quad\text{或}\quad \lim_{x\to a^+}f(x)=\pm\infty$$
+<p>这里的 $\infty$ 不是一个数，而是表示当 $x$ 趋近 $a$ 时，$|f(x)|$ 可以超过任意给定的正数。</p>
+<p><strong>判别定理</strong>　设 $f(x)=\dfrac{p(x)}{q(x)}$，其中 $p,q$ 为多项式。若 $q(a)=0$ 且 $p(a)\neq 0$，则 $x=a$ 是垂直渐近线。</p>
+<p><em>证明</em>：当 $x\to a$ 时，$\dfrac{q(x)}{p(x)}\to\dfrac{0}{p(a)}=0$，因此其倒数的绝对值 $|f(x)|\to\infty$。又因多项式 $q$ 只有有限个零点，在 $a$ 的每一侧充分近处，$f(x)$ 的符号保持不变，故单侧极限为 $+\infty$ 或 $-\infty$。$\blacksquare$</p>
+<p>注意：若 $p(a)=q(a)=0$，定理不适用，必须先约分或另行求极限。</p>
+<p><strong>例题</strong>　求 $f(x)=\dfrac{x^2-1}{x^2-3x+2}$ 的垂直渐近线。</p>
+<p><strong>解</strong>：因式分解得</p>
+$$f(x)=\frac{(x-1)(x+1)}{(x-1)(x-2)}=\frac{x+1}{x-2}\qquad(x\neq 1)$$
+<li>在 $x=1$ 处：$\lim\limits_{x\to 1}f(x)=-2$，极限有限，所以这里只是一个<strong>可去间断点</strong>（图像上的“洞”），不是渐近线。</li>
+<li>在 $x=2$ 处：分子趋于 $3$，分母趋于 $0$。因此 $\lim\limits_{x\to 2^-}f(x)=-\infty$，$\lim\limits_{x\to 2^+}f(x)=+\infty$。</li>
+<p>所以唯一的垂直渐近线是 $x=2$。</p>
+<p><strong>解题应用</strong>　已知 $g(x)=\dfrac{x-k}{x^2-4x+3}$ 恰有一条垂直渐近线，求常数 $k$。</p>
+<p><strong>分析</strong>：分母为 $(x-1)(x-3)$，候选直线是 $x=1$ 和 $x=3$。要恰好保留一条，分子必须消去其中一个因式。</p>
+<li>$k=1$ 时，$g(x)=\dfrac{1}{x-3}\ (x\neq1)$，只有渐近线 $x=3$。</li>
+<li>$k=3$ 时，$g(x)=\dfrac{1}{x-1}\ (x\neq3)$，只有渐近线 $x=1$。</li>
+<p>故 $k=1$ 或 $k=3$。</p>
+<p><strong>解题策略</strong>　先找可疑点（分母为零处、对数的真数趋于 $0^+$ 处等），再逐一计算单侧极限。例如，$\ln x$ 只能从右侧趋近 $0$，且 $\lim\limits_{x\to0^+}\ln x=-\infty$，所以 $x=0$ 是它的垂直渐近线。反之，$\dfrac{\sin x}{x}$ 虽然在 $x=0$ 处无定义，但极限为 $1$，因此没有垂直渐近线。<strong>“无定义”不等于“有渐近线”，决定性依据是极限。</strong></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

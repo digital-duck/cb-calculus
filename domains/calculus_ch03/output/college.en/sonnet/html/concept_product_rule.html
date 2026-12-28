@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="product-rule">Product Rule</h2>
+<p><strong>Definition.</strong> The <strong>product rule</strong> tells you how to differentiate two functions that are multiplied together. If $f$ and $g$ are differentiable at $x$, then</p>
+$$\frac{d}{dx}\big[f(x)\,g(x)\big] = f'(x)\,g(x) + f(x)\,g'(x).$$
+<p>In words: differentiate one factor at a time, keep the other unchanged, and add the results. The derivative of a product is <strong>not</strong> the product of the derivatives. For $x \cdot x = x^2$, the correct derivative is $2x$, but multiplying the derivatives gives $1$.</p>
+<p><strong>Why it works.</strong> Start from the limit definition, then add and subtract $f(x+h)\,g(x)$ in the numerator:</p>
+$$
+\begin{aligned}
+(fg)'(x) &= \lim_{h\to 0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h} \\
+&= \lim_{h\to 0}\left[f(x+h)\,\frac{g(x+h)-g(x)}{h} + g(x)\,\frac{f(x+h)-f(x)}{h}\right] \\
+&= f(x)\,g'(x) + g(x)\,f'(x).
+\end{aligned}
+$$
+<p>The last step uses the fact that a differentiable function is continuous, so $f(x+h)\to f(x)$. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Differentiate $y = x^2\sin x$ and find the slope at $x=\pi$.</p>
+<p>Let $f(x)=x^2$ and $g(x)=\sin x$, so $f'(x)=2x$ and $g'(x)=\cos x$. Then</p>
+$$y' = 2x\sin x + x^2\cos x.$$
+<p>At $x=\pi$: $y'(\pi) = 2\pi(0) + \pi^2(-1) = -\pi^2$.</p>
+<p><strong>Problem-solving application.</strong> A shop's price after $t$ weeks is $p(t)=20+0.5t$ dollars, and weekly sales are $q(t)=1000-10t$ units. When does weekly revenue $R=pq$ stop growing?</p>
+<p>Apply the product rule:</p>
+$$R'(t) = \underbrace{(0.5)(1000-10t)}_{\text{gain from higher price}} + \underbrace{(20+0.5t)(-10)}_{\text{loss from fewer sales}} = 300-10t.$$
+<p>Setting $R'(t)=0$ gives $t=30$. Since $R'$ changes from positive to negative there, this is a maximum. The price is then \$35, sales are 700 units, and revenue is \$24,500 per week.</p>
+<p>Notice that each term has a meaning: one measures the effect of the changing price, the other the effect of changing demand.</p>
+<p><strong>Try it.</strong> For three factors, apply the rule twice to show that $(uvw)' = u'vw + uv'w + uvw'$. Then use this to differentiate $x\,e^x\cos x$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

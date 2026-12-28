@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Independent Dependent Variable | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="independent-dependent-variable">Independent Dependent Variable</h2>
+<p>In a relationship written $y = f(x)$, the <strong>independent variable</strong> $x$ is the input, which you may choose freely from the function's <strong>domain</strong>. The <strong>dependent variable</strong> $y$ is the output, fixed once $x$ is chosen. The defining requirement of a function is that each input gives <em>exactly one</em> output:</p>
+$$x_1 = x_2 \implies f(x_1) = f(x_2)$$
+<p>The reverse need not hold. For $f(x) = x^2$, the inputs $3$ and $-3$ both give $9$. On a graph, the independent variable conventionally goes on the horizontal axis and the dependent variable on the vertical axis.</p>
+<p>The letters carry no special meaning. In $h = g(t)$, time $t$ is independent and height $h$ is dependent.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A taxi charges a \$3 base fee plus \$2 per kilometer. Let $d$ be the distance and $C$ the cost:</p>
+$$C(d) = 3 + 2d, \qquad d \ge 0$$
+<p>Here $d$ is independent and $C$ is dependent. A 7 km ride costs $C(7) = 3 + 2(7) = 17$ dollars.</p>
+<p>Now suppose you have \$25 and want to know how far you can go. Solving $C = 3 + 2d$ for $d$ gives</p>
+$$d(C) = \frac{C - 3}{2}, \qquad C \ge 3$$
+<p>The roles have swapped: cost is now the input. Thus $d(25) = 11$ km. Which variable is independent depends on the question being asked. This swap works here because each cost corresponds to only one distance, so the function has an inverse. It also shows that "dependent" does not by itself mean "caused by."</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> You have 40 m of fencing for a rectangular garden. What dimensions give the largest area?</p>
+<p><strong>Step 1: Choose the independent variable.</strong> Let $x$ be the width in meters.</p>
+<p><strong>Step 2: Express other quantities in terms of it.</strong> Since $2x + 2L = 40$, the length is $L = 20 - x$.</p>
+<p><strong>Step 3: Write the dependent variable as a function.</strong></p>
+$$A(x) = x(20 - x) = 20x - x^2$$
+<p><strong>Step 4: State the domain.</strong> Both sides must be positive, so $0 < x < 20$.</p>
+<p><strong>Step 5: Solve.</strong> Completing the square gives</p>
+$$A(x) = 100 - (x - 10)^2$$
+<p>Because $(x-10)^2 \ge 0$, the area is at most $100$, with equality only when $x = 10$. The best garden is a $10 \text{ m} \times 10 \text{ m}$ square with area $100 \text{ m}^2$.</p>
+<p><strong>Strategy:</strong> Before calculating, ask "What can I choose?" and "What is determined by that choice?" Then write the second in terms of the first.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

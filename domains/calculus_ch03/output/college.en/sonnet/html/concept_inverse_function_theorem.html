@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Function Theorem | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-function-theorem">Inverse Function Theorem</h2>
+<p>The <strong>Inverse Function Theorem</strong> gives the derivative of $f^{-1}$ without requiring a formula for $f^{-1}$.</p>
+<p><strong>Theorem.</strong> Let $f$ be continuous and one-to-one on an open interval containing $a$, with $f(a)=b$. If $f$ is differentiable at $a$ and $f'(a)\neq 0$, then $f^{-1}$ is differentiable at $b$, and</p>
+$$\left(f^{-1}\right)'(b)=\frac{1}{f'(a)}=\frac{1}{f'\!\left(f^{-1}(b)\right)}.$$
+<p><strong>Proof.</strong> Set $x=f^{-1}(y)$. The inverse of a continuous, one-to-one function on an interval is continuous, so $x\to a$ as $y\to b$. Also, $x\neq a$ when $y\neq b$. Therefore</p>
+$$\left(f^{-1}\right)'(b)=\lim_{y\to b}\frac{f^{-1}(y)-f^{-1}(b)}{y-b}=\lim_{x\to a}\frac{x-a}{f(x)-f(a)}=\frac{1}{f'(a)}.\qquad\blacksquare$$
+<p>Geometrically, reflecting a graph across the line $y=x$ swaps rise and run, so a tangent slope $m$ becomes $1/m$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $f(x)=x^3+2x+1$. Find $(f^{-1})'(4)$.</p>
+<li><strong>Check invertibility.</strong> $f'(x)=3x^2+2>0$, so $f$ is strictly increasing and therefore one-to-one.</li>
+<li><strong>Find the matching input.</strong> Solve $f(a)=4$. By inspection, $a=1$.</li>
+<li><strong>Take the reciprocal.</strong> $f'(1)=5$, so $(f^{-1})'(4)=\dfrac{1}{5}$.</li>
+<p>Notice that we evaluate $f'$ at $1$, <strong>not</strong> at $4$. This is the most common error.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Deriving a new derivative.</strong> Let $y=\arctan x$, so $x=\tan y$ with $-\pi/2<y<\pi/2$. Applying the theorem to $f=\tan$ gives</p>
+$$\frac{dy}{dx}=\frac{1}{\sec^2 y}=\frac{1}{1+\tan^2 y}=\frac{1}{1+x^2}.$$
+<p><strong>Building a tangent line.</strong> For the cubic above, the tangent to $y=f^{-1}(x)$ at $(4,1)$ is</p>
+$$y=1+\tfrac{1}{5}(x-4).$$
+<p>This lets us estimate $f^{-1}(4.1)\approx 1.02$, which approximates the solution of $x^3+2x+1=4.1$ without solving the cubic.</p>
+<p><strong>When the hypothesis fails.</strong> The function $f(x)=x^3$ is invertible, but $f'(0)=0$. Its inverse $\sqrt[3]{x}$ has a vertical tangent at $0$ and is not differentiable there. Invertibility alone is not enough; always check that $f'(a)\neq 0$.</p>
+<p><strong>Strategy:</strong> given $b$, first solve $f(a)=b$, then compute $f'(a)$, verify that it is nonzero, and take its reciprocal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass From Density | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-from-density">Mass From Density</h2>
+<p><strong>Definition.</strong> Density tells you how much mass is packed into each unit of length or area. If it is constant, you simply multiply density by size. If it varies, you cut the object into thin pieces, treat the density as nearly constant on each piece, add the masses, and take the limit. That limit is a definite integral.</p>
+<p>For a thin rod on $[a,b]$ with continuous <strong>linear density</strong> $\lambda(x)$ (mass per unit length),</p>
+$$m=\lim_{n\to\infty}\sum_{i=1}^{n}\lambda(x_i^*)\,\Delta x=\int_a^b \lambda(x)\,dx.$$
+<p>For a flat disk of radius $R$ with continuous <strong>radial density</strong> $\sigma(r)$ (mass per unit area, depending only on distance from the center), slice the disk into thin concentric rings. A ring of radius $r$ and width $dr$ unrolls into a strip of approximate area $2\pi r\,dr$, so</p>
+$$m=\int_0^R 2\pi r\,\sigma(r)\,dr.$$
+<p>The factor $2\pi r$ matters: outer rings contain more area than inner ones, so they carry more weight in the total.</p>
+<p><strong>Worked example.</strong> A disk of radius $2$ m has density $\sigma(r)=5-r$ kg/m². Its mass is</p>
+$$m=\int_0^2 2\pi r(5-r)\,dr=2\pi\left[\frac{5r^2}{2}-\frac{r^3}{3}\right]_0^2=2\pi\left(10-\frac{8}{3}\right)=\frac{44\pi}{3}\approx 46.1\text{ kg}.$$
+<p>As a check, the density ranges from $3$ to $5$ kg/m² and the area is $4\pi$ m², so the mass must lie between $12\pi$ and $20\pi$ kg. It does.</p>
+<p><strong>Problem-solving application.</strong> A $2$ m rod has density $\lambda(x)=3+2x$ kg/m, where $x$ is measured from the left end. Where should you cut it to get two pieces of equal mass?</p>
+<p><em>Step 1: Find the total mass.</em></p>
+$$m=\int_0^2 (3+2x)\,dx=\left[3x+x^2\right]_0^2=10\text{ kg}.$$
+<p><em>Step 2: Set up an integral with an unknown limit.</em> The left piece, ending at $x=c$, must have mass $5$ kg:</p>
+$$\int_0^c (3+2x)\,dx = c^2+3c=5.$$
+<p><em>Step 3: Solve and interpret.</em> The quadratic formula gives</p>
+$$c=\frac{-3+\sqrt{29}}{2}\approx 1.19\text{ m}.$$
+<p>We reject the negative root because it lies off the rod. The cut is to the right of the midpoint, which makes sense: the left side is lighter, so it needs more length to reach half the mass.</p>
+<p><strong>Strategy.</strong> Choose slices on which the density is nearly constant, write the mass of one slice (density × length or area), and integrate over the object's full extent. Check that your units reduce to mass.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

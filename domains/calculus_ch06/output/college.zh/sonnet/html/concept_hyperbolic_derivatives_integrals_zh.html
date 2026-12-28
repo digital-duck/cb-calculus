@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperbolic Derivatives Integrals | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hyperbolic-derivatives-integrals">Hyperbolic Derivatives Integrals</h2>
+<p><strong>双曲函数的导数与积分</strong>法则可以直接由指数定义推出：</p>
+$$\sinh x=\frac{e^x-e^{-x}}{2},\qquad \cosh x=\frac{e^x+e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x}$$
+<p><strong>定理</strong>　对任意实数 $x$：</p>
+$$(\sinh x)'=\cosh x,\quad (\cosh x)'=\sinh x,\quad (\tanh x)'=\operatorname{sech}^2 x$$
+<p><strong>证明</strong>　由 $(e^{-x})'=-e^{-x}$ 得</p>
+$$(\sinh x)'=\frac{e^x+e^{-x}}{2}=\cosh x,\qquad(\cosh x)'=\frac{e^x-e^{-x}}{2}=\sinh x$$
+<p>再用商法则以及恒等式 $\cosh^2x-\sinh^2x=1$：</p>
+$$(\tanh x)'=\frac{\cosh^2x-\sinh^2x}{\cosh^2x}=\operatorname{sech}^2x\qquad\blacksquare$$
+<p>反向读这些公式，即得积分法则：</p>
+$$\int\sinh x\,dx=\cosh x+C,\quad\int\cosh x\,dx=\sinh x+C,\quad\int\operatorname{sech}^2x\,dx=\tanh x+C$$
+<p>注意与三角函数的区别：$(\cos x)'=-\sin x$，而 $(\cosh x)'=\sinh x$ <strong>没有负号</strong>。</p>
+<h3 id="例题">例题</h3>
+<p><strong>(1)</strong> 求 $y=\ln(\cosh 3x)$ 的导数。由链式法则：</p>
+$$y'=\frac{1}{\cosh 3x}\cdot\sinh 3x\cdot 3=3\tanh 3x$$
+<p><strong>(2)</strong> 求 $\displaystyle\int\sinh^2x\,dx$。先降幂，由指数定义可验证 $\sinh^2x=\dfrac{\cosh 2x-1}{2}$，因此</p>
+$$\int\sinh^2x\,dx=\frac{\sinh 2x}{4}-\frac{x}{2}+C$$
+<h3 id="解题应用-悬链线的长度">解题应用：悬链线的长度</h3>
+<p>两端固定、自然下垂的均匀缆索呈<strong>悬链线</strong>形状 $y=a\cosh(x/a)$。设 $a=10$ 米，两个悬挂点位于 $x=\pm10$ 米，需要多长的缆索？</p>
+<p><strong>第一步</strong>：求导，$y'=\sinh(x/10)$。</p>
+<p><strong>第二步</strong>：代入弧长公式，并利用 $1+\sinh^2u=\cosh^2u$ 消去根号（$\cosh u>0$）：</p>
+$$L=\int_{-10}^{10}\sqrt{1+\sinh^2(x/10)}\,dx=\int_{-10}^{10}\cosh(x/10)\,dx$$
+<p><strong>第三步</strong>：积分，注意换元产生的因子 $10$：</p>
+$$L=\Big[10\sinh(x/10)\Big]_{-10}^{10}=20\sinh 1\approx 23.50\text{ 米}$$
+<p><strong>检验</strong>：跨度为 $20$ 米，中点垂度为 $10(\cosh1-1)\approx5.43$ 米，缆索长度大于跨度，结果合理。</p>
+<p><strong>解题策略</strong>：遇到 $\sqrt{1+u^2}$ 时，可尝试令 $u=\sinh t$；遇到 $\sinh^2$ 或 $\cosh^2$ 时，先降幂再积分。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

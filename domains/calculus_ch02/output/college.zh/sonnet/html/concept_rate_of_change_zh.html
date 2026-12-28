@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Of Change | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rate-of-change">Rate Of Change</h2>
+<p><strong>定义。</strong> 变化率（rate of change）衡量输出相对于输入变化得有多快。对函数 $y=f(x)$，它在区间 $[x_1,x_2]$（$x_1\neq x_2$）上的<strong>平均变化率</strong>为</p>
+$$\frac{\Delta y}{\Delta x}=\frac{f(x_2)-f(x_1)}{x_2-x_1}$$
+<p>其单位是“输出单位／输入单位”，例如米／秒、元／件。几何上，它是连接图像上两点的直线的斜率。</p>
+<p><strong>定理。</strong> 线性函数 $f(x)=mx+b$ 在任意区间上的变化率都等于 $m$。</p>
+<p><strong>证明：</strong></p>
+$$\frac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=\frac{m(x_2-x_1)}{x_2-x_1}=m$$
+<p>结果与所选的两点无关。$m>0$ 表示函数递增，$m<0$ 表示递减，$m=0$ 表示保持不变。</p>
+<p><strong>例题。</strong> 已知线性函数的图像经过 $(2,7)$ 和 $(5,16)$，求其表达式。</p>
+<p>先求变化率：$m=\dfrac{16-7}{5-2}=3$。再代入点 $(2,7)$：$7=3\cdot 2+b$，得 $b=1$。因此 $f(x)=3x+1$，即 $x$ 每增加 $1$，$f(x)$ 增加 $3$。</p>
+<p><strong>解题应用。</strong> 水箱匀速排水。第 $4$ 分钟时剩水 $260$ 升，第 $10$ 分钟时剩 $170$ 升。水箱何时排空？</p>
+<li><strong>求变化率：</strong> $m=\dfrac{170-260}{10-4}=-15$ 升／分钟。负号表示水量在减少。</li>
+<li><strong>建立模型：</strong> $V(t)-260=-15(t-4)$，即 $V(t)=320-15t$。其中 $320$ 是初始水量（升）。</li>
+<li><strong>求解：</strong> 令 $V(t)=0$，得 $t=\dfrac{64}{3}\approx 21.3$ 分钟。</li>
+<p><strong>注意非线性情形。</strong> 对 $g(x)=x^2$，在 $[1,3]$ 上的平均变化率为 $\dfrac{9-1}{2}=4$，在 $[3,5]$ 上却为 $\dfrac{25-9}{2}=8$。变化率不恒定，说明 $g$ 不是线性函数。当区间长度趋近于零时，平均变化率的极限（若存在）称为<strong>瞬时变化率</strong>，这正是微积分中导数的概念。</p>
+<p><strong>练习。</strong> 某表格给出数据点 $(1,5)$、$(3,11)$、$(7,23)$。它们能否来自同一个线性函数？（提示：比较相邻两点间的变化率。两段均为 $3$，所以可以，函数为 $y=3x+2$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

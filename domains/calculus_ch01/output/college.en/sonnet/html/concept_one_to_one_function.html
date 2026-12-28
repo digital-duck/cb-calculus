@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One To One Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="one-to-one-function">One To One Function</h2>
+<p><strong>Definition.</strong> A function $f: A \to B$ is <strong>one-to-one</strong> (or <strong>injective</strong>) if different inputs always give different outputs:</p>
+$$x_1 \neq x_2 \implies f(x_1) \neq f(x_2) \quad \text{for all } x_1, x_2 \in A.$$
+<p>In proofs, we usually use the equivalent contrapositive:</p>
+$$f(x_1) = f(x_2) \implies x_1 = x_2.$$
+<p>Graphically, a real-valued function of a real variable is one-to-one exactly when no horizontal line meets its graph more than once (the <strong>horizontal line test</strong>). Injectivity matters because it lets you work backward: each output in the range identifies exactly one input, so an inverse $f^{-1}$ exists on the range.</p>
+<p><strong>Worked example.</strong> Is $f(x) = \dfrac{2x+1}{x-3}$, with $x \neq 3$, one-to-one?</p>
+<p>Assume $f(a) = f(b)$ and try to force $a = b$:</p>
+$$\frac{2a+1}{a-3} = \frac{2b+1}{b-3}$$
+$$(2a+1)(b-3) = (2b+1)(a-3)$$
+$$2ab - 6a + b - 3 = 2ab - 6b + a - 3$$
+$$7b = 7a \implies a = b.$$
+<p>So $f$ is one-to-one.</p>
+<p>By contrast, to show a function is <em>not</em> one-to-one, one counterexample is enough. For $g(x) = x^2$ on $\mathbb{R}$, $g(2) = g(-2) = 4$.</p>
+<p><strong>A useful theorem.</strong> If $f$ is strictly increasing or strictly decreasing on an interval, then it is one-to-one there.</p>
+<p><em>Proof.</em> Take $x_1 \neq x_2$ and label them so that $x_1 < x_2$. Then either $f(x_1) < f(x_2)$ or $f(x_1) > f(x_2)$. In both cases the outputs differ. $\blacksquare$</p>
+<p><strong>Problem-solving application.</strong> Let $h(x) = x^2 - 6x + 11$. Restrict its domain to make it invertible, then find the inverse.</p>
+<li><strong>Expose the structure.</strong> Completing the square gives $h(x) = (x-3)^2 + 2$. The vertex is at $x = 3$, and symmetry causes repeated outputs: $h(2) = h(4) = 3$.</li>
+<li><strong>Restrict the domain.</strong> On $[3, \infty)$, $h$ is strictly increasing, so it is one-to-one. Its range is $[2, \infty)$.</li>
+<li><strong>Solve for the input.</strong> Set $y = (x-3)^2 + 2$. Since $x \ge 3$, take the nonnegative root: $x = 3 + \sqrt{y-2}$.</li>
+<li><strong>State the inverse.</strong> $h^{-1}(y) = 3 + \sqrt{y-2}$ for $y \ge 2$.</li>
+<li><strong>Check.</strong> $h(5) = 6$ and $h^{-1}(6) = 3 + 2 = 5$.</li>
+<p><strong>Your turn.</strong> What is the largest interval containing $x = 0$ on which $h$ is one-to-one, and what is the inverse there? (Answer: $(-\infty, 3]$, with $h^{-1}(y) = 3 - \sqrt{y-2}$ for $y \ge 2$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

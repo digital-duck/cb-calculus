@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Of Logarithmic Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-of-logarithmic-function">Derivative Of Logarithmic Function</h2>
+<h3 id="定义与推导">定义与推导</h3>
+<p><strong>定理</strong>：对任意 $x>0$，</p>
+$$\frac{d}{dx}\ln x=\frac{1}{x}$$
+<p><strong>证明</strong>：设 $y=\ln x$，由反函数关系得 $e^y=x$。指数函数可导且导数 $e^y$ 恒不为零，故由反函数定理知 $\ln x$ 可导。两边对 $x$ 求导（隐函数求导）：</p>
+$$e^y\frac{dy}{dx}=1\quad\Longrightarrow\quad\frac{dy}{dx}=\frac{1}{e^y}=\frac{1}{x}\qquad\blacksquare$$
+<p><strong>推广到其他底数</strong>：设 $a>0$ 且 $a\neq1$。由换底公式 $\log_a x=\dfrac{\ln x}{\ln a}$，而 $\ln a$ 是常数，所以</p>
+$$\frac{d}{dx}\log_a x=\frac{1}{x\ln a}$$
+<p><strong>结合链式法则</strong>：若 $u(x)$ 可导且 $u\neq0$，则</p>
+$$\frac{d}{dx}\ln|u|=\frac{u'}{u}$$
+<p>绝对值使公式在 $u<0$ 时同样成立。</p>
+<h3 id="例题">例题</h3>
+<p>求 $f(x)=\ln\dfrac{(x^2+1)^3}{\sqrt{x}}$（$x>0$）的导数。</p>
+<p><strong>技巧</strong>：先用对数性质化简，再求导。</p>
+$$f(x)=3\ln(x^2+1)-\frac12\ln x$$
+$$f'(x)=3\cdot\frac{2x}{x^2+1}-\frac{1}{2x}=\frac{6x}{x^2+1}-\frac{1}{2x}$$
+<p>这样就避免了繁琐的商法则。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（对数求导法）</strong>：求 $y=x^x$（$x>0$）的导数。</p>
+<p>底数和指数都含变量，幂法则与指数法则均不适用。两边取自然对数：</p>
+$$\ln y=x\ln x$$
+<p>两边求导：</p>
+$$\frac{y'}{y}=\ln x+1\quad\Longrightarrow\quad y'=x^x(\ln x+1)$$
+<p><strong>问题二（最值）</strong>：求 $g(x)=\dfrac{\ln x}{x}$（$x>0$）的最大值。</p>
+<p>由商法则：</p>
+$$g'(x)=\frac{\frac1x\cdot x-\ln x}{x^2}=\frac{1-\ln x}{x^2}$$
+<p>令 $g'(x)=0$，得 $x=e$。当 $0<x<e$ 时 $g'>0$，当 $x>e$ 时 $g'<0$，故最大值为 $g(e)=\dfrac1e$。</p>
+<p><strong>延伸结论</strong>：因为 $g(e)>g(\pi)$，即 $\dfrac{1}{e}>\dfrac{\ln\pi}{\pi}$，整理得 $\pi>e\ln\pi$，所以 $e^\pi>\pi^e$。无需计算器即可比较两数大小。</p>
+<p><strong>易错提醒</strong>：$\dfrac{d}{dx}\ln(5x)=\dfrac1x$，而不是 $\dfrac{1}{5x}$，不要漏掉内层导数 $5$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

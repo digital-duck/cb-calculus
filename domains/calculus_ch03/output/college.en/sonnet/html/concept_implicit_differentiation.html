@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implicit Differentiation | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="implicit-differentiation">Implicit Differentiation</h2>
+<p><strong>Definition.</strong> An equation such as $x^2 + y^2 = 25$ relates $x$ and $y$ without solving for $y$. It defines $y$ <em>implicitly</em> as one or more functions of $x$ near suitable points. <strong>Implicit differentiation</strong> finds $\dfrac{dy}{dx}$ without first isolating $y$:</p>
+<li>Differentiate both sides with respect to $x$.</li>
+<li>Treat $y$ as $y(x)$, so the chain rule applies: $\dfrac{d}{dx}\,y^n = n y^{n-1}\dfrac{dy}{dx}$.</li>
+<li>Solve algebraically for $\dfrac{dy}{dx}$.</li>
+<p><strong>When is this valid?</strong> The <strong>Implicit Function Theorem</strong> says that if $F(x,y)=0$, $F$ has continuous partial derivatives, and $F_y \neq 0$ at a point on the curve, then near that point $y$ is a differentiable function of $x$ with</p>
+$$\frac{dy}{dx} = -\frac{F_x}{F_y}.$$
+<p>This follows from the chain rule: differentiating $F(x, y(x)) = 0$ gives $F_x + F_y\,\dfrac{dy}{dx} = 0$.</p>
+<p><strong>Worked example.</strong> For the circle $x^2+y^2=25$:</p>
+$$2x + 2y\frac{dy}{dx} = 0 \quad\Longrightarrow\quad \frac{dy}{dx} = -\frac{x}{y}, \qquad y\neq 0.$$
+<p>At $(3,4)$ the slope is $-\tfrac34$. At $(3,-4)$ it is $+\tfrac34$. One formula covers both the upper and lower semicircles.</p>
+<p><strong>Problem-solving application.</strong> The <em>folium of Descartes</em>, $x^3+y^3=6xy$, is difficult to solve for $y$. Find (a) the tangent line at $(3,3)$ and (b) where the tangent is horizontal.</p>
+<p>Differentiate, using the product rule on the right:</p>
+$$3x^2 + 3y^2y' = 6y + 6xy' \quad\Longrightarrow\quad y' = \frac{2y - x^2}{y^2 - 2x}.$$
+<p><strong>(a)</strong> At $(3,3)$, $y' = \dfrac{6-9}{9-6} = -1$. The tangent line is $y - 3 = -(x-3)$, or $y = 6 - x$.</p>
+<p><strong>(b)</strong> A horizontal tangent requires a zero numerator and a nonzero denominator. Set $y = x^2/2$ and substitute into the <em>original</em> equation:</p>
+$$x^3 + \frac{x^6}{8} = 3x^3 \quad\Longrightarrow\quad x^3(x^3 - 16) = 0.$$
+<p>The root $x = 2^{4/3}$ gives the point $(2^{4/3},\, 2^{5/3})$, where the denominator is nonzero, so the tangent there is horizontal.</p>
+<p>The root $x=0$ gives $(0,0)$, where $y' = 0/0$ is undefined. The curve crosses itself there, so no single function $y(x)$ describes it nearby, and the formula cannot decide the slope.</p>
+<p><strong>Strategy check.</strong> Attach $y'$ to every derivative of a $y$-term, and use the original equation to confirm that your points actually lie on the curve.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

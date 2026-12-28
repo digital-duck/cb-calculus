@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quadratic-function">Quadratic Function</h2>
+<p><strong>Definition.</strong> A <em>quadratic function</em> is a polynomial function of degree 2:</p>
+$$f(x) = ax^2 + bx + c, \qquad a,b,c\in\mathbb{R},\ a\neq 0.$$
+<p>Its graph is a <strong>parabola</strong>, opening upward if $a>0$ and downward if $a<0$. Completing the square gives <strong>vertex form</strong>:</p>
+$$f(x) = a(x-h)^2 + k, \qquad h=-\frac{b}{2a},\quad k=f(h).$$
+<p>Since $(x-h)^2 \ge 0$, the vertex $(h,k)$ is the minimum when $a>0$ and the maximum when $a<0$. The line $x=h$ is the axis of symmetry.</p>
+<p>Setting $f(x)=0$ in vertex form and solving for $x$ yields the <strong>quadratic formula</strong>:</p>
+$$x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}.$$
+<p>The <strong>discriminant</strong> $\Delta = b^2-4ac$ counts the real zeros: two if $\Delta>0$, one (repeated) if $\Delta=0$, and none if $\Delta<0$.</p>
+<p><strong>Worked example.</strong> Analyze $f(x) = 2x^2 - 8x + 6$.</p>
+<li><em>Vertex:</em> $h = -\frac{-8}{4} = 2$ and $k = f(2) = -2$, so $f(x) = 2(x-2)^2 - 2$.</li>
+<li><em>Zeros:</em> $\Delta = 64 - 48 = 16$, so $x = \frac{8\pm 4}{4}$, giving $x=1$ and $x=3$.</li>
+<li><em>Shape:</em> $a=2>0$, so the minimum value is $-2$. The $y$-intercept is $(0,6)$.</li>
+<p>As a check, the zeros are symmetric about $x=2$.</p>
+<p><strong>Problem-solving application.</strong> A ball is thrown upward from a 20 m platform at 15 m/s. Ignoring air resistance and taking $g \approx 10\ \text{m/s}^2$, its height in meters after $t$ seconds is</p>
+$$y(t) = -5t^2 + 15t + 20.$$
+<p><em>How high does it go?</em> Because $a=-5<0$, the vertex is a maximum:</p>
+$$t = -\frac{15}{2(-5)} = 1.5\ \text{s}, \qquad y(1.5) = 31.25\ \text{m}.$$
+<p><em>When does it land?</em> Solve $y(t)=0$. Dividing by $-5$ gives $t^2 - 3t - 4 = 0$, or $(t-4)(t+1)=0$. The root $t=-1$ precedes the throw, so the ball lands at $t = 4$ s.</p>
+<p><strong>Strategy.</strong> Match the question to the feature:</p>
+<p>| Question asks for | Compute | |---|---| | Maximum or minimum | Vertex | | When the quantity equals a value $d$ | Roots of $f(x)-d=0$ | | Whether value $d$ is ever reached | Discriminant of $f(x)-d$ |</p>
+<p>For instance, can the ball reach 35 m? The equation $-5t^2+15t-15=0$ has $\Delta = 225-300<0$, so it cannot. Finally, always check that your answers make sense within the problem's domain, here $0\le t\le 4$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exponential Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exponential-function">Exponential Function</h2>
+<p><strong>Definition.</strong> An exponential function has the form $f(x) = b^x$, where the base $b$ is a constant with $b>0$ and $b \neq 1$, and the variable is in the exponent. Its domain is all real numbers and its range is $(0,\infty)$. Since $b^0 = 1$, every such graph passes through $(0,1)$. It increases if $b>1$ (growth) and decreases if $0<b<1$ (decay). The line $y=0$ is a horizontal asymptote.</p>
+<p>The defining behavior follows from the exponent law $b^{x+y}=b^x b^y$:</p>
+$$f(x+h) = b^h \cdot f(x).$$
+<p>Equal steps in $x$ <strong>multiply</strong> the output by the same factor. A linear function, by contrast, <em>adds</em> the same amount. In applications we usually write $A(t) = A_0 b^t$, where $A_0$ is the initial value.</p>
+<pre class="mermaid">flowchart LR
+    A["x = 0: f = 1"] -->|"× 2"| B["x = 1: f = 2"]
+    B -->|"× 2"| C["x = 2: f = 4"]
+    C -->|"× 2"| D["x = 3: f = 8"]</pre>
+<p><em>Caption: For $f(x)=2^x$, each unit step in $x$ doubles the output.</em></p>
+<p><strong>Worked example.</strong> A bacterial culture starts with 500 cells and triples every 4 hours. How many cells are there after 10 hours?</p>
+<p>One tripling takes 4 hours, so the number of triplings in $t$ hours is $t/4$:</p>
+$$N(t) = 500\cdot 3^{t/4}.$$
+<p>Then $N(10) = 500\cdot 3^{2.5} = 500 \cdot 9\sqrt{3} \approx 7{,}794$ cells.</p>
+<p><strong>Problem-solving application.</strong> A drug has a half-life of 6 hours, and a patient receives 200 mg. When will less than 25 mg remain?</p>
+<li><strong>Model:</strong> $A(t) = 200\left(\tfrac12\right)^{t/6}$.</li>
+<li><strong>Set up:</strong> $200\left(\tfrac12\right)^{t/6} < 25$, so $\left(\tfrac12\right)^{t/6} < \tfrac18 = \left(\tfrac12\right)^3$.</li>
+<li><strong>Solve:</strong> Because the base is less than 1, the function is decreasing, so comparing exponents <em>reverses</em> the inequality: $t/6 > 3$, giving $t > 18$ hours.</li>
+<p>When the two sides cannot be written with a common base, take logarithms. For a 30 mg threshold:</p>
+$$\frac{t}{6}\ln\tfrac12 < \ln 0.15 \;\Rightarrow\; t > 6\cdot\frac{\ln 0.15}{\ln 0.5}\approx 16.4 \text{ hours}.$$
+<p>Dividing by $\ln\frac12$, a negative number, again flips the inequality.</p>
+<p><strong>Strategy.</strong> Identify the initial value, the growth or decay factor, and the time needed to apply that factor once. Then write $A(t)=A_0 b^{t/T}$ and solve for the unknown.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

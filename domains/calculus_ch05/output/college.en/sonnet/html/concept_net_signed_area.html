@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Signed Area | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="net-signed-area">Net Signed Area</h2>
+<p><strong>Definition.</strong> Let $f$ be integrable on $[a,b]$. The definite integral measures the <strong>net signed area</strong> between the graph of $y=f(x)$ and the $x$-axis:</p>
+$$\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x = A_{\text{above}}-A_{\text{below}},\qquad \Delta x=\frac{b-a}{n}$$
+<p>Here $x_i^<em>$ is any sample point in the $i$th subinterval. The sign comes from the Riemann sum itself: each term $f(x_i^</em>)\,\Delta x$ is positive where the graph lies above the axis and negative where it lies below.</p>
+<p>The <strong>total area</strong> counts every region as positive:</p>
+$$A_{\text{total}}=\int_a^b |f(x)|\,dx = A_{\text{above}}+A_{\text{below}}$$
+<p><strong>Worked example.</strong> Find the net signed area and total area for $f(x)=x^2-2x$ on $[0,3]$.</p>
+<p>Since $f(x)=x(x-2)$, the graph is below the axis on $(0,2)$ and above it on $(2,3)$. Using the antiderivative $F(x)=\frac{x^3}{3}-x^2$:</p>
+$$\int_0^2 f(x)\,dx=F(2)-F(0)=-\frac{4}{3},\qquad \int_2^3 f(x)\,dx=F(3)-F(2)=\frac{4}{3}$$
+<p>The net signed area is $-\frac43+\frac43=0$, while the total area is $\frac43+\frac43=\frac83$. A zero integral does not mean there is no area. It means the regions above and below the axis cancel.</p>
+<p><strong>Problem-solving application.</strong> A particle moves along a line with velocity $v(t)=t^2-4t+3$ m/s for $0\le t\le 4$. Find its displacement and the distance it travels.</p>
+<p><em>Strategy:</em> Displacement is net signed area, $\int v\,dt$. Distance is total area, $\int |v|\,dt$.</p>
+<li><strong>Locate sign changes.</strong> $v(t)=(t-1)(t-3)$, so $v<0$ only on $(1,3)$.</li>
+<li><strong>Integrate over each piece</strong> using $V(t)=\frac{t^3}{3}-2t^2+3t$. The values are $V(0)=0$, $V(1)=\frac43$, $V(3)=0$, and $V(4)=\frac43$. The three signed areas are therefore $+\frac43$, $-\frac43$, and $+\frac43$.</li>
+<li><strong>Combine.</strong></li>
+$$\text{Displacement}=\frac43-\frac43+\frac43=\frac43\text{ m}$$
+$$\text{Distance}=\frac43+\frac43+\frac43=4\text{ m}$$
+<p>The particle moves forward, backtracks to its starting point, then moves forward again.</p>
+<p><strong>Common pitfall.</strong> In general, $\int_a^b |f(x)|\,dx \ne \left|\int_a^b f(x)\,dx\right|$. To find total area, split the interval at the zeros or discontinuities where $f$ changes sign, <em>then</em> take absolute values of the individual pieces.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

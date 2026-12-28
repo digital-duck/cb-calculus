@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partition | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="partition">Partition</h2>
+<p><strong>Definition.</strong> A <strong>partition</strong> of a closed interval $[a,b]$ is a finite set of points $P=\{x_0,x_1,\dots,x_n\}$ satisfying</p>
+$$a=x_0<x_1<x_2<\cdots<x_n=b.$$
+<p>These points cut $[a,b]$ into $n$ subintervals $[x_{i-1},x_i]$ with widths $\Delta x_i = x_i-x_{i-1}$. The widths always add to the length of the whole interval, since $\sum_{i=1}^{n}\Delta x_i = b-a$.</p>
+<p>The <strong>norm</strong> (or mesh) of $P$ is its largest width, $\|P\|=\max_i \Delta x_i$. A <strong>regular partition</strong> has equal widths, so</p>
+$$\Delta x=\frac{b-a}{n},\qquad x_i=a+i\,\Delta x.$$
+<p><strong>Worked example.</strong> On $[1,4]$, the set $P=\{1,\ 1.5,\ 2.75,\ 4\}$ is a partition with widths $0.5,\ 1.25,\ 1.25$, so $\|P\|=1.25$. A regular partition of the same interval with $n=6$ has $\Delta x = 0.5$:</p>
+$$\{1,\ 1.5,\ 2,\ 2.5,\ 3,\ 3.5,\ 4\}.$$
+<p>Note that $n$ subintervals require $n+1$ points.</p>
+<p><strong>Problem-solving application.</strong> Partitions let us approximate area and then make the approximation exact. To evaluate $\int_0^2 x^2\,dx$, take a regular partition with $\Delta x = 2/n$ and $x_i=2i/n$. Using right endpoints as rectangle heights gives</p>
+$$R_n=\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{2}{n}=\frac{8}{n^3}\sum_{i=1}^{n}i^2=\frac{4(n+1)(2n+1)}{3n^2}.$$
+<p>For $n=4$, $R_4=3.75$. As $n\to\infty$, $R_n\to \tfrac{8}{3}$.</p>
+<p>How fine must the partition be to guarantee an error of at most $0.01$? Because $x^2$ is increasing on $[0,2]$, the true area lies between the left and right sums. These differ by $[f(2)-f(0)]\,\Delta x = 8/n$. Requiring $8/n\le 0.01$ shows that $n=800$ is sufficient.</p>
+<p><strong>A subtlety.</strong> For irregular partitions, adding more points does not necessarily refine the whole interval. If every new point is placed in $[\tfrac12,1]$, then $n\to\infty$ while $\|P\|$ on $[0,1]$ can remain $\tfrac12$. For this reason, the general definition of the definite integral takes the limit as $\|P\|\to 0$, not merely as $n\to\infty$. For regular partitions, the two conditions are equivalent.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

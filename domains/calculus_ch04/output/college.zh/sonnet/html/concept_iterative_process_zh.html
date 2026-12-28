@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iterative Process | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="iterative-process">Iterative Process</h2>
+<h3 id="定义">定义</h3>
+<p><strong>迭代过程</strong>是指反复把同一个函数作用于前一项，从而生成数列。给定函数 $f$ 和初值 $x_0$：</p>
+$$x_{n+1}=f(x_n),\qquad n=0,1,2,\dots$$
+<p>若数列收敛到 $x^<em>$，且 $f$ 在 $x^</em>$ 处连续，对上式两边取极限得 $x^<em>=f(x^</em>)$。这样的 $x^*$ 称为<strong>不动点</strong>。因此，解方程常可转化为寻找不动点。</p>
+<p><strong>收敛定理</strong>：设 $x^<em>=f(x^</em>)$，且 $f'$ 在 $x^<em>$ 附近连续。若 $|f'(x^</em>)|<1$，则从足够靠近 $x^<em>$ 的初值出发，迭代收敛到 $x^</em>$；若 $|f'(x^*)|>1$，不动点是排斥的；若等于 $1$，则无法由此判定。</p>
+<p><strong>证明思路</strong>：记误差 $e_n=x_n-x^<em>$。由中值定理，存在介于 $x_n$ 与 $x^</em>$ 之间的 $\xi_n$，使</p>
+$$e_{n+1}=f(x_n)-f(x^*)=f'(\xi_n)\,e_n$$
+<p>当 $|f'(x^<em>)|<1$ 时，在足够小的邻域内有 $|f'|\le L<1$，故 $|e_n|\le L^n|e_0|\to 0$。当 $|f'(x^</em>)|>1$ 时，邻近的非零误差会被逐步放大。</p>
+<h3 id="例题-计算-sqrt2">例题：计算 $\sqrt2$</h3>
+<p>取 $f(x)=\dfrac12\left(x+\dfrac{2}{x}\right)$，$x_0=1$：</p>
+$$x_1=1.5,\quad x_2\approx1.416667,\quad x_3\approx1.414216$$
+<p>仅三步，误差就约为 $2\times10^{-6}$。原因是 $f'(x)=\dfrac12-\dfrac{1}{x^2}$，所以 $f'(\sqrt2)=0$，误差缩小得极快。</p>
+<h3 id="解题应用-选择正确的迭代格式">解题应用：选择正确的迭代格式</h3>
+<p><strong>问题</strong>：求 $x^3+x-1=0$ 在 $(0,1)$ 内的根（$x^*\approx0.6823$）。</p>
+<p><strong>格式一</strong>：改写为 $x=1-x^3$。此时 $|f'(x^<em>)|=3(x^</em>)^2\approx1.40>1$，迭代无法稳定地逼近该根。</p>
+<p><strong>格式二</strong>：改写为 $x=\dfrac{1}{1+x^2}$。此时</p>
+$$|f'(x^*)|=\frac{2x^*}{(1+(x^*)^2)^2}\approx0.64<1$$
+<p>故在根附近收敛。取 $x_0=0.7$，依次得 $0.6711,\ 0.6895,\ 0.6778,\dots$，在根的两侧振荡并逐渐靠近。振荡是因为 $f'(x^*)<0$，误差每步变号。</p>
+<p><strong>解题步骤</strong>：① 将方程改写为 $x=f(x)$；② 在根附近检查 $|f'(x)|<1$；③ 选取合适初值并迭代；④ 当 $|x_{n+1}-x_n|$ 小于给定精度时停止，再代回原方程检验。</p>
+<p><strong>自测</strong>：用 $x_{n+1}=\cos x_n$（弧度制）从 $x_0=1$ 出发。它收敛吗？为什么？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

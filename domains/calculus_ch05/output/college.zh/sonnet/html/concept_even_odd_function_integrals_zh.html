@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Even Odd Function Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="even-odd-function-integrals">Even Odd Function Integrals</h2>
+<p><strong>定义</strong></p>
+<p>设 $f$ 的定义域关于原点对称。若 $f(-x)=f(x)$，则称 $f$ 为<strong>偶函数</strong>，图像关于 $y$ 轴对称；若 $f(-x)=-f(x)$，则称 $f$ 为<strong>奇函数</strong>，图像关于原点对称。</p>
+<p><strong>定理</strong>：设 $f$ 在 $[-a,a]$ 上可积，则</p>
+$$\int_{-a}^{a} f(x)\,dx=\begin{cases}2\displaystyle\int_0^a f(x)\,dx, & f \text{ 为偶函数}\\[4pt] 0, & f \text{ 为奇函数}\end{cases}$$
+<p><strong>证明</strong>：把积分拆成 $\int_{-a}^{0}+\int_{0}^{a}$。对第一段作代换 $x=-t$，则 $dx=-dt$，于是</p>
+$$\int_{-a}^{0} f(x)\,dx=\int_{0}^{a} f(-t)\,dt$$
+<p>因此</p>
+$$\int_{-a}^{a} f(x)\,dx=\int_0^a \big[f(x)+f(-x)\big]\,dx$$
+<p>偶函数时被积式为 $2f(x)$，奇函数时为 $0$。证毕。</p>
+<p>直观地看，偶函数在 $y$ 轴两侧的有向面积相等，奇函数两侧的有向面积则正负抵消。</p>
+<p><strong>例题</strong></p>
+<p>计算 $I=\displaystyle\int_{-2}^{2}\left(x^5\cos x+3x^2+\sin x+1\right)dx$。</p>
+<p>$x^5\cos x$ 与 $\sin x$ 是奇函数，积分为零；$3x^2+1$ 是偶函数。所以</p>
+$$I=2\int_0^2 (3x^2+1)\,dx=2\Big[x^3+x\Big]_0^2=20$$
+<p>无需求出 $x^5\cos x$ 的原函数。</p>
+<p><strong>解题应用</strong></p>
+<p>计算 $J=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+e^x}\,dx$。</p>
+<p>被积函数非奇非偶，但上面证明中的恒等式对任意可积函数都成立。注意到</p>
+$$\frac{1}{1+e^x}+\frac{1}{1+e^{-x}}=1$$
+<p>故 $f(x)+f(-x)=\cos x$，从而</p>
+$$J=\int_0^{\pi/2}\cos x\,dx=1$$
+<p><strong>解题步骤与易错点</strong></p>
+<li>先确认积分区间关于原点对称。</li>
+<li>将被积函数逐项按奇偶性分类；必要时利用 $f(x)+f(-x)$ 化简。</li>
+<li>使用定理前确认积分存在。例如 $\displaystyle\int_{-1}^{1}\frac{1}{x}\,dx$ 是发散的反常积分，不能仅因 $\frac1x$ 是奇函数就断言其值为 $0$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

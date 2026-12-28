@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolles Theorem | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rolles-theorem">Rolles Theorem</h2>
+<p><strong>罗尔定理</strong>：设函数 $f$ 满足以下三个条件：</p>
+<li>在闭区间 $[a,b]$ 上连续；</li>
+<li>在开区间 $(a,b)$ 内可导；</li>
+<li>$f(a)=f(b)$。</li>
+<p>则至少存在一点 $c\in(a,b)$，使得 $f'(c)=0$。</p>
+<p>几何意义：一条光滑曲线若起点与终点等高，中途必有一处切线是水平的。</p>
+<p><strong>证明</strong>：由最值定理，连续函数 $f$ 在 $[a,b]$ 上必能取到最大值 $M$ 和最小值 $m$。</p>
+<li>若 $M=m$，则 $f$ 为常数，任取 $c\in(a,b)$ 都有 $f'(c)=0$。</li>
+<li>若 $M>m$，由于 $f(a)=f(b)$，$M$ 与 $m$ 中至少有一个在内部某点 $c$ 处取得。由费马引理，可导函数在内部极值点处的导数为零，故 $f'(c)=0$。$\blacksquare$</li>
+<p><strong>条件不可随意去掉</strong>：$f(x)=|x|$ 在 $[-1,1]$ 上连续且两端等值，但在 $x=0$ 处不可导，结果不存在导数为零的点。</p>
+<h3 id="例题">例题</h3>
+<p>对 $f(x)=x^3-4x^2+4x$，在 $[0,2]$ 上验证罗尔定理。</p>
+<p><strong>解</strong>：多项式处处连续、可导，且 $f(0)=f(2)=0$，三个条件均满足。求导得</p>
+$$f'(x)=3x^2-8x+4=(3x-2)(x-2)$$
+<p>令 $f'(x)=0$，得 $x=\tfrac{2}{3}$ 或 $x=2$。定理要求 $c$ 位于<strong>开区间</strong> $(0,2)$ 内，故 $c=\tfrac{2}{3}$。</p>
+<h3 id="解题应用-证明根的唯一性">解题应用：证明根的唯一性</h3>
+<p><strong>问题</strong>：证明方程 $x^3+x-1=0$ 恰有一个实根。</p>
+<p><strong>存在性</strong>：令 $g(x)=x^3+x-1$。$g$ 连续，且 $g(0)=-1<0$，$g(1)=1>0$。由介值定理，$(0,1)$ 内至少有一个根。</p>
+<p><strong>唯一性</strong>（反证法）：假设有两个根 $r_1<r_2$，则 $g(r_1)=g(r_2)=0$。由罗尔定理，存在 $c\in(r_1,r_2)$ 使 $g'(c)=0$。但 $g'(x)=3x^2+1\ge 1>0$，矛盾。因此实根恰有一个。</p>
+<p><strong>解题要点</strong>：“介值定理证存在，罗尔定理限个数”。一般地，若 $f$ 可导且 $f'$ 在某区间内至多有 $k$ 个零点，则 $f$ 在该区间内至多有 $k+1$ 个零点。</p>
+<p><strong>练习</strong>：证明 $x^5+2x-5=0$ 恰有一个实根。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initial Value Problem | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="initial-value-problem">Initial Value Problem</h2>
+<p><strong>定义</strong>　<strong>初值问题</strong>（initial value problem, IVP）由一个微分方程和一个初始条件组成。一阶情形为</p>
+$$\frac{dy}{dx}=f(x,y),\qquad y(x_0)=y_0 .$$
+<p>解是定义在某个包含 $x_0$ 的区间上、同时满足这两个条件的函数 $y(x)$。微分方程通常确定一族曲线（通解），初始条件则从中挑出经过点 $(x_0,y_0)$ 的曲线。$n$ 阶方程一般需要 $n$ 个初始条件：$y(x_0), y'(x_0),\dots,y^{(n-1)}(x_0)$。</p>
+<p><strong>存在唯一性定理（Picard–Lindelöf）</strong>　若 $f$ 与 $\partial f/\partial y$ 在包含 $(x_0,y_0)$ 的某个矩形内连续，则存在 $h>0$，使该初值问题在 $|x-x_0|<h$ 上有且仅有一个解。</p>
+<p>该定理给出的是充分条件，且结论是<strong>局部</strong>的。例如：</p>
+<li>$y'=3y^{2/3},\ y(0)=0$ 有两个解 $y=0$ 和 $y=x^3$（$\partial f/\partial y$ 在 $y=0$ 处无界）。</li>
+<li>$y'=y^2,\ y(0)=1$ 的解 $y=1/(1-x)$ 在 $x\to1^-$ 时趋于无穷。</li>
+<p><strong>例题</strong>　求解 $y'=2xy,\ y(0)=3$。</p>
+<li>分离变量（在初始点附近 $y\neq0$）：$\dfrac{dy}{y}=2x\,dx$。</li>
+<li>两边积分：$\ln|y|=x^2+C$，即 $y=Ae^{x^2}$。</li>
+<li>代入初始条件：$3=Ae^0$，故 $A=3$。</li>
+<p>所以 $y=3e^{x^2}$。验算：$y'=6xe^{x^2}=2xy$，且 $y(0)=3$。</p>
+<p><strong>解题应用：咖啡冷却</strong>　一杯 $90^\circ\mathrm{C}$ 的咖啡放在 $20^\circ\mathrm{C}$ 的房间中，5 分钟后降到 $60^\circ\mathrm{C}$。何时降到 $40^\circ\mathrm{C}$？</p>
+<p><strong>建模</strong>　由牛顿冷却定律（$t$ 以分钟计）：</p>
+$$\frac{dT}{dt}=-k(T-20),\qquad T(0)=90.$$
+<p><strong>求解</strong>　令 $u=T-20$，则 $u'=-ku,\ u(0)=70$，所以</p>
+$$T(t)=20+70e^{-kt}.$$
+<p><strong>定参数</strong>　由 $T(5)=60$ 得 $e^{-5k}=4/7$，故 $k=\frac15\ln\frac74\approx0.112\ \text{min}^{-1}$。</p>
+<p><strong>回答问题</strong>　令 $T(t)=40$，得 $e^{-kt}=2/7$，因此</p>
+$$t=\frac{\ln 3.5}{k}\approx 11.2\ \text{分钟}.$$
+<p>注意两类数据的作用不同：初始条件 $T(0)=90$ 确定积分常数，额外的观测值 $T(5)=60$ 确定未知的物理参数 $k$。</p>
+<p><strong>解题清单</strong>：写出方程与初始条件 → 判断解是否存在且唯一 → 求通解 → 代入条件定常数 → 验算并说明解的有效区间。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

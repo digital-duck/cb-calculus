@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logarithmic Differentiation | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="logarithmic-differentiation">Logarithmic Differentiation</h2>
+<p><strong>对数求导法</strong>是指：先对 $y=F(x)$ 两边取自然对数，用对数性质化简，再对 $x$ 隐式求导。其依据是链式法则：当 $F$ 可导且 $y\neq 0$ 时，</p>
+$$\frac{d}{dx}\ln|y|=\frac{y'}{y}\quad\Longrightarrow\quad y'=y\cdot\frac{d}{dx}\ln|F(x)|$$
+<p>对数能把乘法化为加法、除法化为减法、指数化为乘数，因此特别适合两类函数：</p>
+<li><strong>幂指函数</strong> $y=g(x)^{f(x)}$（要求 $g(x)>0$）。由 $\ln y=f\ln g$ 得</li>
+$$y'=g^{f}\left(f'\ln g+f\,\frac{g'}{g}\right)$$
+<li><strong>复杂的连乘、连除与根式</strong>。</li>
+<p>注意：幂法则要求指数为常数，指数函数求导公式 $(a^x)'=a^x\ln a$ 要求底数为常数。当底数和指数都含 $x$ 时，两者都不能直接套用。</p>
+<h3 id="例题">例题</h3>
+<p>求 $y=(\sin x)^x$ 的导数，其中 $0<x<\pi$。</p>
+<p><strong>第一步</strong>，取对数：$\ln y=x\ln(\sin x)$。</p>
+<p><strong>第二步</strong>，两边求导（右边用乘积法则）：</p>
+$$\frac{y'}{y}=\ln(\sin x)+x\cot x$$
+<p><strong>第三步</strong>，乘回 $y$：</p>
+$$y'=(\sin x)^x\left[\ln(\sin x)+x\cot x\right]$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：化简复杂分式。</strong> 设 $y=\dfrac{x^2\sqrt{x+1}}{(2x-1)^3}$，求 $y'(3)$。</p>
+<p>取对数：</p>
+$$\ln|y|=2\ln|x|+\tfrac12\ln(x+1)-3\ln|2x-1|$$
+<p>求导：</p>
+$$\frac{y'}{y}=\frac{2}{x}+\frac{1}{2(x+1)}-\frac{6}{2x-1}$$
+<p>代入 $x=3$：$y=\dfrac{18}{125}$，$\dfrac{y'}{y}=-\dfrac{49}{120}$，故 $y'(3)=-\dfrac{147}{2500}$。全程无需使用商法则。</p>
+<p><strong>问题二：求最值。</strong> 当 $x>0$ 时，$y=x^{1/x}$ 的最大值是多少？</p>
+<p>由 $\ln y=\dfrac{\ln x}{x}$ 得</p>
+$$y'=x^{1/x}\cdot\frac{1-\ln x}{x^2}$$
+<p>因为 $x^{1/x}>0$，导数的符号由 $1-\ln x$ 决定：$x<e$ 时函数递增，$x>e$ 时递减。所以最大值为 $e^{1/e}\approx 1.445$，在 $x=e$ 处取得。</p>
+<p><strong>解题要诀：</strong> 看到“变量的变量次方”或多因子乘除，就考虑取对数；最后别忘了乘回 $y$，并用原来的表达式替换它。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

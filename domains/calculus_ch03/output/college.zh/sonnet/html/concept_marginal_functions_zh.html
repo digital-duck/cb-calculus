@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marginal Functions | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="marginal-functions">Marginal Functions</h2>
+<p><strong>定义。</strong> 设生产并售出 $x$ 件产品的成本为 $C(x)$，收入为 $R(x)$，利润为 $P(x)=R(x)-C(x)$。它们的导数 $C'(x)$、$R'(x)$、$P'(x)$ 分别称为<strong>边际成本</strong>、<strong>边际收入</strong>和<strong>边际利润</strong>，且有</p>
+$$P'(x)=R'(x)-C'(x).$$
+<p>边际函数用来近似“再多一件”带来的变化。由泰勒定理，若 $C$ 二阶可导，则存在 $\xi\in(x,x+1)$，使得</p>
+$$C(x+1)-C(x)=C'(x)+\tfrac12 C''(\xi).$$
+<p>因此，当 $C''$ 很小时，$C'(x)$ 就很接近生产第 $x+1$ 件产品的实际成本。$R$ 和 $P$ 同理。</p>
+<p><strong>例题。</strong> 某厂的成本为 $C(x)=1000+10x+0.02x^2$（元），单价（需求函数）为 $p(x)=50-0.01x$。求 $x=500$ 时的三个边际值。</p>
+<p>收入与利润分别为</p>
+$$R(x)=xp(x)=50x-0.01x^2,\qquad P(x)=-0.03x^2+40x-1000.$$
+<p>求导得</p>
+$$C'(500)=10+0.04(500)=30,$$
+$$R'(500)=50-0.02(500)=40,$$
+$$P'(500)=40-30=10.$$
+<p>这表示第 501 件产品约增加成本 30 元、收入 40 元、利润 10 元。实际利润增量为 $P(501)-P(500)=9.97$ 元，近似误差仅 0.03 元。</p>
+<p>注意：此时单价为 $p(500)=45$ 元，而边际收入只有 40 元。原因是要多卖一件，就必须降价，之前的所有产品也随之少收钱。</p>
+<p><strong>解题应用：求最大利润产量。</strong> 若最大值在区间内部取得，则必有 $P'(x)=0$，即</p>
+$$R'(x)=C'(x).$$
+<p>若同时 $P''(x)<0$，该点即为局部最大值。本例中：</p>
+<li>令 $-0.06x+40=0$，得 $x\approx 666.7$。</li>
+<li>检验 $P''(x)=-0.06<0$。由于 $P$ 是开口向下的抛物线，该点也是全局最大值点。</li>
+<li>产量须为整数，比较得 $P(667)\approx 12333.33$ 元，$P(666)\approx 12333.32$ 元，故应生产 <strong>667 件</strong>。</li>
+<p><strong>决策法则：</strong> 当 $R'(x)>C'(x)$ 时，小幅增产会提高利润；当 $R'(x)<C'(x)$ 时，应减产。固定成本 1000 元在求导后消失，所以它影响利润总额，但不影响最优产量（前提是工厂决定开工生产）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

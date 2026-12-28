@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives Of Inverse Trig Functions | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivatives-of-inverse-trig-functions">Derivatives Of Inverse Trig Functions</h2>
+<p><strong>定义与定理。</strong> 三角函数须限制在单调区间上才有反函数。<strong>反函数定理</strong>：若 $f$ 在某区间上可导且严格单调，$y=f^{-1}(x)$ 且 $f'(y)\neq 0$，则</p>
+$$\left(f^{-1}\right)'(x)=\frac{1}{f'(y)}$$
+<p><strong>推导。</strong> 设 $y=\arcsin x$，即 $\sin y=x$，$y\in[-\frac{\pi}{2},\frac{\pi}{2}]$。当 $|x|<1$ 时 $\cos y>0$，故</p>
+$$(\arcsin x)'=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}$$
+<p>同理，$(\arctan x)'=\dfrac{1}{\sec^2 y}=\dfrac{1}{1+x^2}$。</p>
+<p>对 $y=\operatorname{arcsec}x$（$y\in[0,\pi]$，$y\neq\frac{\pi}{2}$），有 $(\operatorname{arcsec}x)'=\dfrac{1}{\sec y\tan y}$。在此值域内 $\sec y\tan y=\dfrac{\sin y}{\cos^2 y}\ge 0$，且 $|\tan y|=\sqrt{x^2-1}$，所以分母为 $|x|\sqrt{x^2-1}$。</p>
+<p>其余三个函数由恒等式 $\arccos x=\frac{\pi}{2}-\arcsin x$、$\operatorname{arccot}x=\frac{\pi}{2}-\arctan x$、$\operatorname{arccsc}x=\frac{\pi}{2}-\operatorname{arcsec}x$ 求导即得，结果只差一个负号：</p>
+<p>| 函数 | 导数 | 函数 | 导数 | 范围 | |---|---|---|---|---| | $\arcsin x$ | $\dfrac{1}{\sqrt{1-x^2}}$ | $\arccos x$ | $-\dfrac{1}{\sqrt{1-x^2}}$ | $\lvert x\rvert<1$ | | $\arctan x$ | $\dfrac{1}{1+x^2}$ | $\operatorname{arccot}x$ | $-\dfrac{1}{1+x^2}$ | 全体实数 | | $\operatorname{arcsec}x$ | $\dfrac{1}{\lvert x\rvert\sqrt{x^2-1}}$ | $\operatorname{arccsc}x$ | $-\dfrac{1}{\lvert x\rvert\sqrt{x^2-1}}$ | $\lvert x\rvert>1$ |</p>
+<p><strong>例题。</strong> 求 $y=\operatorname{arcsec}(e^x)$（$x>0$）的导数。由链式法则，</p>
+$$y'=\frac{e^x}{e^x\sqrt{e^{2x}-1}}=\frac{1}{\sqrt{e^{2x}-1}}$$
+<p>注意 $e^x>0$，故绝对值可以去掉。</p>
+<p><strong>解题应用：最佳观赏距离。</strong> 一幅画高 3 米，下沿高出视线 1 米。观众离墙多远时，视角 $\theta$ 最大？</p>
+<p>设距离为 $x>0$，则</p>
+$$\theta(x)=\arctan\frac{4}{x}-\arctan\frac{1}{x}$$
+<p>求导：</p>
+$$\theta'(x)=-\frac{4}{x^2+16}+\frac{1}{x^2+1}=\frac{12-3x^2}{(x^2+1)(x^2+16)}$$
+<p>令 $\theta'(x)=0$，得 $x=2$。由于 $\theta'$ 在此处由正变负，这是最大值点。因此观众应站在距墙 <strong>2 米</strong>处，此时 $\theta=\arctan 2-\arctan\frac12\approx 36.9^\circ$。</p>
+<p><strong>要点：</strong> 对复合的反三角函数求导时，先套用基本公式，再乘以内层函数的导数，最后检查定义域。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

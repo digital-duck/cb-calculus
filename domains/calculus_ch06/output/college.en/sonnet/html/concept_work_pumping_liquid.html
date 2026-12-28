@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Pumping Liquid | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-pumping-liquid">Work Pumping Liquid</h2>
+<p><strong>Definition.</strong> Lifting an object with constant weight $F$ through a distance $D$ requires work $W = FD$. A tank of liquid cannot be treated this way directly, because liquid at different depths travels different distances. The remedy is to slice the liquid into thin horizontal layers, each of which moves essentially a single distance.</p>
+<p>Let $y$ be height, with the liquid occupying $a \le y \le b$. A layer of thickness $\Delta y$ at height $y_i$ has volume of about $A(y_i)\,\Delta y$, where $A(y)$ is the cross-sectional area. Its weight is $\rho g A(y_i)\,\Delta y$, where $\rho$ is density and $g$ is gravitational acceleration. To reach an outlet at height $h$, it must rise $h - y_i$. Summing over all layers and letting $\Delta y \to 0$ turns the Riemann sum into</p>
+$$W = \int_a^b \rho g\, A(y)\,(h-y)\,dy$$
+<p>The limits describe <strong>where the liquid is</strong>, while $h$ describes <strong>where it goes</strong>.</p>
+<p><strong>Worked example.</strong> A cylindrical tank of radius 2 m and height 5 m is full of water ($\rho = 1000\ \text{kg/m}^3$, $g = 9.8\ \text{m/s}^2$). Find the work needed to pump all the water over the top.</p>
+<p>With $y = 0$ at the bottom, $A(y) = 4\pi$ and the lift distance is $5 - y$:</p>
+$$W = 9800(4\pi)\int_0^5 (5-y)\,dy = 39200\pi\left(\tfrac{25}{2}\right) = 490000\pi \approx 1.54\times 10^6\ \text{J}$$
+<p><strong>Problem-solving application.</strong> A conical tank (vertex down) is 6 m tall with top radius 3 m. It holds water to a depth of 4 m. How much work is required to pump the water to a point 1 m above the top?</p>
+<li><strong>Set coordinates.</strong> Put $y = 0$ at the vertex.</li>
+<li><strong>Find the area.</strong> By similar triangles, $r/y = 3/6$, so $r = y/2$ and $A(y) = \pi y^2/4$.</li>
+<li><strong>Find the distance.</strong> The outlet is at $h = 7$, so each layer rises $7 - y$.</li>
+<li><strong>Set the limits.</strong> Water fills only $0 \le y \le 4$.</li>
+$$W = \frac{9800\pi}{4}\int_0^4 (7y^2 - y^3)\,dy = \frac{9800\pi}{4}\left[\frac{7y^3}{3} - \frac{y^4}{4}\right]_0^4 = \frac{627200\pi}{3} \approx 6.57\times 10^5\ \text{J}$$
+<p><strong>Check your answer.</strong> The work equals the total weight of the liquid times the distance its center of mass rises. For this water cone, the center of mass is at $y = 3$, so it rises 4 m. The volume is $16\pi/3\ \text{m}^3$, and $9800 \cdot \frac{16\pi}{3} \cdot 4$ matches the result above.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

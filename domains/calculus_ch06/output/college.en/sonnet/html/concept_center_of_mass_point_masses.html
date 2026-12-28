@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Center Of Mass Point Masses | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="center-of-mass-point-masses">Center Of Mass Point Masses</h2>
+<p><strong>Definition.</strong> For point masses $m_1, \dots, m_n$ at positions $\mathbf{r}_1, \dots, \mathbf{r}_n$, the <strong>center of mass</strong> is the total moment divided by the total mass:</p>
+$$\mathbf{R} = \frac{1}{M}\sum_{i=1}^{n} m_i\mathbf{r}_i, \qquad M=\sum_{i=1}^{n} m_i$$
+<p>In coordinates, $\bar{x} = \sum m_i x_i / M$ and $\bar{y} = \sum m_i y_i / M$. This is a <em>weighted average</em> of positions, so heavier masses pull the point toward themselves.</p>
+<p><strong>Why it is the balance point.</strong> The total moment about $\mathbf{R}$ vanishes:</p>
+$$\sum m_i(\mathbf{r}_i - \mathbf{R}) = \sum m_i\mathbf{r}_i - M\mathbf{R} = \mathbf{0}$$
+<p>In uniform gravity $\mathbf{g}$, the net torque about $\mathbf{R}$ is $\sum (\mathbf{r}_i-\mathbf{R}) \times m_i\mathbf{g} = \left[\sum m_i(\mathbf{r}_i-\mathbf{R})\right]\times\mathbf{g} = \mathbf{0}$. A rigid, massless frame holding the masses therefore balances when supported there, in any orientation.</p>
+<p><strong>Worked example.</strong> Place 2 kg at $(0,0)$, 3 kg at $(4,0)$, and 5 kg at $(2,6)$, with coordinates in meters. The total mass is $M = 10$ kg.</p>
+$$\bar{x} = \frac{2(0)+3(4)+5(2)}{10} = 2.2 \text{ m}, \qquad \bar{y} = \frac{2(0)+3(0)+5(6)}{10} = 3.0 \text{ m}$$
+<p>The balance point $(2.2,\ 3.0)$ lies closest to the 5 kg mass compared with the plain geometric average $(2, 2)$, which ignores mass.</p>
+<p><strong>Problem-solving application.</strong> Center of mass problems are often run in reverse: you know where the balance point <em>must</em> be and solve for a mass or position.</p>
+<p><em>Problem:</em> A light beam has its pivot at $x=0$. It carries 4 kg at $x=-3$ m and 2 kg at $x=1$ m. Where should a 5 kg mass go so the beam balances?</p>
+<p><em>Solution:</em> Balance requires $\bar{x}=0$, so the total moment must be zero:</p>
+$$4(-3) + 2(1) + 5x = 0 \quad\Longrightarrow\quad x = 2 \text{ m}$$
+<p><strong>Strategy.</strong></p>
+<li>Choose an origin that eliminates terms, such as at a pivot or at one of the masses.</li>
+<li>Treat each coordinate independently.</li>
+<li>Exploit grouping: any cluster of masses can be replaced by its total mass located at its own center of mass. Symmetric arrangements then often solve themselves.</li>
+<li>Check the result. With positive masses on a line, $\bar{x}$ must lie between the leftmost and rightmost masses.</li>
+<p><strong>Try it.</strong> In the worked example, what mass placed at $(0,6)$ would move $\bar{y}$ to $4$ m? Set $(30+6m)/(10+m)=4$, which gives $m=5$ kg.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washer Method | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="washer-method">Washer Method</h2>
+<p><strong>Definition.</strong> The washer method finds the volume of a solid of revolution that has a cavity. Slice the solid perpendicular to the axis of rotation. Each cross-section is a <strong>washer</strong> (annulus) with outer radius $R$ and inner radius $r$, so its area is</p>
+$$A = \pi R^2 - \pi r^2 = \pi\left(R^2 - r^2\right).$$
+<p><strong>Theorem.</strong> Let $R(x)$ and $r(x)$ be continuous on $[a,b]$ with $0 \le r(x) \le R(x)$, where both measure distance from a horizontal axis of rotation. The volume of the solid is</p>
+$$V = \pi\int_a^b \left([R(x)]^2 - [r(x)]^2\right)dx.$$
+<p><em>Why it works:</em> a slice of thickness $\Delta x$ has volume of approximately $A(x_i)\,\Delta x$. Adding the slices gives a Riemann sum, and letting $\Delta x \to 0$ turns that sum into the integral. For a vertical axis, express the radii as functions of $y$ and integrate with respect to $y$.</p>
+<p>Note that the integrand is $R^2 - r^2$, <strong>not</strong> $(R-r)^2$.</p>
+<p><strong>Worked example.</strong> Rotate the region bounded by $y = x$ and $y = x^2$ about the $x$-axis.</p>
+<li><strong>Intersections:</strong> $x = x^2$ gives $x = 0$ and $x = 1$.</li>
+<li><strong>Radii:</strong> on $(0,1)$ we have $x > x^2$, so $R = x$ and $r = x^2$.</li>
+<li><strong>Integrate:</strong></li>
+$$V = \pi\int_0^1 \left(x^2 - x^4\right)dx = \pi\left(\frac13 - \frac15\right) = \frac{2\pi}{15}.$$
+<p><strong>Problem-solving application: moving the axis.</strong> Now rotate the same region about the line $y = 2$. The radii are distances to this new axis, so each is $2 - y$. The curve <em>farther</em> from the axis is now $y = x^2$:</p>
+$$R = 2 - x^2, \qquad r = 2 - x.$$
+<p>The two curves have swapped roles. Therefore,</p>
+$$V = \pi\int_0^1 \left[(2-x^2)^2 - (2-x)^2\right]dx = \pi\int_0^1 \left(x^4 - 5x^2 + 4x\right)dx.$$
+<p>Evaluating,</p>
+$$V = \pi\left(\frac15 - \frac53 + 2\right) = \frac{8\pi}{15}.$$
+<p>This is larger than the first volume because the region lies, on the whole, farther from $y=2$ than from the $x$-axis, so it sweeps through longer circles.</p>
+<p><strong>Strategy checklist.</strong></p>
+<li>Sketch the region and the axis of rotation.</li>
+<li>Slice perpendicular to the axis, which determines whether you use $dx$ or $dy$.</li>
+<li>Measure $R$ and $r$ from the axis, not automatically from zero.</li>
+<li>If the region touches the axis along the whole interval, then $r = 0$ and the washer method reduces to the <strong>disk method</strong>.</li>
+<p><strong>Try it:</strong> rotate the same region about the $y$-axis. Using $R = \sqrt{y}$ and $r = y$, you should obtain $V = \pi/6$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

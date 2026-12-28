@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symmetry Principle | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="symmetry-principle">Symmetry Principle</h2>
+<p>A plane region $R$ is <strong>symmetric about a line</strong> $L$ if reflecting $R$ across $L$ gives back exactly $R$. The <strong>centroid</strong> $(\bar{x}, \bar{y})$ is the balance point of a region of uniform density:</p>
+$$\bar{x}=\frac{1}{A}\iint_R x\,dA,\qquad \bar{y}=\frac{1}{A}\iint_R y\,dA,$$
+<p>where $A>0$ is the area of $R$.</p>
+<p><strong>Theorem (Symmetry Principle).</strong> If $R$ is symmetric about a line $L$, then its centroid lies on $L$.</p>
+<p><strong>Proof.</strong> Choose coordinates so that $L$ is the $y$-axis. Symmetry means $(x,y)\in R$ exactly when $(-x,y)\in R$. The substitution $x\to -x$ therefore maps $R$ onto itself and preserves area, so</p>
+$$\iint_R x\,dA=\iint_R (-x)\,dA=-\iint_R x\,dA.$$
+<p>The integral must be zero, so $\bar{x}=0$. $\qquad\blacksquare$</p>
+<p><strong>Corollary.</strong> If $R$ has two different lines of symmetry, the centroid is their intersection. This locates the centers of circles, rectangles, and regular polygons with no integration.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the centroid of the region under $y=4-(x-2)^2$ and above the $x$-axis.</p>
+<p>The region is symmetric about $x=2$, so $\bar{x}=2$. Only $\bar{y}$ requires calculation. Let $u=x-2$:</p>
+$$A=\int_{-2}^{2}(4-u^2)\,du=\frac{32}{3},$$
+$$\bar{y}=\frac{1}{A}\int_{-2}^{2}\frac{(4-u^2)^2}{2}\,du=\frac{3}{32}\cdot\frac{256}{15}=\frac{8}{5}.$$
+<p>The centroid is $\left(2,\tfrac{8}{5}\right)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A metal plate occupies $-3\le x\le 3$, $0\le y\le 4$, with a circular hole of radius $1$ centered at $(0,3)$. Where does it balance?</p>
+<p><strong>Step 1: Use symmetry.</strong> Both the rectangle and the hole are symmetric about the $y$-axis, so $\bar{x}=0$.</p>
+<p><strong>Step 2: Treat the hole as negative area.</strong> The rectangle has area $24$ and centroid height $2$. The hole has area $\pi$ and centroid height $3$. Hence</p>
+$$\bar{y}=\frac{24(2)-\pi(3)}{24-\pi}\approx 1.85.$$
+<p><strong>Step 3: Check the result.</strong> Removing material near the top should move the balance point below $y=2$, and it does.</p>
+<p><strong>Caution:</strong> Symmetry of the outline alone is not enough for a physical object. If density varies, the density must also be symmetric about $L$ for the center of mass to lie on $L$. Always check both before discarding an integral.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

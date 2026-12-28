@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differential Calculus | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="differential-calculus-微分学">Differential Calculus（微分学）</h2>
+<p><strong>定义。</strong> 微分学研究函数的<strong>瞬时变化率</strong>及其应用。函数 $f$ 在点 $x$ 处的<strong>导数</strong>定义为</p>
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+<p>前提是该极限存在，此时称 $f$ 在 $x$ 处<strong>可导</strong>。几何上，$\frac{f(x+h)-f(x)}{h}$ 是割线斜率，其极限就是切线斜率。可导必连续，反之不成立，例如 $|x|$ 在 $0$ 处连续但不可导。</p>
+<p>常用法则：$(x^n)'=nx^{n-1}$，$(uv)'=u'v+uv'$，链式法则 $\big(f(g(x))\big)'=f'(g(x))\,g'(x)$。</p>
+<p><strong>关键定理（费马定理）。</strong> 若 $f$ 在内点 $c$ 处取得局部极值且可导，则 $f'(c)=0$。</p>
+<p><em>证明：</em> 设 $c$ 为局部极大点。当 $h$ 很小时，$f(c+h)-f(c)\le 0$。若 $h>0$，差商 $\le 0$；若 $h<0$，差商 $\ge 0$。两侧极限都等于 $f'(c)$，故 $f'(c)=0$。$\blacksquare$</p>
+<p>注意逆命题不成立：$f(x)=x^3$ 满足 $f'(0)=0$，但 $0$ 不是极值点。</p>
+<p><strong>例题。</strong> 用定义求 $f(x)=x^2$ 的导数：</p>
+$$f'(x)=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}=\lim_{h\to0}(2x+h)=2x$$
+<p>因此曲线在 $x=3$ 处的切线为 $y-9=6(x-3)$。</p>
+<p><strong>解题应用：最优化。</strong> 用边长 $12$ cm 的正方形纸板，四角各剪去边长为 $x$ 的小正方形，折成无盖盒子。$x$ 取何值时容积最大？</p>
+<li><strong>建模：</strong> $V(x)=x(12-2x)^2$，定义域 $0<x<6$。</li>
+<li><strong>求导：</strong> $V'(x)=(12-2x)^2-4x(12-2x)=12(x-2)(x-6)$。</li>
+<li><strong>找临界点：</strong> 区间内只有 $x=2$。</li>
+<li><strong>验证：</strong> $V'$ 在 $x=2$ 处由正变负，故为最大值。</li>
+<p>所以剪去边长 $2$ cm 时，最大容积为 $V(2)=128\ \text{cm}^3$。</p>
+<pre class="mermaid">flowchart LR
+    A["实际问题"] --> B["建立函数与定义域"]
+    B --> C["求导数"]
+    C --> D["解临界点：导数为零或不存在"]
+    D --> E["判断符号并检查端点"]
+    E --> F["解释结果"]</pre>
+<p><em>图：用导数解决最优化问题的一般流程。</em></p>
+<p><strong>小结：</strong> 导数把“变化有多快”转化为可计算的量。解最优化问题时，不能只令 $f'(x)=0$，还须检查不可导点、端点，并确认极值类型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

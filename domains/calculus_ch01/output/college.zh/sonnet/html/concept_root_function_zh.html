@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="root-function">Root Function</h2>
+<p><strong>定义。</strong> 设整数 $n>1$，形如</p>
+$$f(x)=x^{1/n}=\sqrt[n]{x}$$
+<p>的幂函数称为<strong>根函数</strong>。它是 $x^n$ 的反函数：$y=\sqrt[n]{x}\iff y^n=x$（$n$ 为偶数时另要求 $y\ge 0$）。</p>
+<p>$n$ 的奇偶性决定函数的基本性质：</p>
+<p>| $n$ | 定义域 | 值域 | 对称性 | |---|---|---|---| | 偶数 | $[0,\infty)$ | $[0,\infty)$ | 非奇非偶 | | 奇数 | $\mathbb{R}$ | $\mathbb{R}$ | 奇函数 |</p>
+<p>根函数在定义域上连续且严格递增。当 $x\neq 0$ 时，由幂法则得</p>
+$$f'(x)=\frac{1}{n}x^{\frac1n-1}.$$
+<p>当 $x\to 0$ 时 $f'(x)\to\infty$，因此图像在原点处有竖直切线（偶次根只考虑右侧）。当 $x>0$ 时 $f''(x)<0$，图像下凹：函数一直增长，但增长越来越慢。</p>
+<p><strong>例题。</strong> 求 $g(x)=\sqrt[4]{6-2x}$ 的定义域，并解不等式 $g(x)<2$。</p>
+<li>偶次根要求被开方数非负：$6-2x\ge 0$，故 $x\le 3$。</li>
+<li>$t^4$ 在 $t\ge0$ 上递增，两边可同取四次方：$6-2x<16$，故 $x>-5$。</li>
+<li>与定义域取交集，解集为 $(-5,\,3]$。</li>
+<p>注意：若只做第 2 步，会错误地包含 $x>3$ 的部分。</p>
+<p><strong>解题应用：线性近似。</strong> 不用计算器估算 $\sqrt[3]{8.12}$。</p>
+<p>取 $f(x)=x^{1/3}$，选择邻近的完全立方数 $a=8$。此时 $f(8)=2$，且</p>
+$$f'(8)=\frac13\cdot 8^{-2/3}=\frac1{12}.$$
+<p>于是</p>
+$$\sqrt[3]{8.12}\approx f(8)+f'(8)(0.12)=2+\frac{0.12}{12}=2.01.$$
+<p>真实值约为 $2.00995$。由于图像下凹，切线位于曲线上方，所以该估计略微偏大。</p>
+<p><strong>解题策略小结：</strong></p>
+<li>先看 $n$ 的奇偶性，确定定义域；</li>
+<li>解根式方程或不等式时，利用单调性，偶次根须保证两边非负；</li>
+<li>估值时，选取离目标最近的完全 $n$ 次方数作为展开点。</li>
+<pre class="mermaid">flowchart TD
+    A["根函数 x 的 1/n 次幂"] --> B{"n 的奇偶性"}
+    B -->|偶数| C["定义域：x ≥ 0"]
+    B -->|奇数| D["定义域：全体实数"]
+    C --> E["严格递增且连续"]
+    D --> E
+    E --> F["解方程与不等式"]
+    E --> G["线性近似估值"]</pre>
+<p><em>图示：由指数 n 的奇偶性确定定义域，再利用根函数的性质解题。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

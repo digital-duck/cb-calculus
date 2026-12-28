@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives Of Trig Functions | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivatives-of-trig-functions">Derivatives Of Trig Functions</h2>
+<p><strong>定义与公式</strong>（$x$ 必须以<strong>弧度</strong>为单位）：</p>
+<p>| 函数 | 导数 | 函数 | 导数 | |---|---|---|---| | $\sin x$ | $\cos x$ | $\cos x$ | $-\sin x$ | | $\tan x$ | $\sec^2 x$ | $\cot x$ | $-\csc^2 x$ | | $\sec x$ | $\sec x\tan x$ | $\csc x$ | $-\csc x\cot x$ |</p>
+<p>记忆规律：名称以“余”开头的函数（余弦、余切、余割），导数都带负号。公式在各函数有定义处成立。</p>
+<p><strong>定理</strong>：$(\sin x)'=\cos x$。</p>
+<p><strong>证明</strong>：由导数定义与和角公式，</p>
+$$
+\begin{aligned}
+(\sin x)' &= \lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}\\
+&= \sin x\cdot\lim_{h\to0}\frac{\cos h-1}{h}+\cos x\cdot\lim_{h\to0}\frac{\sin h}{h}\\
+&= \sin x\cdot 0+\cos x\cdot 1=\cos x \qquad \blacksquare
+\end{aligned}
+$$
+<p>其中 $\lim\limits_{h\to0}\frac{\sin h}{h}=1$ 可用单位圆面积比较与夹逼定理证明；另一个极限可将分子、分母同乘 $\cos h+1$ 推出。$\cos x$ 的导数同理可得，其余四个由商法则得到。例如：</p>
+$$(\tan x)'=\left(\frac{\sin x}{\cos x}\right)'=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x$$
+<p><strong>例题</strong>：求 $y=x^2\sec(3x)$ 的导数。</p>
+<p>这是乘积，且 $\sec(3x)$ 是复合函数，需同时使用乘法法则与链式法则：</p>
+$$y'=2x\sec(3x)+x^2\cdot 3\sec(3x)\tan(3x)=x\sec(3x)\,\big[2+3x\tan(3x)\big]$$
+<p><strong>解题应用</strong>：观察者站在距火箭发射点 $500$ 米处。火箭竖直上升，当仰角 $\theta=\pi/4$ 时，仰角以 $0.12$ 弧度/秒增大。求此刻火箭的速度。</p>
+<li><strong>建立关系</strong>：设高度为 $y$，则 $y=500\tan\theta$。</li>
+<li><strong>对时间求导</strong>：$\dfrac{dy}{dt}=500\sec^2\theta\cdot\dfrac{d\theta}{dt}$。</li>
+<li><strong>代入数值</strong>：$\sec^2(\pi/4)=2$，故 $\dfrac{dy}{dt}=500\times2\times0.12=120$ 米/秒。</li>
+<p>注意应先求导、后代入。若先代入 $\theta=\pi/4$，$y$ 会变成常数，导数错误地等于零。</p>
+<p><strong>练习</strong>：求 $f(x)=x+2\cos x$ 在 $[0,2\pi]$ 内的水平切线位置。（提示：解 $1-2\sin x=0$，得 $x=\pi/6,\ 5\pi/6$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

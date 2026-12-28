@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties Of Definite Integrals | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="properties-of-definite-integrals">Properties Of Definite Integrals</h2>
+<p><strong>Definition.</strong> For functions $f$ and $g$ integrable on an interval containing $a$, $b$, and $c$, and for any constant $k$:</p>
+<p>| Property | Rule | |---|---| | Zero width | $\int_a^a f(x)\,dx = 0$ | | Reversed limits | $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$ | | Constant multiple | $\int_a^b k f(x)\,dx = k\int_a^b f(x)\,dx$ | | Sum and difference | $\int_a^b [f(x) \pm g(x)]\,dx = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx$ | | Interval splitting | $\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$ |</p>
+<p><strong>Why they hold.</strong> A definite integral is a limit of Riemann sums, $\lim_{n\to\infty}\sum_{i=1}^n f(x_i)\,\Delta x$, where $\Delta x = (b-a)/n$. Swapping $a$ and $b$ changes the sign of $\Delta x$, which reverses the sign of the integral. Constants and sums pass through finite sums and limits, so for constants $k$ and $m$:</p>
+$$\sum (k f(x_i) + m g(x_i))\,\Delta x = k\sum f(x_i)\,\Delta x + m\sum g(x_i)\,\Delta x$$
+<p>Taking the limit proves <strong>linearity</strong>. Interval splitting works even if $c$ lies outside $[a,b]$, because the reversed-limits rule cancels the extra portion.</p>
+<p><strong>Worked example.</strong> Suppose $\int_0^5 f = 7$, $\int_3^5 f = -2$, and $\int_0^3 g = 4$. Find $\int_3^0 [2f(x) - g(x) + 1]\,dx$.</p>
+<li>Split the interval: $\int_0^3 f = \int_0^5 f - \int_3^5 f = 7 - (-2) = 9$.</li>
+<li>Apply linearity, noting that $\int_0^3 1\,dx = 3$:</li>
+$$\int_0^3 (2f - g + 1)\,dx = 2(9) - 4 + 3 = 17$$
+<li>Reverse the limits: the answer is $-17$.</li>
+<p><strong>Problem-solving application.</strong> Splitting is essential when a function's formula changes, as with absolute values. To evaluate $\int_0^5 |x-2|\,dx$, split where $x - 2$ changes sign:</p>
+$$\int_0^5 |x-2|\,dx = \int_0^2 (2-x)\,dx + \int_2^5 (x-2)\,dx = 2 + \frac{9}{2} = \frac{13}{2}$$
+<p>As a geometric check, the graph forms two triangles with areas $\tfrac12(2)(2)$ and $\tfrac12(3)(3)$.</p>
+<p><strong>Common pitfall.</strong> Linearity does <em>not</em> extend to products. For example, $\int_0^1 x \cdot x\,dx = \tfrac13$, but $\left(\int_0^1 x\,dx\right)^2 = \tfrac14$.</p>
+<p><strong>Strategy.</strong> When solving problems with these properties, first match the limits (split or reverse), then separate sums and factor out constants, and only then substitute known values.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

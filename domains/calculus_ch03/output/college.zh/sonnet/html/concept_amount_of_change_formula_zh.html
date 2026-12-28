@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amount Of Change Formula | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="变化量公式">变化量公式</h2>
+<p><strong>定义。</strong> 若函数 $f$ 在 $a$ 处可导，则当 $h$ 很小时，</p>
+$$f(a+h)\approx f(a)+f'(a)\,h$$
+<p>即"新值 ≈ 旧值 + 变化率 × 自变量的改变量"。它来自导数的定义 $f'(a)=\lim_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$：当 $h$ 接近 $0$ 时，差商接近 $f'(a)$，因此函数的变化量 $\Delta f=f(a+h)-f(a)\approx f'(a)h$。几何上，这是在 $a$ 附近用切线代替曲线。</p>
+<p><strong>误差有多大？</strong> 若 $f$ 在以 $a$ 和 $a+h$ 为端点的区间上二阶可导，则由带拉格朗日余项的泰勒定理，存在介于两者之间的 $c$，使得</p>
+$$f(a+h)=f(a)+f'(a)h+\frac{f''(c)}{2}h^2$$
+<p>因此，若该区间上 $|f''|\le M$，则误差不超过 $\dfrac{M}{2}h^2$。$h$ 缩小到十分之一时，这个误差界缩小到百分之一。</p>
+<p><strong>例题：估算 $\sqrt{4.1}$。</strong></p>
+<li>选取函数与基准点：$f(x)=\sqrt{x}$，$a=4$，$h=0.1$。基准点应靠近目标值，且函数值容易计算。</li>
+<li>求导：$f'(x)=\dfrac{1}{2\sqrt{x}}$，故 $f'(4)=\dfrac14$。</li>
+<li>代入公式：$\sqrt{4.1}\approx 2+\dfrac14(0.1)=2.025$。</li>
+<li>检验误差：$f''(x)=-\dfrac14x^{-3/2}$，在 $[4,\,4.1]$ 上 $|f''|\le\dfrac1{32}$，所以误差不超过 $\dfrac{1}{64}(0.1)^2\approx 0.000156$。</li>
+<p>真实值约为 $2.024846$。由于 $f''<0$，曲线位于切线下方，所以估计值偏大。</p>
+<p><strong>解题应用：测量误差的传播。</strong> 测得球的半径为 $10$ cm，误差至多 $\pm 0.05$ cm。体积的误差大约是多少？</p>
+<p>由 $V(r)=\dfrac43\pi r^3$ 得 $V'(r)=4\pi r^2$，因此</p>
+$$|\Delta V|\approx V'(10)\,|h|\le 400\pi(0.05)=20\pi\approx 62.8\ \text{cm}^3$$
+<p>相对误差为</p>
+$$\frac{|\Delta V|}{V}\approx\frac{3|h|}{r}\le 1.5\%$$
+<p>可见半径的相对误差（$0.5\%$）传到体积上大约放大为三倍。</p>
+<p><strong>解题要点：</strong> 先确定 $f$、$a$、$h$（$h$ 可以为负），再计算 $f(a)$ 和 $f'(a)$；涉及三角函数时，$h$ 必须用弧度；最后根据 $f''$ 的符号判断高估还是低估。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

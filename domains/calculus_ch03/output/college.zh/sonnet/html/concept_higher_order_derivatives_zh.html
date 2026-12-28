@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higher Order Derivatives | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="higher-order-derivatives">Higher Order Derivatives</h2>
+<p><strong>定义。</strong> 对函数 $f$ 求导得到 $f'$。若 $f'$ 仍可导，再求导就得到<strong>二阶导数</strong> $f''=(f')'$。一般地，<strong>$n$ 阶导数</strong>由递推关系定义：</p>
+$$f^{(0)}=f,\qquad f^{(n)}=\left(f^{(n-1)}\right)',\quad n\ge 1$$
+<p>莱布尼茨记号写作 $\dfrac{d^n y}{dx^n}$。注意 $\dfrac{d^2y}{dx^2}$ 与 $\left(\dfrac{dy}{dx}\right)^2$ 完全不同：前者是求导两次，后者是一阶导数的平方。</p>
+<p>一阶导数描述变化率，二阶导数描述“变化率的变化率”。在几何上，$f''>0$ 表示图像向上凹，$f''<0$ 表示向下凹。在运动学中，若 $s(t)$ 为位置，则 $s'$、$s''$、$s'''$ 依次为速度、加速度和加加速度（jerk）。</p>
+<p><strong>例题。</strong> 质点位置为 $s(t)=t^3-6t^2+9t$（$t\ge 0$，单位：米、秒）。它何时在加速（速率增大）？</p>
+<p>逐次求导：</p>
+$$v(t)=3t^2-12t+9=3(t-1)(t-3)$$
+$$a(t)=6t-12,\qquad j(t)=6$$
+<p>速率增大的条件是 $v$ 与 $a$ <strong>同号</strong>，而不只是 $a>0$。</p>
+<li>当 $1<t<2$ 时，$v<0$ 且 $a<0$；</li>
+<li>当 $t>3$ 时，$v>0$ 且 $a>0$。</li>
+<p>因此质点在 $(1,2)$ 和 $(3,\infty)$ 上加速。</p>
+<p><strong>解题应用：寻找 $n$ 阶导数的规律。</strong> 设 $f(x)=xe^{2x}$，求 $f^{(10)}(0)$。</p>
+<p>直接求导十次很繁琐。先计算前几项：</p>
+$$f'=(2x+1)e^{2x},\quad f''=(4x+4)e^{2x},\quad f'''=(8x+12)e^{2x}$$
+<p>由此猜想：</p>
+$$f^{(n)}(x)=2^{n-1}(2x+n)e^{2x}$$
+<p><strong>归纳证明：</strong> $n=1$ 时公式成立。假设它对 $n=k$ 成立，则由乘积法则：</p>
+$$f^{(k+1)}(x)=2^{k-1}\left[2e^{2x}+2(2x+k)e^{2x}\right]=2^{k}\,(2x+k+1)e^{2x}$$
+<p>这正是 $n=k+1$ 时的公式。故 $f^{(10)}(0)=2^9\cdot 10=5120$。</p>
+<p><strong>解题策略：</strong> 先算三到四阶，保留能显示规律的因子（不要急于展开），提出猜想后用归纳法验证。另外，$m$ 次多项式的第 $m+1$ 阶及更高阶导数恒为零，识别这一点可以省去大量计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

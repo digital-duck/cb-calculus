@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotient Rule | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quotient-rule">Quotient Rule</h2>
+<p>The <strong>quotient rule</strong> gives the derivative of one function divided by another.</p>
+<p><strong>Theorem.</strong> If $f$ and $g$ are differentiable at $x$ and $g(x)\neq 0$, then</p>
+$$\left(\frac{f}{g}\right)'(x)=\frac{f'(x)\,g(x)-f(x)\,g'(x)}{[g(x)]^2}.$$
+<p>Order matters in the numerator: start with the derivative of the <em>top</em>. Note also that the derivative of a quotient is <strong>not</strong> $f'/g'$.</p>
+<p><strong>Proof.</strong> The change in the quotient is</p>
+$$\frac{f(x+h)}{g(x+h)}-\frac{f(x)}{g(x)}=\frac{f(x+h)g(x)-f(x)g(x+h)}{g(x+h)\,g(x)}.$$
+<p>Add and subtract $f(x)g(x)$ in the numerator, then divide by $h$:</p>
+$$\frac{\dfrac{f(x+h)-f(x)}{h}\,g(x)-f(x)\,\dfrac{g(x+h)-g(x)}{h}}{g(x+h)\,g(x)}.$$
+<p>Now let $h\to 0$. The difference quotients become $f'(x)$ and $g'(x)$. Since differentiability implies continuity, $g(x+h)\to g(x)$, which gives the formula. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Differentiate $y=\dfrac{x^2}{x+1}$ for $x\neq -1$.</p>
+<p>Here $f=x^2$ and $g=x+1$, so $f'=2x$ and $g'=1$. Therefore</p>
+$$y'=\frac{(2x)(x+1)-(x^2)(1)}{(x+1)^2}=\frac{x(x+2)}{(x+1)^2}.$$
+<p>The factored form shows that the tangent line is horizontal at $x=0$ and $x=-2$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A drug's concentration in the bloodstream, in mg/L, is modeled $t$ hours after a dose by</p>
+$$C(t)=\frac{5t}{t^2+4},\quad t\ge 0.$$
+<p><strong>When is the concentration highest?</strong></p>
+<p>Apply the quotient rule:</p>
+$$C'(t)=\frac{5(t^2+4)-5t(2t)}{(t^2+4)^2}=\frac{5(4-t^2)}{(t^2+4)^2}.$$
+<p>The denominator is always positive, so the sign of $C'$ depends only on $4-t^2$. Thus $C$ increases for $0\le t<2$ and decreases for $t>2$. The maximum occurs at $t=2$ hours, where $C(2)=1.25$ mg/L.</p>
+<p><strong>Strategy tip:</strong> Keep the denominator factored, since it often never changes sign. Before using the rule, check whether algebra can simplify the work. For instance, $\dfrac{x^3+1}{x}=x^2+x^{-1}$ can be differentiated term by term.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

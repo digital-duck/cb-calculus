@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surface Area Of Revolution | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="surface-area-of-revolution">Surface Area Of Revolution</h2>
+<h3 id="定义">定义</h3>
+<p>将一段平面曲线绕某条轴旋转一周，扫出的曲面的总面积称为<strong>旋转曲面面积</strong>：</p>
+$$S=\int 2\pi r\,ds,\qquad ds=\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx$$
+<p>其中 $r$ 是曲线上的点到旋转轴的距离，$ds$ 是弧长微元。</p>
+<p><strong>公式从何而来？</strong> 把曲线分割成许多小线段，每段旋转后形成一个圆台侧面（窄带），其面积为 $2\pi\bar r\,\Delta s$（$\bar r$ 为该线段中点到轴的距离）。求和并取极限，即得上述积分。注意这里必须用斜长 $\Delta s$，而不能用水平宽度 $\Delta x$。</p>
+<p>设 $f'$ 在 $[a,b]$ 上连续：</p>
+<li>绕 $x$ 轴：$r=|f(x)|$，故 $S=\int_a^b 2\pi|f(x)|\sqrt{1+[f'(x)]^2}\,dx$</li>
+<li>绕 $y$ 轴（$0\le a<b$）：$r=x$，故 $S=\int_a^b 2\pi x\sqrt{1+[f'(x)]^2}\,dx$</li>
+<h3 id="例题">例题</h3>
+<p><strong>求曲线 $y=\sqrt{x}$（$2\le x\le 6$）绕 $x$ 轴旋转所得的曲面面积。</strong></p>
+<p>先求导：$y'=\dfrac{1}{2\sqrt{x}}$。代入公式并化简：</p>
+$$2\pi\sqrt{x}\sqrt{1+\frac{1}{4x}}=\pi\sqrt{4x+1}$$
+<p>因此</p>
+$$S=\pi\int_2^6\sqrt{4x+1}\,dx=\frac{\pi}{6}(4x+1)^{3/2}\Big|_2^6=\frac{\pi}{6}(125-27)=\frac{49\pi}{3}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 一个抛物面天线由 $y=\dfrac{x^2}{4}$（$0\le x\le 2$，单位：米）绕 $y$ 轴旋转而成。内表面每平方米需涂料 $0.2$ 升，共需多少涂料？</p>
+<p><strong>第一步：确定半径。</strong> 旋转轴是 $y$ 轴，所以 $r=x$，而不是 $y$。</p>
+<p><strong>第二步：列式。</strong> 由 $y'=x/2$ 得</p>
+$$S=\int_0^2 2\pi x\sqrt{1+\frac{x^2}{4}}\,dx$$
+<p><strong>第三步：换元。</strong> 令 $u=1+x^2/4$，则 $x\,dx=2\,du$，积分限变为 $1$ 到 $2$：</p>
+$$S=4\pi\int_1^2\sqrt{u}\,du=\frac{8\pi}{3}\left(2\sqrt2-1\right)\approx 15.32\ \text{m}^2$$
+<p><strong>第四步：作答并检验。</strong> 涂料用量约为 $15.32\times0.2\approx 3.06$ 升。半径为 $2$ 的平面圆盘面积为 $4\pi\approx12.57\ \text{m}^2$，弯曲的碟面应当更大，结果合理。</p>
+<p><strong>解题要诀：</strong> 先画图，认清旋转轴，写出 $r$，再写 $ds$。若积分难以求出原函数，可改用对 $y$ 积分，或采用数值积分。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

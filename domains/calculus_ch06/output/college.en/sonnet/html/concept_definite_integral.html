@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definite Integral | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="definite-integral">Definite Integral</h2>
+<p><strong>Definition.</strong> Divide $[a,b]$ into $n$ subintervals of width $\Delta x = \frac{b-a}{n}$, and choose a sample point $x_i^*$ in each. The <strong>definite integral</strong> of $f$ from $a$ to $b$ is</p>
+$$\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x,$$
+<p>provided this limit exists and is the same for every choice of sample points. We then call $f$ <strong>integrable</strong> on $[a,b]$.</p>
+<p><strong>Integrability theorem.</strong> If $f$ is bounded on $[a,b]$ and has at most finitely many discontinuities there, then $f$ is integrable. So a graph may jump and still have a well-defined integral.</p>
+<p>The integral measures <strong>signed area</strong>: regions above the $x$-axis count positively, and regions below count negatively.</p>
+<p><strong>Worked example.</strong> Evaluate $\int_0^3 (x^2-4)\,dx$ from the definition.</p>
+<p>Since $f$ is continuous, any sample points work. Use right endpoints: $\Delta x = 3/n$ and $x_i = 3i/n$.</p>
+$$\sum_{i=1}^n \left(\frac{9i^2}{n^2}-4\right)\frac{3}{n} = \frac{27}{n^3}\sum_{i=1}^n i^2 - 12$$
+<p>Apply $\sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}$:</p>
+$$= \frac{9}{2}\left(1+\frac1n\right)\left(2+\frac1n\right) - 12 \;\longrightarrow\; 9-12 = -3.$$
+<p>The result is negative because the area below the axis on $[0,2]$, which is $\frac{16}{3}$, exceeds the area above it on $[2,3]$, which is $\frac{7}{3}$.</p>
+<p><strong>Problem-solving application.</strong> A drone's vertical velocity (m/s, upward positive) is</p>
+$$v(t)=\begin{cases}4-2t, & 0\le t<3\\ 3, & 3\le t\le 5.\end{cases}$$
+<p>Find its displacement and the total distance it travels.</p>
+<p><em>Strategy:</em> The jump at $t=3$ does not prevent integration. Split the interval at the jump and wherever $v$ changes sign ($t=2$), then use geometry.</p>
+<li>$[0,2]$: triangle above the axis, $\int = \tfrac12(2)(4) = 4$</li>
+<li>$[2,3]$: triangle below the axis, $\int = -\tfrac12(1)(2) = -1$</li>
+<li>$[3,5]$: rectangle, $\int = (2)(3) = 6$</li>
+<p><strong>Displacement</strong> is the signed area:</p>
+$$\int_0^5 v(t)\,dt = 4-1+6 = 9 \text{ m}.$$
+<p><strong>Distance</strong> counts all motion positively:</p>
+$$\int_0^5 |v(t)|\,dt = 4+1+6 = 11 \text{ m}.$$
+<p><strong>Takeaway:</strong> Before computing, decide whether the question asks for <em>net change</em> (integrate $f$) or <em>total amount</em> (integrate $|f|$). For the latter, locate every sign change first.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washer Method | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="washer-method">Washer Method</h2>
+<h3 id="定义">定义</h3>
+<p>将平面区域绕一条直线旋转，若区域与旋转轴之间留有空隙，所得立体就带有空腔。用垂直于旋转轴的平面去截它，截面是一个<strong>圆环（washer）</strong>。设外半径为 $R(x)$，内半径为 $r(x)$，则截面积为</p>
+$$A(x)=\pi R(x)^2-\pi r(x)^2$$
+<p>把区间 $[a,b]$ 分成许多薄片，每片体积约为 $A(x_i)\,\Delta x$。求和并令 $\Delta x\to 0$，当 $R$ 与 $r$ 连续且 $R(x)\ge r(x)\ge 0$ 时，得</p>
+$$V=\pi\int_a^b\left[R(x)^2-r(x)^2\right]dx$$
+<p>注意：$R$ 和 $r$ 都是<strong>到旋转轴的距离</strong>。若旋转轴是竖直线，则改为对 $y$ 积分。</p>
+<h3 id="例题">例题</h3>
+<p>求由 $y=x$ 与 $y=x^2$ 围成的区域绕 $x$ 轴旋转所得的体积。</p>
+<li><strong>求交点</strong>：由 $x=x^2$ 得 $x=0,1$。</li>
+<li><strong>定半径</strong>：在 $(0,1)$ 上 $x>x^2$，故 $R=x$，$r=x^2$。</li>
+<li><strong>积分</strong>：</li>
+$$V=\pi\int_0^1\left(x^2-x^4\right)dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$$
+<h3 id="解题应用-更换旋转轴">解题应用：更换旋转轴</h3>
+<p>将<strong>同一区域</strong>改为绕直线 $y=2$ 旋转，体积是多少？</p>
+<p>旋转轴现在位于区域上方，因此离轴较远的曲线是下方的 $y=x^2$：</p>
+$$R(x)=2-x^2,\qquad r(x)=2-x$$
+<p>于是</p>
+$$V=\pi\int_0^1\left[(2-x^2)^2-(2-x)^2\right]dx=\pi\int_0^1\left(x^4-5x^2+4x\right)dx$$
+$$V=\pi\left(\frac15-\frac53+2\right)=\frac{8\pi}{15}$$
+<p>体积是原来的 4 倍。区域本身没有变，但它离旋转轴更远，扫过的圆周更长。</p>
+<h3 id="解题清单与常见错误">解题清单与常见错误</h3>
+<li><strong>画图</strong>：标出区域和旋转轴，画一条垂直于轴的代表性线段。</li>
+<li><strong>定半径</strong>：线段远端到轴的距离为 $R$，近端到轴的距离为 $r$。</li>
+<li><strong>选变量</strong>：水平轴用 $dx$，竖直轴用 $dy$，积分限要与变量一致。</li>
+<li><strong>切勿混淆</strong>：被积函数是 $R^2-r^2$，<strong>不是</strong> $(R-r)^2$。</li>
+<li><strong>检验特例</strong>：若区域紧贴旋转轴，则 $r=0$，washer method 就退化为圆盘法（disk method）。</li>
+<p><strong>自测</strong>：将上述区域绕 $y$ 轴旋转。提示：此时 $R=\sqrt{y}$，$r=y$，$0\le y\le 1$。（答案：$\pi/6$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

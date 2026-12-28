@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doubling Time Half Life | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="倍增时间与半衰期">倍增时间与半衰期</h2>
+<p><strong>定义</strong></p>
+<p>设某个量按指数规律变化，$k>0$ 为常数：</p>
+$$y(t)=y_0e^{kt}\ \text{（增长）},\qquad y(t)=y_0e^{-kt}\ \text{（衰减）}$$
+<p><strong>倍增时间</strong> $T_d$ 是增长量变为原来 2 倍所需的时间。<strong>半衰期</strong> $T_{1/2}$ 是衰减量减为原来一半所需的时间。</p>
+<p>以增长为例，从任意时刻 $t$ 出发，要求 $y(t+T_d)=2y(t)$：</p>
+$$y_0e^{k(t+T_d)}=2y_0e^{kt}\;\Longrightarrow\;e^{kT_d}=2\;\Longrightarrow\;T_d=\frac{\ln 2}{k}$$
+<p>衰减情形由 $e^{-kT_{1/2}}=\tfrac12$ 得到同样的形式：$T_{1/2}=\dfrac{\ln 2}{k}$。</p>
+<p>关键在于 $t$ 和 $y_0$ 都被约掉了：<strong>无论从何时开始、当前数量多少，翻倍或减半所需的时间都相同。</strong> 因此模型也可写成</p>
+$$y(t)=y_0\cdot 2^{t/T_d},\qquad y(t)=y_0\left(\tfrac12\right)^{t/T_{1/2}}$$
+<p><strong>例题：碳-14 测年</strong></p>
+<p>碳-14 的半衰期约为 5730 年。某块古木中的碳-14 含量是活体木材的 30%，它距今多少年？</p>
+<p>由 $0.30=\left(\tfrac12\right)^{t/5730}$，两边取对数：</p>
+$$t=5730\times\frac{\ln 0.30}{\ln 0.5}\approx 5730\times 1.737\approx 9950\ \text{年}$$
+<p>检验：经过 1 个半衰期剩 50%，经过 2 个剩 25%。30% 应落在两者之间且接近后者，结果合理。</p>
+<p><strong>解题应用：由数据反推模型</strong></p>
+<p>某细菌培养物初始有 500 个，6 小时后有 4000 个。假设为指数增长，何时达到 $10^5$ 个？</p>
+<li><strong>求倍增时间：</strong> $4000/500=8=2^3$，即 6 小时内翻倍 3 次，故 $T_d=2$ 小时。</li>
+<li><strong>求增长率：</strong> $k=\ln 2/2\approx 0.347\ \text{h}^{-1}$。</li>
+<li><strong>列方程求解：</strong> $500\cdot 2^{t/2}=10^5$，所以 $t=2\log_2 200\approx 15.3$ 小时。</li>
+<p><strong>解题要点</strong></p>
+<li>比值恰为 2 的整数次幂时，直接数翻倍（或减半）次数；否则用对数。</li>
+<li>两个半衰期后剩下的是 $\tfrac14$，而不是零。指数衰减按<strong>比例</strong>减少，而非按固定数量减少。</li>
+<li>$k$ 与 $T$ 的时间单位必须一致。</li>
+<li>实际估算可用"70 法则"：若连续增长率为每期 $r\%$，则 $T_d\approx 70/r$。例如年增长率 5% 时，约 14 年翻一番。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

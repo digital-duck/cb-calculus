@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limit Laws | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="极限运算法则">极限运算法则</h2>
+<p><strong>定义。</strong> 极限运算法则让我们能把复杂函数的极限拆成简单函数的极限。设 $\lim_{x\to a}f(x)=L$，$\lim_{x\to a}g(x)=M$（两者都必须存在且有限），$c$ 为常数，$n$ 为正整数，则：</p>
+<p>| 法则 | 结论（均取 $x\to a$） | |---|---| | 和与差 | $\lim\,[f\pm g]=L\pm M$ | | 常数倍 | $\lim\,[cf]=cL$ | | 乘积 | $\lim\,[fg]=LM$ | | 商 | $\lim\,\dfrac{f}{g}=\dfrac{L}{M}$，要求 $M\neq 0$ | | 幂 | $\lim\,f^n=L^n$ | | 根 | $\lim\,\sqrt[n]{f}=\sqrt[n]{L}$，$n$ 为偶数时要求 $L>0$ |</p>
+<p><strong>和法则的证明。</strong> 任给 $\varepsilon>0$，存在 $\delta_1,\delta_2>0$：当 $0<|x-a|<\delta_1$ 时 $|f(x)-L|<\varepsilon/2$；当 $0<|x-a|<\delta_2$ 时 $|g(x)-M|<\varepsilon/2$。取 $\delta=\min(\delta_1,\delta_2)$，则当 $0<|x-a|<\delta$ 时，由三角不等式，</p>
+$$|(f+g)-(L+M)|\le|f-L|+|g-M|<\varepsilon.\qquad\blacksquare$$
+<p><strong>例题。</strong> 求 $\displaystyle\lim_{x\to2}\frac{3x^2-x+4}{x+1}$。</p>
+<p>分母的极限为 $3\neq0$，可用商法则；分子再用和、差、常数倍与幂法则：</p>
+$$\frac{3\cdot 2^2-2+4}{2+1}=\frac{14}{3}.$$
+<p><strong>解题应用一：处理 $\tfrac00$ 型。</strong> 求 $\displaystyle\lim_{x\to0}\frac{\sqrt{x+9}-3}{x}$。</p>
+<p>分母趋于 $0$，不能直接用商法则。先有理化，当 $x\neq0$ 时：</p>
+$$\frac{\sqrt{x+9}-3}{x}=\frac{x}{x(\sqrt{x+9}+3)}=\frac{1}{\sqrt{x+9}+3}.$$
+<p>极限只关心 $a$ 附近而非 $a$ 处的值，所以两式极限相同。再用根、和、商法则，得 $\dfrac16$。</p>
+<p><strong>解题应用二：反求参数。</strong> 已知 $\displaystyle\lim_{x\to1}\frac{x^2+px+q}{x-1}=5$，求 $p,q$。</p>
+<p>由乘积法则，分子的极限等于 $\lim\dfrac{\text{分子}}{x-1}\cdot\lim\,(x-1)=5\cdot0=0$，故 $1+p+q=0$。于是分子可分解为 $(x-1)(x-q)$，原极限为 $1-q=5$。因此 $q=-4$，$p=3$。</p>
+<p><strong>易错提醒。</strong> 使用法则前先检查前提。例如 $x\to0$ 时，$x\cdot\dfrac1x\to1$，但 $\lim\dfrac1x$ 不存在，若拆成两个极限的乘积，推理就是无效的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Optimization | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="applied-optimization">Applied Optimization</h2>
+<p><strong>应用最优化</strong>是指把现实问题中要"最大化"或"最小化"的量写成函数（称为<strong>目标函数</strong>），再在实际允许的取值范围（<strong>定义域</strong>）内求它的最值。</p>
+<p><strong>理论依据</strong>：由<strong>极值定理</strong>，闭区间 $[a,b]$ 上的连续函数必有最大值和最小值。最值只可能出现在端点或<strong>临界点</strong>（$f'(x)=0$ 或导数不存在处）。若定义域是开区间，且区间内只有一个临界点，那么当该点是局部极小（大）值点时，它也是全局最小（大）值点。</p>
+<p><strong>解题步骤</strong>：① 画图并设变量；② 写出目标函数；③ 用约束条件消元，化为单变量函数；④ 确定定义域；⑤ 求导并检验；⑥ 带单位回答原问题。</p>
+<h3 id="例题-无盖纸盒">例题：无盖纸盒</h3>
+<p>将边长 $12$ cm 的正方形纸板四角各剪去边长为 $x$ 的小正方形，折成无盖盒子。$x$ 取何值时容积最大？</p>
+<p>目标函数与定义域为</p>
+$$V(x)=x(12-2x)^2,\qquad 0\le x\le 6$$
+<p>求导：</p>
+$$V'(x)=(12-2x)(12-6x)=0\ \Rightarrow\ x=2 \text{ 或 } x=6$$
+<p>比较 $V(0)=0$、$V(2)=128$、$V(6)=0$，可知剪去边长 $2$ cm 时容积最大，为 $128\ \text{cm}^3$。</p>
+<h3 id="应用-最省材料的易拉罐">应用：最省材料的易拉罐</h3>
+<p>要制造容积为 $V$ 的封闭圆柱罐，怎样设计最省材料？</p>
+<p>设底面半径为 $r$，高为 $h$。约束条件 $V=\pi r^2h$ 给出 $h=V/(\pi r^2)$，因此表面积为</p>
+$$S(r)=2\pi r^2+2\pi rh=2\pi r^2+\frac{2V}{r},\qquad r>0$$
+<p>令导数为零：</p>
+$$S'(r)=4\pi r-\frac{2V}{r^2}=0\ \Rightarrow\ r^3=\frac{V}{2\pi}$$
+<p>又因 $S''(r)=4\pi+\dfrac{4V}{r^3}>0$，该点是全局最小值点。代回约束可得 $h=2r$，即<strong>高等于直径</strong>。当 $V=355\ \text{cm}^3$ 时，$r\approx 3.84$ cm，$h\approx 7.67$ cm。</p>
+<p><strong>动手练习</strong>：实际的易拉罐通常更"瘦高"。假设顶盖和底面单位面积的成本是侧面的 $k$ 倍（$k>1$），请重新建立成本函数，并证明最优形状满足 $h=2kr$。这说明：目标函数必须反映真正要优化的量，"材料面积最小"未必等于"成本最低"。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

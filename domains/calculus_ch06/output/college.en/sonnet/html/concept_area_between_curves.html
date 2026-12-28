@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Between Curves | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="area-between-curves">Area Between Curves</h2>
+<p><strong>Definition.</strong> Suppose $f$ and $g$ are continuous on $[a,b]$. The area of the region between their graphs over this interval is</p>
+$$A=\int_a^b |f(x)-g(x)|\,dx.$$
+<p>If $f(x)\ge g(x)$ throughout, this becomes $A=\int_a^b [f(x)-g(x)]\,dx$: <strong>top minus bottom</strong>.</p>
+<p><strong>Why it works.</strong> Slice $[a,b]$ into $n$ strips of width $\Delta x$. Each strip is nearly a rectangle with height $|f(x_i^<em>)-g(x_i^</em>)|$, where $x_i^*$ is a sample point in the strip. Adding the rectangles and refining the slices gives</p>
+$$A=\lim_{n\to\infty}\sum_{i=1}^{n}|f(x_i^*)-g(x_i^*)|\,\Delta x,$$
+<p>which is the definite integral above. The formula holds even when the curves lie below the $x$-axis, because only the vertical distance between them matters.</p>
+<p><strong>Worked example.</strong> Find the area enclosed by $y=x+2$ and $y=x^2$.</p>
+<li><strong>Find the intersections:</strong> $x^2=x+2$ gives $(x-2)(x+1)=0$, so $x=-1$ and $x=2$.</li>
+<li><strong>Identify the top curve:</strong> at $x=0$, the line gives $2$ and the parabola gives $0$, so the line is on top.</li>
+<li><strong>Integrate:</strong></li>
+$$A=\int_{-1}^{2}(x+2-x^2)\,dx=\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}=\frac{10}{3}-\left(-\frac{7}{6}\right)=\frac{9}{2}.$$
+<p><strong>Problem-solving: curves that cross.</strong> Find the area between $y=\sin x$ and $y=\cos x$ on $[0,\pi]$.</p>
+<p>The curves cross at $x=\pi/4$. Cosine is on top before this point and sine is on top after it, so split the integral:</p>
+$$A=\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi}(\sin x-\cos x)\,dx$$
+$$=(\sqrt2-1)+(\sqrt2+1)=2\sqrt2.$$
+<p>Without the split, $\int_0^\pi(\cos x-\sin x)\,dx=-2$. This is a <em>net</em> signed difference, in which regions cancel, not an area.</p>
+<p><strong>Choosing the slicing direction.</strong> When boundaries are more naturally written as functions of $y$, use horizontal strips and integrate <strong>right minus left</strong>:</p>
+$$A=\int_c^d [x_{\text{right}}(y)-x_{\text{left}}(y)]\,dy.$$
+<p>For the region between $x=y^2$ and $x=2-y^2$, the curves meet at $y=\pm1$, so</p>
+$$A=\int_{-1}^{1}(2-2y^2)\,dy=\frac{8}{3}.$$
+<p>Vertical strips would require two separate integrals here.</p>
+<p><strong>Strategy:</strong> sketch the region, find the intersections, choose a slicing direction, and split wherever the boundary curves change.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

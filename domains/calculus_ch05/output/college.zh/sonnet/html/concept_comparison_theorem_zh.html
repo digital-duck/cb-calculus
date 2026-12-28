@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparison Theorem | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="comparison-theorem">Comparison Theorem</h2>
+<p><strong>比较定理</strong>说明：在同一区间上，被积函数的大小关系会传递给定积分。它使我们即使求不出原函数，也能估计积分的大小。</p>
+<p><strong>定理</strong> 设 $f,g$ 在 $[a,b]$ 上可积（$a<b$），且对所有 $x\in[a,b]$ 都有 $f(x)\ge g(x)$，则</p>
+$$\int_a^b f(x)\,dx \ge \int_a^b g(x)\,dx .$$
+<p><strong>证明</strong> 令 $h=f-g\ge 0$。$h$ 的任一黎曼和 $\sum h(x_i^*)\,\Delta x$ 的每一项都非负，故其极限 $\int_a^b h\,dx\ge 0$。再由积分的线性性质即得结论。$\qquad\blacksquare$</p>
+<p><strong>两个常用推论</strong></p>
+<li>若 $m\le f(x)\le M$，则 $m(b-a)\le\int_a^b f\,dx\le M(b-a)$。</li>
+<li>若 $f$ 可积，则 $\left|\int_a^b f\,dx\right|\le\int_a^b |f|\,dx$。</li>
+<p>注意：逆命题不成立。积分较大，并不意味着函数处处较大。另外，若积分上下限颠倒，不等号方向也随之改变。</p>
+<h3 id="例题">例题</h3>
+<p>估计 $I=\displaystyle\int_0^1 e^{-x^2}dx$。该被积函数没有初等原函数。</p>
+<p>利用不等式 $e^t\ge 1+t$：取 $t=-x^2$，得 $e^{-x^2}\ge 1-x^2$；取 $t=x^2$ 再取倒数，得 $e^{-x^2}\le \dfrac{1}{1+x^2}$。因此</p>
+$$\int_0^1(1-x^2)\,dx\le I\le\int_0^1\frac{dx}{1+x^2},$$
+<p>即</p>
+$$\frac{2}{3}\le I\le\frac{\pi}{4}.$$
+<p>实际值 $I\approx 0.7468$，确实落在该范围内。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong> 设 $I_n=\displaystyle\int_0^1\frac{x^n}{1+x}\,dx$，求 $\lim_{n\to\infty}I_n$。</p>
+<p><strong>思路</strong> 直接积分很繁琐。保留决定极限行为的因子 $x^n$，只对“麻烦”的因子 $\dfrac{1}{1+x}$ 放缩。</p>
+<p>在 $[0,1]$ 上有 $\dfrac12\le\dfrac{1}{1+x}\le 1$，故</p>
+$$\frac{x^n}{2}\le\frac{x^n}{1+x}\le x^n .$$
+<p>逐项积分得</p>
+$$\frac{1}{2(n+1)}\le I_n\le\frac{1}{n+1}.$$
+<p>由夹逼定理，$\displaystyle\lim_{n\to\infty}I_n=0$。上述界还表明 $I_n$ 趋于零的速度与 $1/n$ 同阶。</p>
+<p><strong>解题步骤小结</strong>：① 确认积分区间及上下限顺序；② 寻找易于积分的上、下界函数；③ 验证不等式在整个区间上成立；④ 分别积分。若估计太粗，可选取更贴近原函数的界，或将区间分段处理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

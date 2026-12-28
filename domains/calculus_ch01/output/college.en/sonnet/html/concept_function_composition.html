@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function Composition | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="function-composition">Function Composition</h2>
+<p><strong>Definition.</strong> Let $f: A \to B$ and $g: B \to C$. The <strong>composition</strong> $g \circ f: A \to C$ is the function</p>
+$$(g \circ f)(x) = g(f(x)).$$
+<p>Read it from the inside out: $f$ acts first, then $g$ acts on the result. When $f$ and $g$ are real functions given by formulas, the domain of $g \circ f$ consists of every $x$ such that</p>
+<li>$x$ is in the domain of $f$, and</li>
+<li>$f(x)$ is in the domain of $g$.</li>
+<p>Order matters: in general, $g \circ f \neq f \circ g$. Grouping, however, does not. Composition is <strong>associative</strong>, since both $(h \circ g) \circ f$ and $h \circ (g \circ f)$ send $x$ to $h(g(f(x)))$.</p>
+<p><strong>Worked example.</strong> Let $f(x) = 2x + 1$ and $g(x) = x^2$. Then</p>
+$$(g \circ f)(x) = g(2x+1) = (2x+1)^2,$$
+$$(f \circ g)(x) = f(x^2) = 2x^2 + 1.$$
+<p>At $x = 3$, the first gives $49$ and the second gives $19$. Swapping the order produces a different function.</p>
+<p><strong>Problem-solving application 1: finding a domain.</strong> Let $f(x) = \sqrt{x}$ and $g(x) = \dfrac{1}{x-2}$. Find the domain of $g \circ f$.</p>
+$$(g \circ f)(x) = \frac{1}{\sqrt{x} - 2}$$
+<p>The inner function requires $x \ge 0$. The outer function forbids an input of $2$, so $\sqrt{x} \neq 2$, which means $x \neq 4$. The domain is $[0, 4) \cup (4, \infty)$.</p>
+<p><strong>Problem-solving application 2: linking rates of change.</strong> A circular ripple has radius $r(t) = 3t$ centimeters after $t$ seconds. Its area is $A(r) = \pi r^2$. When does the area reach $144\pi \text{ cm}^2$?</p>
+<p>Area depends on radius, and radius depends on time, so compose:</p>
+$$(A \circ r)(t) = \pi (3t)^2 = 9\pi t^2.$$
+<p>Setting $9\pi t^2 = 144\pi$ gives $t^2 = 16$. Since time is nonnegative, $t = 4$ seconds.</p>
+<p><strong>Strategy: decomposing.</strong> You can also run composition backward. To analyze $H(x) = \sqrt{x^2 + 5}$, write $H = g \circ f$ with inner function $f(x) = x^2 + 5$ and outer function $g(u) = \sqrt{u}$. Recognizing this inner–outer structure is the key first step when applying the chain rule in calculus.</p>
+<p><strong>Try it.</strong> For $f(x) = x - 3$ and $g(x) = \sqrt{x}$, compare the domains of $g \circ f$ and $f \circ g$. (You should get $[3, \infty)$ and $[0, \infty)$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

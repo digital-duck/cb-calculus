@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Left Endpoint Approximation | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="left-endpoint-approximation">Left Endpoint Approximation</h2>
+<p><strong>Definition.</strong> Let $f$ be a function on $[a,b]$. Divide the interval into $n$ subintervals of equal width $\Delta x = \dfrac{b-a}{n}$, with grid points $x_i = a + i\,\Delta x$. The <strong>left endpoint approximation</strong> is</p>
+$$\int_a^b f(x)\,dx \approx L_n = \sum_{i=0}^{n-1} f(x_i)\,\Delta x .$$
+<p>Each term is the area of a rectangle whose height is the value of $f$ at the left edge of its subinterval. The sum starts at $x_0 = a$ and stops at $x_{n-1}$, so $f(b)$ is never used. If $f$ takes negative values, those terms count as negative (signed) area.</p>
+<p><strong>Worked example.</strong> Estimate $\int_0^2 x^2\,dx$ with $n=4$.</p>
+<p>Here $\Delta x = 0.5$ and the left endpoints are $0, 0.5, 1, 1.5$:</p>
+$$L_4 = 0.5\,(0 + 0.25 + 1 + 2.25) = 1.75 .$$
+<p>The exact value is $\tfrac{8}{3} \approx 2.667$. The estimate is low because $x^2$ is increasing, so each rectangle lies under the curve.</p>
+<p><strong>Error bound.</strong> If $f$ is increasing on $[a,b]$, then on each subinterval $f(x_i) \le f(x) \le f(x_{i+1})$. Summing the areas gives $L_n \le \int_a^b f \le R_n$, where $R_n$ is the right endpoint sum. The difference $R_n - L_n$ telescopes, so</p>
+$$0 \le \int_a^b f(x)\,dx - L_n \le [f(b)-f(a)]\,\Delta x .$$
+<p>For decreasing $f$, the inequalities reverse and $L_n$ is an overestimate. In general, if $|f'(x)| \le M$, then $\left|\int_a^b f - L_n\right| \le \dfrac{M(b-a)^2}{2n}$. The error is $O(1/n)$: doubling $n$ roughly halves it.</p>
+<p><strong>Problem-solving application.</strong> A car's speed, increasing throughout, is recorded every 2 seconds:</p>
+<p>| $t$ (s) | 0 | 2 | 4 | 6 | |---|---|---|---|---| | $v$ (m/s) | 5 | 9 | 14 | 20 |</p>
+<p>Estimate the distance traveled and bound the error.</p>
+<p>No formula for $v$ is needed:</p>
+$$L_3 = 2\,(5+9+14) = 56 \text{ m}.$$
+<p>Because $v$ is increasing, this is a lower bound. The error is at most $(20-5)(2) = 30$ m, so the true distance lies between $56$ m and $86$ m.</p>
+<p><strong>Planning accuracy.</strong> How many rectangles guarantee an error of at most $0.01$ for $\int_0^2 x^2\,dx$? Since $x^2$ is increasing,</p>
+$$[f(2)-f(0)]\cdot\frac{2}{n} = \frac{8}{n} \le 0.01 \quad\Longrightarrow\quad n \ge 800 .$$
+<p>This slow convergence is why the midpoint, trapezoidal, and Simpson's rules are preferred when high precision matters.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

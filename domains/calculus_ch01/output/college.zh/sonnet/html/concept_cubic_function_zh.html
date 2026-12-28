@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cubic Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cubic-function-三次函数">Cubic Function（三次函数）</h2>
+<p><strong>定义</strong>　三次函数是形如</p>
+$$f(x)=ax^3+bx^2+cx+d\qquad(a\neq 0)$$
+<p>的多项式函数。当 $a>0$ 时，图像左端趋于 $-\infty$，右端趋于 $+\infty$；$a<0$ 时相反。由于两端符号相反且函数连续，由介值定理可知，三次函数<strong>至少有一个实零点</strong>。</p>
+<p>其导数 $f'(x)=3ax^2+2bx+c$ 是二次函数，因此：</p>
+<li>若 $b^2-3ac>0$：有一个极大值和一个极小值；</li>
+<li>若 $b^2-3ac\le 0$：函数单调，没有极值。</li>
+<p><strong>对称性定理</strong>　图像关于拐点中心对称，拐点横坐标为 $h=-\dfrac{b}{3a}$。</p>
+<p><em>证明</em>：令 $x=h+t$ 并展开，$t^2$ 项的系数为 $3ah+b=0$，故 $f(h+t)=at^3+pt+f(h)$，其中 $p=f'(h)$。右边除常数项外是 $t$ 的奇函数，所以 $f(h+t)+f(h-t)=2f(h)$。$\blacksquare$</p>
+<p><strong>例题</strong>　分析 $f(x)=x^3-6x^2+9x$。</p>
+<li><strong>零点</strong>：$f(x)=x(x-3)^2$，零点为 $0$ 和 $3$（二重根，图像在此与 $x$ 轴相切）。</li>
+<li><strong>极值</strong>：$f'(x)=3(x-1)(x-3)$。导数符号依次为正、负、正，故极大值 $f(1)=4$，极小值 $f(3)=0$。</li>
+<li><strong>拐点</strong>：$f''(x)=6x-12=0$，得拐点 $(2,2)$。它恰是两个极值点的中点，符合对称性定理。</li>
+<p><strong>进一步提问</strong>：方程 $f(x)=k$ 有几个实根？用水平线 $y=k$ 去截图像：当 $0<k<4$ 时有三个根；当 $k=0$ 或 $4$ 时有两个不同的根；其他情况只有一个根。</p>
+<p><strong>解题应用：最大容积</strong>　将边长 $12\text{ cm}$ 的正方形纸板四角各剪去边长为 $x$ 的小正方形，折成无盖盒子。$x$ 取何值时容积最大？</p>
+<p><strong>建模</strong>：盒底边长为 $12-2x$，高为 $x$，所以</p>
+$$V(x)=x(12-2x)^2=4x^3-48x^2+144x,\qquad 0<x<6$$
+<p><strong>求解</strong>：$V'(x)=12(x-2)(x-6)$。定义域内唯一的临界点是 $x=2$，且 $V'$ 在此由正变负。</p>
+<p><strong>结论</strong>：剪去边长 $2\text{ cm}$ 的小正方形时，容积最大，为 $V(2)=128\text{ cm}^3$。</p>
+<p><strong>方法要点</strong>：解三次函数应用题时，依次完成“建立模型、确定定义域、求导、判断符号”。不能忽略定义域：当 $x>6$ 时，$V(x)$ 可以任意大，但这样的盒子根本做不出来。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

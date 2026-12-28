@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives Of Trig Functions | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivatives-of-trig-functions">Derivatives Of Trig Functions</h2>
+<p>The derivative of a trigonometric function gives its instantaneous rate of change. When $x$ is measured in <strong>radians</strong>:</p>
+<p>| $f(x)$ | $f'(x)$ | $f(x)$ | $f'(x)$ | |---|---|---|---| | $\sin x$ | $\cos x$ | $\cos x$ | $-\sin x$ | | $\tan x$ | $\sec^2 x$ | $\cot x$ | $-\csc^2 x$ | | $\sec x$ | $\sec x\tan x$ | $\csc x$ | $-\csc x\cot x$ |</p>
+<p><strong>Theorem.</strong> $\dfrac{d}{dx}\sin x=\cos x$.</p>
+<p><strong>Proof.</strong> Apply the limit definition and the angle-addition formula:</p>
+$$\frac{d}{dx}\sin x=\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}$$
+$$=\lim_{h\to0}\left[\sin x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\sin h}{h}\right]$$
+<p>Two standard limits, $\lim_{h\to0}\frac{\sin h}{h}=1$ and $\lim_{h\to0}\frac{\cos h-1}{h}=0$, reduce this to $\cos x$. $\blacksquare$</p>
+<p>The cosine formula follows the same way. The other four come from the quotient rule. For example:</p>
+$$\frac{d}{dx}\left(\frac{\sin x}{\cos x}\right)=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x$$
+<p>Notice that the derivatives of the "co-" functions (cosine, cotangent, cosecant) all carry a negative sign.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the slope of $y=x^2\sec x$ at $x=\pi$.</p>
+<p>By the product rule,</p>
+$$y'=2x\sec x+x^2\sec x\tan x$$
+<p>Since $\sec\pi=-1$ and $\tan\pi=0$, the slope is $y'(\pi)=-2\pi$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A camera on the ground, $500$ m from a launch pad, tracks a rocket rising vertically. When the camera's elevation angle is $\pi/4$, the angle is increasing at $0.1$ rad/s. How fast is the rocket climbing?</p>
+<p><strong>Model.</strong> If $h$ is the rocket's height and $\theta$ the elevation angle, then</p>
+$$h=500\tan\theta$$
+<p><strong>Differentiate</strong> with respect to time, using the chain rule:</p>
+$$\frac{dh}{dt}=500\sec^2\theta\cdot\frac{d\theta}{dt}$$
+<p><strong>Substitute</strong> after differentiating. Since $\sec^2(\pi/4)=2$,</p>
+$$\frac{dh}{dt}=500(2)(0.1)=100\text{ m/s}$$
+<p><strong>Interpret.</strong> Because of the $\sec^2\theta$ factor, the same angular rate corresponds to a much greater rocket speed at steeper angles. At $\theta=\pi/3$, where $\sec^2\theta=4$, it would mean $200$ m/s.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

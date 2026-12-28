@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Related Rates | Calculus Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="related-rates">Related Rates</h2>
+<p><strong>相关变化率</strong>问题研究多个随时间变化的量：如果它们满足某个方程，它们的变化率也必然相互制约。设 $x(t)$、$y(t)$ 可导，且恒满足 $F(x,y)=0$，其中 $F$ 具有连续偏导数。两边对 $t$ 求导，由链式法则得</p>
+$$\frac{\partial F}{\partial x}\frac{dx}{dt}+\frac{\partial F}{\partial y}\frac{dy}{dt}=0$$
+<p>因此，已知一个变化率，且它在方程中另一变化率的系数不为零时，就能求出另一个。</p>
+<p><strong>解题步骤：</strong></p>
+<li>画图，定义变量，区分常量与变量。</li>
+<li>写出<strong>任意时刻</strong>都成立的关系式。</li>
+<li>对 $t$ 求导。</li>
+<li><strong>求导之后</strong>才代入特定时刻的数值。</li>
+<li>检查符号与单位。</li>
+<h3 id="例题-滑动的梯子">例题：滑动的梯子</h3>
+<p>长 $5\text{ m}$ 的梯子靠在竖直墙上，底端以 $1\text{ m/s}$ 的速率远离墙。当底端距墙 $3\text{ m}$ 时，顶端下滑多快？</p>
+<p>设底端到墙的距离为 $x$，顶端高度为 $y$，则</p>
+$$x^2+y^2=25$$
+<p>求导：</p>
+$$2x\frac{dx}{dt}+2y\frac{dy}{dt}=0\quad\Longrightarrow\quad\frac{dy}{dt}=-\frac{x}{y}\frac{dx}{dt}$$
+<p>当 $x=3$ 时，$y=4$，故 $\dfrac{dy}{dt}=-\dfrac34\text{ m/s}$。负号表示高度在减小，即顶端以 $0.75\text{ m/s}$ 下滑。</p>
+<h3 id="应用-圆锥形水箱">应用：圆锥形水箱</h3>
+<p>一个顶点朝下的圆锥形水箱，高 $10\text{ m}$，顶部半径 $5\text{ m}$，以 $3\text{ m}^3/\text{min}$ 注水。水深 $4\text{ m}$ 时，水面上升多快？</p>
+<p>水的体积为 $V=\frac13\pi r^2h$，其中 $r$ 和 $h$ 都在变化。由相似三角形，$\dfrac{r}{h}=\dfrac{5}{10}$，即 $r=\dfrac h2$。先消去 $r$：</p>
+$$V=\frac{\pi h^3}{12}\quad\Longrightarrow\quad\frac{dV}{dt}=\frac{\pi h^2}{4}\frac{dh}{dt}$$
+<p>代入 $h=4$、$\dfrac{dV}{dt}=3$：</p>
+$$\frac{dh}{dt}=\frac{3}{4\pi}\approx0.24\text{ m/min}$$
+<p><strong>结果解读：</strong> $\dfrac{dh}{dt}=\dfrac{12}{\pi h^2}$ 表明，即使注水速率恒定，水位上升速率也并不恒定。水越深，水面面积越大，水位上升越慢。</p>
+<p><strong>常见错误：</strong> 若在求导前就把 $h=4$ 代入体积公式，$V$ 会变成常数，导数为零，从而丢失全部变化信息。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch4: Chapter 4. Applications of Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

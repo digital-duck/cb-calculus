@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Formula | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quadratic-formula">Quadratic Formula</h2>
+<h3 id="定义">定义</h3>
+<p>对于一元二次方程 $ax^2+bx+c=0$（$a,b,c$ 为实数，$a\neq 0$），它的根由<strong>求根公式</strong>给出：</p>
+$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
+<p>其中 $\Delta=b^2-4ac$ 称为<strong>判别式</strong>，它决定根的类型：</p>
+<li>$\Delta>0$：两个不同的实根；</li>
+<li>$\Delta=0$：一个二重实根 $x=-\dfrac{b}{2a}$；</li>
+<li>$\Delta<0$：没有实根，有一对共轭复根。</li>
+<h3 id="推导-配方法">推导（配方法）</h3>
+<p>因为 $a\neq0$，方程两边除以 $a$ 并移项：</p>
+$$x^2+\frac{b}{a}x=-\frac{c}{a}$$
+<p>两边同时加上 $\left(\dfrac{b}{2a}\right)^2$，左边成为完全平方：</p>
+$$\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$$
+<p>两边开平方（$\pm$ 号已涵盖 $a$ 的正负两种情况），再减去 $\dfrac{b}{2a}$，即得求根公式。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>解方程 $2x^2-4x-3=0$。</p>
+<p>这里 $a=2,\ b=-4,\ c=-3$，注意要连同符号一起代入。</p>
+$$\Delta=(-4)^2-4(2)(-3)=40>0$$
+$$x=\frac{4\pm\sqrt{40}}{4}=\frac{2\pm\sqrt{10}}{2}$$
+<p><strong>检验</strong>：两根之和应为 $-\dfrac{b}{a}=2$，两根之积应为 $\dfrac{c}{a}=-\dfrac{3}{2}$。所得结果均满足。</p>
+<h3 id="解题应用-抛体运动">解题应用：抛体运动</h3>
+<p>一个小球抛出后的高度（单位：米）为 $h(t)=-5t^2+20t+2$，时间 $t$ 的单位为秒。</p>
+<p><strong>问题一：小球何时位于 17 米高处？</strong></p>
+<p>令 $h(t)=17$，整理得 $-5t^2+20t-15=0$。先两边除以 $-5$ 以简化计算：$t^2-4t+3=0$。于是</p>
+$$t=\frac{4\pm\sqrt{16-12}}{2}=1\ \text{或}\ 3$$
+<p>两个解都有意义：第 1 秒是上升时经过，第 3 秒是下落时经过。</p>
+<p><strong>问题二：小球最高能到多高？</strong></p>
+<p>设高度为 $H$，则 $-5t^2+20t+(2-H)=0$。小球能达到该高度，当且仅当方程有实根：</p>
+$$\Delta=400+20(2-H)\ge 0\quad\Longrightarrow\quad H\le 22$$
+<p>所以最大高度为 22 米。此时 $\Delta=0$，对应唯一时刻 $t=2$ 秒。</p>
+<p><strong>解题要点</strong>：先化为标准形式，再确认 $a,b,c$ 及其符号，然后计算 $\Delta$，最后根据实际情境检验根是否合理（例如舍去抛出前的负时间）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disk Method | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="disk-method">Disk Method</h2>
+<h3 id="定义">定义</h3>
+<p>把平面区域绕某条轴旋转一周，得到<strong>旋转体</strong>。若区域由曲线 $y=R(x)\ge 0$、$x$ 轴、直线 $x=a$ 和 $x=b$ 围成（$R$ 在 $[a,b]$ 上连续），绕 $x$ 轴旋转，则垂直于 $x$ 轴的每个截面都是半径为 $R(x)$ 的圆盘。<strong>圆盘法</strong>（disk method）是切片法的特例：</p>
+$$V=\int_a^b \pi\,[R(x)]^2\,dx$$
+<p><strong>推导思路：</strong> 将 $[a,b]$ 分成 $n$ 段，宽度 $\Delta x=\frac{b-a}{n}$。每一薄片近似为圆柱，体积为 $\pi [R(x_i^*)]^2\Delta x$。求和后令 $n\to\infty$，黎曼和的极限即为上述积分。</p>
+<pre class="mermaid">flowchart LR
+    A["确定旋转轴"] --> B["垂直于轴切片"]
+    B --> C["写出半径 R"]
+    C --> D["圆盘面积 πR²"]
+    D --> E["沿轴方向积分"]</pre>
+<p><em>图：圆盘法的解题步骤。</em></p>
+<p>若绕 $y$ 轴旋转，区域由 $x=R(y)\ge 0$、$y$ 轴、$y=c$ 和 $y=d$ 围成，则改为对 $y$ 积分：$V=\int_c^d \pi [R(y)]^2\,dy$。</p>
+<h3 id="例题">例题</h3>
+<p>求 $y=\sqrt{x}$（$0\le x\le 4$）与 $x$ 轴所围区域绕 $x$ 轴旋转所得体积。</p>
+<p>半径 $R(x)=\sqrt{x}$，因此</p>
+$$V=\pi\int_0^4 x\,dx=\pi\left[\frac{x^2}{2}\right]_0^4=8\pi$$
+<p><strong>合理性检验：</strong> 外接圆柱半径为 $2$、高为 $4$，体积为 $16\pi$。所得旋转抛物体恰为其一半，结果合理。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 一个碗的内壁由 $y=x^2$（$0\le x\le 2$）绕 $y$ 轴旋转而成，单位为分米。水深为 $h$（$0\le h\le 4$）时，水的体积是多少？若以每分钟 $2$ 升的速率注水，水深 $1$ 分米时水面上升多快？</p>
+<p><strong>分析：</strong> 旋转轴是 $y$ 轴，所以水平切片。半径是点到 $y$ 轴的距离 $x=\sqrt{y}$。</p>
+$$V(h)=\int_0^h \pi y\,dy=\frac{\pi h^2}{2}$$
+<p>两边对时间 $t$ 求导：</p>
+$$\frac{dV}{dt}=\pi h\,\frac{dh}{dt}$$
+<p>因为 $1$ 升 $=1$ 立方分米，代入 $\dfrac{dV}{dt}=2$、$h=1$，得</p>
+$$\frac{dh}{dt}=\frac{2}{\pi}\approx 0.64\ \text{分米/分钟}$$
+<p><strong>常见错误：</strong></p>
+<li>忘记将半径平方，或漏掉 $\pi$。</li>
+<li>积分变量与旋转轴不匹配。</li>
+<li>绕直线 $y=k$ 旋转时，半径应为 $|R(x)-k|$，而不是 $R(x)$。</li>
+<li>区域与旋转轴之间有空隙时，截面是圆环，应改用<strong>垫圈法</strong>：$V=\pi\int_a^b\left(R_{\text{外}}^2-R_{\text{内}}^2\right)dx$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrals Logarithmic Functions | Calculus Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="integrals-logarithmic-functions">Integrals Logarithmic Functions</h2>
+<h3 id="定义">定义</h3>
+<p>幂函数积分公式 $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$ 在 $n=-1$ 时分母为零，因此不适用。这个缺口由自然对数填补：</p>
+$$\int \frac{1}{x}\,dx=\ln|x|+C \qquad (x\neq 0)$$
+<p><strong>为什么有绝对值？</strong> 当 $x>0$ 时，$(\ln x)'=\dfrac1x$；当 $x<0$ 时，由链式法则，$[\ln(-x)]'=\dfrac{-1}{-x}=\dfrac1x$。两种情形合并即得 $\ln|x|$。由于定义域在 $0$ 处断开，两个区间上的常数 $C$ 可以不同；定积分区间也不能跨过 $0$。</p>
+<p>由换元 $u=g(x)$ 可得最常用的推广形式：</p>
+$$\int \frac{g'(x)}{g(x)}\,dx=\ln|g(x)|+C$$
+<p>其他底数的情形与 $\ln x$ 本身的积分为：</p>
+$$\int \frac{1}{x\ln a}\,dx=\log_a|x|+C \quad (a>0,\ a\neq1),\qquad \int \ln x\,dx=x\ln x-x+C$$
+<p>后者由分部积分得到：取 $u=\ln x$，$dv=dx$，则 $\int \ln x\,dx=x\ln x-\int x\cdot\dfrac1x\,dx$。</p>
+<pre class="mermaid">flowchart TD
+    A["观察被积函数"] --> B{"分子是否为分母导数的常数倍？"}
+    B -->|是| C["换元：结果为对数"]
+    B -->|否| D{"是否含有对数因子？"}
+    D -->|"含 ln x 与 1/x"| E["令 u = ln x"]
+    D -->|"单独的 ln x"| F["分部积分"]
+    D -->|否| G["先化简，如多项式除法"]</pre>
+<p><em>图：对数类积分的方法选择流程。</em></p>
+<h3 id="例题">例题</h3>
+<p>求 $\displaystyle\int_0^2 \frac{x}{x^2+1}\,dx$。</p>
+<p>令 $u=x^2+1$，则 $du=2x\,dx$；积分限变为 $u=1$ 到 $u=5$：</p>
+$$\int_0^2 \frac{x}{x^2+1}\,dx=\frac12\int_1^5\frac{du}{u}=\frac12\ln 5\approx 0.805$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某药物的清除速率为 $r(t)=\dfrac{12}{2t+3}$（毫克/小时）。多长时间后累计清除 $6$ 毫克？</p>
+<p><strong>建模：</strong> 累计量是速率的积分：</p>
+$$\int_0^T\frac{12}{2t+3}\,dt=6\ln(2t+3)\Big|_0^T=6\ln\frac{2T+3}{3}$$
+<p><strong>求解：</strong> 令 $6\ln\dfrac{2T+3}{3}=6$，得 $\dfrac{2T+3}{3}=e$，故</p>
+$$T=\frac{3(e-1)}{2}\approx 2.58\ \text{小时}$$
+<p><strong>检验：</strong> 初始速率为 $4$ 毫克/小时且持续下降，所以所需时间应超过 $6/4=1.5$ 小时，结果合理。</p>
+<p><strong>自测：</strong> 计算 $\displaystyle\int\frac{(\ln x)^2}{x}\,dx$。注意结果不是对数的对数：令 $u=\ln x$，得 $\dfrac{(\ln x)^3}{3}+C$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch5: Chapter 5. Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

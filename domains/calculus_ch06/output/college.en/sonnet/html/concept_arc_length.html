@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arc Length | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="arc-length">Arc Length</h2>
+<p><strong>Definition.</strong> The arc length of a curve is the distance travelled along it from one endpoint to the other.</p>
+<p><strong>Theorem.</strong> If $f'$ is continuous on $[a,b]$, the length of $y=f(x)$ over that interval is</p>
+$$L=\int_a^b \sqrt{1+\big[f'(x)\big]^2}\,dx.$$
+<p><strong>Proof.</strong> Partition $[a,b]$ into $n$ subintervals and join consecutive points on the curve with line segments. By the Pythagorean theorem, segment $i$ has length $\sqrt{(\Delta x_i)^2+(\Delta y_i)^2}$. The Mean Value Theorem gives $\Delta y_i = f'(x_i^<em>)\,\Delta x_i$ for some $x_i^</em>$ in that subinterval, so the total length is</p>
+$$\sum_{i=1}^n \sqrt{1+\big[f'(x_i^*)\big]^2}\,\Delta x_i.$$
+<p>This is a Riemann sum. As the largest $\Delta x_i \to 0$, it converges to the integral above. $\qquad\blacksquare$</p>
+<p><strong>Worked example.</strong> Find the length of $y=\tfrac{2}{3}x^{3/2}$ from $x=0$ to $x=3$.</p>
+<p>Since $y'=\sqrt{x}$,</p>
+$$L=\int_0^3\sqrt{1+x}\,dx=\tfrac{2}{3}(1+x)^{3/2}\Big|_0^3=\tfrac{2}{3}(8-1)=\tfrac{14}{3}\approx 4.667.$$
+<p><em>Check:</em> the straight chord from $(0,0)$ to $(3,2\sqrt3)$ has length $\sqrt{21}\approx 4.583$. The curve should be slightly longer, and it is.</p>
+<p><strong>Problem-solving application.</strong> A cable hangs between two poles $60$ m apart. Its shape is $y=50\cosh(x/50)$ for $-30\le x\le 30$, in metres. How much cable is needed?</p>
+<li><strong>Differentiate:</strong> $y'=\sinh(x/50)$.</li>
+<li><strong>Simplify the radicand:</strong> the identity $1+\sinh^2u=\cosh^2u$ gives $\sqrt{1+(y')^2}=\cosh(x/50)$.</li>
+<li><strong>Integrate:</strong></li>
+$$L=\int_{-30}^{30}\cosh\frac{x}{50}\,dx=100\sinh(0.6)\approx 63.67\text{ m}.$$
+<p>The cable must be about $3.67$ m longer than the horizontal span.</p>
+<p><strong>Strategy.</strong> Compute $f'$, form $1+(f')^2$, and look for a perfect square before integrating. Many arc length integrals have no elementary antiderivative; for $y=\sin x$, you need numerical methods such as Simpson's rule. If a curve is easier to write as $x=g(y)$, integrate $\sqrt{1+[g'(y)]^2}$ with respect to $y$. For a parametric curve $(x(t),y(t))$, $\alpha\le t\le\beta$, use</p>
+$$L=\int_\alpha^\beta\sqrt{x'(t)^2+y'(t)^2}\,dt.$$
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

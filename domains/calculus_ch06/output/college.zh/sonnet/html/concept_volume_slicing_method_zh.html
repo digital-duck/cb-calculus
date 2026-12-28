@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Slicing Method | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="volume-slicing-method">Volume Slicing Method</h2>
+<p><strong>定义</strong> 设一个立体位于 $x=a$ 与 $x=b$ 之间。过点 $x$ 作垂直于 $x$ 轴的平面，截得截面面积 $A(x)$。若 $A$ 在 $[a,b]$ 上连续，则立体体积为</p>
+$$V=\int_a^b A(x)\,dx$$
+<p><strong>为什么成立</strong> 把 $[a,b]$ 分成 $n$ 段，每段宽 $\Delta x$。第 $i$ 片薄片近似为一个柱体，体积约为 $A(x_i^*)\,\Delta x$。求和后取极限：</p>
+$$V=\lim_{n\to\infty}\sum_{i=1}^{n}A(x_i^*)\,\Delta x=\int_a^b A(x)\,dx$$
+<p>因此，截面处处相等的两个立体体积相等，这就是<strong>卡瓦列里原理</strong>。</p>
+<pre class="mermaid">flowchart LR
+    A["选定切片轴"] --> B["画出典型截面"]
+    B --> C["写出面积函数 A(x)"]
+    C --> D["确定积分区间"]
+    D --> E["积分求体积"]</pre>
+<p><em>图：切片法的解题步骤。</em></p>
+<p><strong>例题</strong> 某立体的底面是圆盘 $x^2+y^2\le 4$，垂直于 $x$ 轴的每个截面都是正方形。求体积。</p>
+<p>在位置 $x$ 处，底面弦长为 $s=2\sqrt{4-x^2}$，它就是正方形的边长，所以</p>
+$$A(x)=s^2=4(4-x^2),\qquad -2\le x\le 2$$
+$$V=\int_{-2}^{2}4(4-x^2)\,dx=4\left[4x-\frac{x^3}{3}\right]_{-2}^{2}=\frac{128}{3}$$
+<p><strong>解题应用</strong> 一个碗的内壁是半径为 $R$ 的半球面。水深为 $h$（$0\le h\le R$）时，水的体积是多少？</p>
+<p>以球心为原点，$y$ 轴向上。水占据 $-R\le y\le -R+h$。高度 $y$ 处的水平截面是圆盘，半径满足 $r^2=R^2-y^2$，故 $A(y)=\pi(R^2-y^2)$。于是</p>
+$$V(h)=\int_{-R}^{-R+h}\pi(R^2-y^2)\,dy=\pi h^2\left(R-\frac{h}{3}\right)$$
+<p><strong>检验</strong>：$h=0$ 时 $V=0$；$h=R$ 时 $V=\tfrac{2}{3}\pi R^3$，恰为半球体积。</p>
+<p><strong>进一步</strong>：由微积分基本定理，$\dfrac{dV}{dh}=A$（水面面积）。若以恒定速率 $Q$ 注水，则水面上升速度为</p>
+$$\frac{dh}{dt}=\frac{Q}{\pi(2Rh-h^2)}$$
+<p>水面越宽，上升越慢。</p>
+<p><strong>易错提醒</strong>：切片必须垂直于积分变量所在的轴；$A$ 是面积，不是边长或半径；积分限要用同一变量表示。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

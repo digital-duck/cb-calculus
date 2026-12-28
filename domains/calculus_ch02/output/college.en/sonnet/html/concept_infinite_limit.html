@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Limit | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="infinite-limit">Infinite Limit</h2>
+<p><strong>Definition.</strong> A function has an <strong>infinite limit</strong> at $a$ if its values increase or decrease without bound as $x$ approaches $a$. Formally, for $f$ defined near $a$ (except possibly at $a$),</p>
+$$\lim_{x\to a} f(x) = \infty$$
+<p>means that for every $M > 0$ there is a $\delta > 0$ such that</p>
+$$0<|x-a|<\delta \implies f(x) > M.$$
+<p>In words, you can force $f(x)$ above <em>any</em> height by taking $x$ close enough to $a$. For $-\infty$, require $f(x) < -M$. One-sided versions use $x \to a^-$ or $x \to a^+$.</p>
+<p>The symbol $\infty$ is not a number. An infinite limit does not exist as a real number; the notation describes <em>how</em> it fails to exist. If either one-sided limit at $a$ is infinite, the line $x=a$ is a <strong>vertical asymptote</strong>.</p>
+<p>For example, $\lim_{x\to 0} 1/x^2 = \infty$. Given $M>0$, choose $\delta = 1/\sqrt{M}$. Then $0<|x|<\delta$ gives $x^2 < 1/M$, so $1/x^2 > M$.</p>
+<p><strong>Worked example.</strong> Analyze $f(x)=\dfrac{x+1}{x-3}$ near $x=3$.</p>
+<p>The numerator approaches $4$ and the denominator approaches $0$. A nonzero number divided by a quantity shrinking to zero grows without bound, so only the sign remains to be determined.</p>
+<li>As $x\to 3^+$, $x-3$ is small and positive, so $f(x)\to +\infty$.</li>
+<li>As $x\to 3^-$, $x-3$ is small and negative, so $f(x)\to -\infty$.</li>
+<p>The one-sided behaviors disagree, so we cannot write $\lim_{x\to3}f(x)=\infty$ or $-\infty$. The line $x=3$ is still a vertical asymptote.</p>
+<p><strong>Problem-solving application.</strong> Find all vertical asymptotes of</p>
+$$g(x)=\frac{x^2-4}{(x-2)(x-1)^2}.$$
+<p>The candidates are the zeros of the denominator, $x=1$ and $x=2$. Factor and cancel, keeping $x\neq 2$:</p>
+$$g(x)=\frac{x+2}{(x-1)^2}.$$
+<li><strong>At $x=2$:</strong> $g(x)\to 4/1 = 4$. The limit is finite, so this is a removable hole, not an asymptote.</li>
+<li><strong>At $x=1$:</strong> the numerator approaches $3$, while $(x-1)^2\to 0$ through positive values on both sides. Therefore $\lim_{x\to1}g(x)=\infty$.</li>
+<p>So $x=1$ is the only vertical asymptote.</p>
+<p><strong>Strategy:</strong> simplify first, check whether the form is (nonzero)/0, then determine the sign on each side. A $0/0$ form is inconclusive and needs further work.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

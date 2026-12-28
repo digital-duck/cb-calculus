@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composite Function Theorem | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composite-function-theorem">Composite Function Theorem</h2>
+<p><strong>定理(复合函数的极限)</strong> 若 $\lim_{x\to a} g(x)=L$,且 $f$ 在 $L$ 处连续,则</p>
+$$\lim_{x\to a} f(g(x)) = f\Big(\lim_{x\to a} g(x)\Big) = f(L).$$
+<p>直观地说,连续的外层函数允许极限符号"穿过"它。</p>
+<p><strong>证明</strong> 任给 $\varepsilon>0$。由 $f$ 在 $L$ 处连续,存在 $\eta>0$,使得当 $|u-L|<\eta$ 时,$|f(u)-f(L)|<\varepsilon$。又由 $\lim_{x\to a}g(x)=L$,对这个 $\eta$,存在 $\delta>0$,使得当 $0<|x-a|<\delta$ 时,$|g(x)-L|<\eta$。取 $u=g(x)$,即得 $|f(g(x))-f(L)|<\varepsilon$。$\blacksquare$</p>
+<p><strong>连续性条件不可省略</strong> 设 $u\neq 0$ 时 $f(u)=1$,而 $f(0)=0$,并取 $g(x)=x$。此时 $\lim_{x\to 0}f(g(x))=1$,但 $f(0)=0$,结论不成立。</p>
+<p><strong>例题</strong> 求 $\displaystyle\lim_{x\to 1}\arcsin\left(\frac{1-\sqrt{x}}{1-x}\right)$。</p>
+<p>先处理内层函数。当 $x\ge 0$ 且 $x\neq 1$ 时,</p>
+$$\frac{1-\sqrt{x}}{1-x}=\frac{1-\sqrt{x}}{(1-\sqrt{x})(1+\sqrt{x})}=\frac{1}{1+\sqrt{x}}\to\frac12.$$
+<p>$\arcsin u$ 在 $u=\frac12$ 处连续,因此原极限等于 $\arcsin\frac12=\dfrac{\pi}{6}$。</p>
+<p>注意:内层函数在 $x=1$ 处没有定义,但这不影响定理的使用,因为极限只关心 $a$ 附近的点。</p>
+<p><strong>解题应用:$1^\infty$ 型极限</strong> 求 $\displaystyle\lim_{x\to 0}(\cos x)^{1/x^2}$。</p>
+<p><strong>第一步</strong>,改写为指数形式:</p>
+$$(\cos x)^{1/x^2}=\exp\left(\frac{\ln\cos x}{x^2}\right).$$
+<p><strong>第二步</strong>,求指数部分的极限。令 $u=\cos x-1$,当 $0<|x|<\frac{\pi}{2}$ 时 $u\neq 0$,于是</p>
+$$\frac{\ln\cos x}{x^2}=\frac{\ln(1+u)}{u}\cdot\frac{\cos x-1}{x^2}\to 1\cdot\left(-\frac12\right)=-\frac12.$$
+<p><strong>第三步</strong>,由于 $e^t$ 处处连续,根据本定理,原极限为 $e^{-1/2}$。</p>
+<p><strong>解题要点</strong> 先确认内层极限 $L$ 存在,再检查外层函数是否在 $L$ 处连续,最后代入求值。</p>
+<p><strong>练习</strong> 求 $\displaystyle\lim_{x\to 0}\sqrt{3+\frac{\sin x}{x}}$。(答案:内层极限为 $4$,平方根函数在 $4$ 处连续,故结果为 $2$。)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

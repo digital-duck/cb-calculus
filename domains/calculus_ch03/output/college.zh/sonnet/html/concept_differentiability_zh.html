@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differentiability | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="differentiability-可微性">Differentiability（可微性）</h2>
+<p><strong>定义。</strong> 设 $f$ 在点 $a$ 的某个邻域内有定义。若极限</p>
+$$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$$
+<p>存在且有限，则称 $f$ 在 $a$ 处<strong>可微</strong>（一元函数中等同于可导）。这要求左、右极限都存在且相等。几何上，这意味着函数图像在该点附近放大后越来越像一条非竖直的直线：</p>
+$$f(a+h)=f(a)+f'(a)h+o(h)\quad (h\to 0)$$
+<p><strong>定理：可微必连续。</strong></p>
+<p><em>证明：</em> 当 $h\neq 0$ 时，</p>
+$$f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h \;\longrightarrow\; f'(a)\cdot 0=0$$
+<p>故 $\lim_{h\to0}f(a+h)=f(a)$。$\qquad\blacksquare$</p>
+<p><strong>逆命题不成立。</strong> $f(x)=|x|$ 在 $0$ 处连续，但差商 $\dfrac{|h|}{h}$ 的右极限为 $1$，左极限为 $-1$，因此不可微（图像有“尖角”）。另一种典型情形是 $\sqrt[3]{x}$ 在 $0$ 处有竖直切线，差商趋于无穷。</p>
+<h3 id="例题">例题</h3>
+<p>求常数 $a,b$，使下列函数在 $x=1$ 处可微：</p>
+$$f(x)=\begin{cases}x^2, & x\le 1\\ ax+b, & x>1\end{cases}$$
+<p><strong>第一步（连续性）：</strong> 可微必连续，故 $a+b=1$。</p>
+<p><strong>第二步（左右导数相等）：</strong> 左导数为 $2$，右导数为 $a$，故 $a=2$。</p>
+<p>因此 $a=2,\ b=-1$。注意第一步不可省略：若只让两段的斜率相等，函数仍可能在 $x=1$ 处跳跃。</p>
+<h3 id="解题应用-何时必须回到定义">解题应用：何时必须回到定义</h3>
+<p>设 $g(x)=x^2\sin\dfrac1x\ (x\neq0)$，$g(0)=0$。$g$ 在 $0$ 处可微吗？</p>
+<p>当 $x\neq 0$ 时，</p>
+$$g'(x)=2x\sin\frac1x-\cos\frac1x$$
+<p>当 $x\to0$ 时它没有极限。但<strong>不能</strong>据此断定 $g'(0)$ 不存在。应直接用定义：</p>
+$$g'(0)=\lim_{h\to0}h\sin\frac1h=0$$
+<p>最后一步由夹逼定理得到，因为 $\left|h\sin\frac1h\right|\le|h|$。所以 $g$ 在 $0$ 处可微，只是导函数 $g'$ 在该点不连续。</p>
+<p><strong>解题策略：</strong> 先检查连续性（不连续则一定不可微）；再看分段点、绝对值零点、根号零点等可疑位置；最后用定义或左右导数作出判断。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

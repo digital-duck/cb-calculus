@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Function Theorem | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-function-theorem">Inverse Function Theorem</h2>
+<p><strong>定义（反函数定理）</strong>：设 $f$ 在包含 $a$ 的某开区间内连续可导，且 $f'(a)\neq 0$。那么在 $a$ 附近，$f$ 存在反函数 $f^{-1}$，它在 $b=f(a)$ 附近可导，并且</p>
+$$\left(f^{-1}\right)'(b)=\frac{1}{f'(a)}=\frac{1}{f'\!\left(f^{-1}(b)\right)}$$
+<p><strong>为什么成立</strong>：由 $f'$ 连续且 $f'(a)\neq0$ 可知，$f'$ 在 $a$ 附近保持同号，所以 $f$ 严格单调，从而可逆。反函数的存在性和可导性确立后，对恒等式 $f(f^{-1}(x))=x$ 两边求导，由链式法则得</p>
+$$f'(f^{-1}(x))\cdot (f^{-1})'(x)=1$$
+<p>整理即得公式。从几何上看，$f^{-1}$ 的图像是 $f$ 的图像关于直线 $y=x$ 的镜像，切线斜率因此互为倒数。</p>
+<p><strong>例题</strong>：设 $f(x)=x^3+2x+1$，求 $(f^{-1})'(4)$。</p>
+<li><strong>判断可逆</strong>：$f'(x)=3x^2+2>0$，故 $f$ 在整个实轴上严格递增。</li>
+<li><strong>找对应点</strong>：解 $f(a)=4$。试值可知 $f(1)=4$，故 $a=1$。</li>
+<li><strong>套公式</strong>：$f'(1)=5$，所以 $(f^{-1})'(4)=\dfrac{1}{5}$。</li>
+<p>注意：我们并没有求出 $f^{-1}$ 的表达式。这正是该定理的威力所在。常见错误是计算 $1/f'(4)$；分母中的导数应在 $a=f^{-1}(b)$ 处取值，而不是在 $b$ 处。</p>
+<p><strong>应用一：推导导数公式</strong>。令 $y=\arcsin x$，$x\in(-1,1)$，即 $x=\sin y$，$y\in(-\frac{\pi}{2},\frac{\pi}{2})$。于是</p>
+$$\frac{dy}{dx}=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}$$
+<p>因为在该区间内 $\cos y>0$，所以开方取正号。</p>
+<p><strong>应用二：灵敏度反推</strong>。某传感器的输出电压为 $V(T)=0.5+0.02T+0.0001T^2$（伏），其中 $T\ge0$ 为摄氏温度。当读数为 $2.75\,\text{V}$ 附近时，电压的微小误差会导致多大的温度误差？</p>
+<p>先解 $V(T)=2.75$，得 $T=80$。又 $V'(80)=0.036\ \text{V/℃}$，故</p>
+$$\frac{dT}{dV}=\frac{1}{0.036}\approx 27.8\ \text{℃/V}$$
+<p>因此 $0.01\,\text{V}$ 的读数误差约对应 $0.28\,\text{℃}$ 的温度误差。</p>
+<p><strong>注意条件</strong>：$f(x)=x^3$ 在全实轴上可逆，但 $f'(0)=0$，其反函数 $\sqrt[3]{x}$ 在 $0$ 处切线竖直，不可导。</p>
+<p><strong>练习</strong>：设 $f(x)=e^x+x$，求 $(f^{-1})'(1)$。（答案：$\tfrac12$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

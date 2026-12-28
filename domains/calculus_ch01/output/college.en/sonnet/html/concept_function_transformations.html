@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function Transformations | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="function-transformations">Function Transformations</h2>
+<p><strong>Definition.</strong> A <em>transformation</em> builds a new graph from a parent function $f$ by moving, stretching, or flipping it. Most combinations can be written as</p>
+$$g(x) = a\,f\big(b(x-h)\big) + k, \qquad a \neq 0,\; b \neq 0.$$
+<p>| Parameter | Effect on the graph of $f$ | |---|---| | $h$ | Shift right if $h>0$, left if $h<0$ | | $k$ | Shift up if $k>0$, down if $k<0$ | | $a$ | Vertical scaling by $\lvert a\rvert$; reflection across the $x$-axis if $a<0$ | | $b$ | Horizontal scaling by $1/\lvert b\rvert$; reflection across the $y$-axis if $b<0$ |</p>
+<p>Each point $(x, y)$ on $f$ moves to</p>
+$$(x,\,y) \;\longmapsto\; \left(\frac{x}{b} + h,\; ay + k\right).$$
+<p>To see why, note that $g$ feeds $f$ the input $x$ when $b(X-h) = x$, so the new horizontal coordinate is $X = x/b + h$. This is why horizontal changes seem to act "backwards." Scale or reflect first, then shift.</p>
+<p><strong>Worked example.</strong> Graph $g(x) = -2\sqrt{2x-6} + 4$.</p>
+<p>First factor the inside: $g(x) = -2\sqrt{2(x-3)} + 4$. Thus $a=-2$, $b=2$, $h=3$, and $k=4$. The shift is 3 units right, <em>not</em> 6.</p>
+<p>Map key points of $f(x)=\sqrt{x}$ using $(x,y)\mapsto(x/2+3,\,-2y+4)$:</p>
+<p>| Point on $f$ | Point on $g$ | |---|---| | $(0,0)$ | $(3,4)$ | | $(1,1)$ | $(3.5,2)$ | | $(4,2)$ | $(5,0)$ |</p>
+<p>The graph starts at $(3,4)$ and falls to the right, so the domain is $x\ge 3$ and the range is $y \le 4$.</p>
+<p><strong>Problem-solving application.</strong> A ball launched from the ground reaches a maximum height of 20 m at $t=2$ s. Model its height, assuming the path in time is a parabola.</p>
+<p>Start with the parent $t^2$ and place the vertex at $(2,20)$:</p>
+$$y(t) = a(t-2)^2 + 20.$$
+<p>Since $y(0)=0$, we have $4a+20=0$, so $a=-5$.</p>
+<p>Now suppose an identical throw is made 1 s later from a 3 m platform. No new physics calculation is needed. Shift the graph right 1 and up 3:</p>
+$$Y(t) = y(t-1)+3 = -5(t-3)^2+23.$$
+<p>It lands when $Y(t)=0$, so $(t-3)^2 = 4.6$. Taking the root after launch gives $t = 3+\sqrt{4.6}\approx 5.14$ s.</p>
+<p><strong>Strategy:</strong> identify the parent function, locate an anchor point (a vertex, endpoint, or midline) to find $h$ and $k$, then use a second point to solve for the scale factor.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

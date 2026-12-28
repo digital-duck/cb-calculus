@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Of Change | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rate-of-change">Rate Of Change</h2>
+<p><strong>Definition.</strong> The <em>rate of change</em> of a function measures how much its output changes per unit change in its input. For $y = f(x)$, the <strong>average rate of change</strong> from $x = a$ to $x = b$ (with $a \neq b$) is</p>
+$$\frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a}.$$
+<p>Geometrically, this is the slope of the <em>secant line</em> through $(a, f(a))$ and $(b, f(b))$. Its units are output units per input unit, such as meters per second or dollars per item.</p>
+<p><strong>Why linear functions are special.</strong> If $f(x) = mx + c$, then for any $a \neq b$,</p>
+$$\frac{f(b) - f(a)}{b - a} = \frac{(mb + c) - (ma + c)}{b - a} = \frac{m(b - a)}{b - a} = m.$$
+<p>So a linear function has a <strong>constant</strong> rate of change, equal to its slope. The interval you choose does not matter. For nonlinear functions, it generally does.</p>
+<p><strong>Worked example.</strong> A ball is thrown upward, and its height in meters after $t$ seconds is $h(t) = 20t - 5t^2$. Find the average rate of change on $[0, 1]$ and on $[1, 3]$.</p>
+$$\frac{h(1) - h(0)}{1 - 0} = \frac{15 - 0}{1} = 15 \text{ m/s}$$
+$$\frac{h(3) - h(1)}{3 - 1} = \frac{15 - 15}{2} = 0 \text{ m/s}$$
+<p>The zero does <em>not</em> mean the ball stood still. It rose and then fell back to the same height. An average rate of change describes only the net change between the endpoints.</p>
+<p><strong>Problem-solving application.</strong> A taxi fare is linear in distance. A 3 km ride costs \$10, and an 8 km ride costs \$20. Predict the cost of a 14 km ride.</p>
+<li><strong>Find the rate:</strong> $m = \dfrac{20 - 10}{8 - 3} = 2$ dollars per km.</li>
+<li><strong>Find the starting value:</strong> $10 = 2(3) + c$, so $c = 4$.</li>
+<li><strong>Build the model:</strong> $C(d) = 2d + 4$.</li>
+<li><strong>Predict:</strong> $C(14) = 32$ dollars.</li>
+<p>Here $m$ is the price of each additional kilometer, and $c$ is the fee charged before the taxi moves.</p>
+<p><strong>Looking ahead.</strong> To find the ball's speed at the single instant $t = 1$, compute the average rate on $[1, 1 + k]$:</p>
+$$\frac{h(1+k) - h(1)}{k} = 10 - 5k, \quad k \neq 0.$$
+<p>As $k$ approaches $0$, this approaches $10$ m/s. This limiting value is the <em>instantaneous rate of change</em>, called the <strong>derivative</strong>, a central idea of calculus.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

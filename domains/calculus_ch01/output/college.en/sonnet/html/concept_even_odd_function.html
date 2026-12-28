@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Even Odd Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="even-odd-function">Even Odd Function</h2>
+<p>Let $f$ have a domain that is <strong>symmetric about $0$</strong>, meaning that whenever $x$ is in the domain, so is $-x$. Then:</p>
+<li>$f$ is <strong>even</strong> if $f(-x) = f(x)$ for all $x$ in the domain. Its graph is symmetric about the $y$-axis. Examples are $x^2$, $|x|$, and $\cos x$.</li>
+<li>$f$ is <strong>odd</strong> if $f(-x) = -f(x)$ for all $x$ in the domain. Its graph is unchanged by a $180^\circ$ rotation about the origin. Examples are $x^3$, $1/x$, and $\sin x$.</li>
+<p>Most functions are neither. If $0$ is in the domain of an odd function, then $f(0) = -f(0)$, so $f(0)=0$. The only functions that are both even and odd are identically zero on their domains.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Classify $f(x) = \dfrac{x^3}{x^2+1}$ and $g(x) = x^2 + x$.</p>
+<p>The domain of $f$ is all real numbers. Substitute $-x$:</p>
+$$f(-x) = \frac{(-x)^3}{(-x)^2+1} = -\frac{x^3}{x^2+1} = -f(x)$$
+<p>So $f$ is <strong>odd</strong>.</p>
+<p>For $g$, we get $g(-x) = x^2 - x$. Testing $x=1$ gives $g(1)=2$ and $g(-1)=0$. Since $g(-1)$ equals neither $g(1)$ nor $-g(1)$, $g$ is <strong>neither</strong>. One counterexample is enough to disprove symmetry, but checking individual points can never prove it.</p>
+<h3 id="problem-solving-application-symmetry-in-integrals">Problem-Solving Application: Symmetry in Integrals</h3>
+<p><strong>Theorem.</strong> If $f$ is integrable on $[-a,a]$, then</p>
+$$\int_{-a}^{a} f(x)\,dx = \begin{cases} 2\displaystyle\int_0^a f(x)\,dx & f \text{ even} \\[4pt] 0 & f \text{ odd} \end{cases}$$
+<p><strong>Proof.</strong> Substituting $x=-u$ in the left half gives $\int_{-a}^0 f(x)\,dx = \int_0^a f(-u)\,du$. This equals $+\int_0^a f$ when $f$ is even and $-\int_0^a f$ when $f$ is odd. Adding the right half gives the result. $\blacksquare$</p>
+<p><strong>Problem.</strong> Evaluate $\displaystyle\int_{-2}^{2} \left(x^5\cos x + 3x^2\right)dx$.</p>
+<p>The term $x^5 \cos x$ is (odd)(even), which is odd, so it integrates to $0$. No integration by parts is needed. The term $3x^2$ is even, so</p>
+$$\int_{-2}^{2} 3x^2\,dx = 2\int_0^2 3x^2\,dx = 2(8) = 16$$
+<p><strong>Strategy:</strong> When the limits are symmetric, split the integrand into terms and check each one's parity before integrating. Products follow sign-like rules: even $\times$ even and odd $\times$ odd are even, while even $\times$ odd is odd.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

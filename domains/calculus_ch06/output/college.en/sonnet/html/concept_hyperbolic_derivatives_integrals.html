@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperbolic Derivatives Integrals | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hyperbolic-derivatives-integrals">Hyperbolic Derivatives Integrals</h2>
+<p>The hyperbolic functions are built from exponentials:</p>
+$$\sinh x=\frac{e^x-e^{-x}}{2},\qquad \cosh x=\frac{e^x+e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x}$$
+<p>Their calculus rules therefore follow from the derivative of $e^x$.</p>
+<p><strong>Theorem.</strong> $\dfrac{d}{dx}\sinh x=\cosh x$ and $\dfrac{d}{dx}\cosh x=\sinh x$.</p>
+<p><strong>Proof.</strong> Since $\frac{d}{dx}e^{-x}=-e^{-x}$,</p>
+$$\frac{d}{dx}\,\frac{e^x\mp e^{-x}}{2}=\frac{e^x\pm e^{-x}}{2}.$$
+<p>The upper signs give the first rule and the lower signs give the second. $\blacksquare$</p>
+<p>The quotient rule, with the identity $\cosh^2x-\sinh^2x=1$, gives the rest. Each derivative rule, read backward, is an integration rule.</p>
+<p>| Derivative | Integral | |---|---| | $(\sinh x)'=\cosh x$ | $\int\cosh x\,dx=\sinh x+C$ | | $(\cosh x)'=\sinh x$ | $\int\sinh x\,dx=\cosh x+C$ | | $(\tanh x)'=\operatorname{sech}^2x$ | $\int\operatorname{sech}^2x\,dx=\tanh x+C$ | | $(\coth x)'=-\operatorname{csch}^2x$ | $\int\operatorname{csch}^2x\,dx=-\coth x+C$ | | $(\operatorname{sech}x)'=-\operatorname{sech}x\tanh x$ | $\int\operatorname{sech}x\tanh x\,dx=-\operatorname{sech}x+C$ | | $(\operatorname{csch}x)'=-\operatorname{csch}x\coth x$ | $\int\operatorname{csch}x\coth x\,dx=-\operatorname{csch}x+C$ |</p>
+<p>Note that $(\cosh x)'$ has <strong>no</strong> minus sign, unlike $(\cos x)'=-\sin x$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>(a)</strong> Differentiate $f(x)=\ln(\cosh 3x)$. By the chain rule,</p>
+$$f'(x)=\frac{3\sinh 3x}{\cosh 3x}=3\tanh 3x.$$
+<p><strong>(b)</strong> Evaluate $\int\sinh^2x\,dx$. Use the identity $\sinh^2x=\frac{\cosh 2x-1}{2}$:</p>
+$$\int\sinh^2x\,dx=\frac{\sinh 2x}{4}-\frac{x}{2}+C.$$
+<h3 id="problem-solving-application-a-hanging-cable">Problem-Solving Application: A Hanging Cable</h3>
+<p>A uniform cable hanging under its own weight forms a <em>catenary</em>, $y=a\cosh(x/a)$. Suppose $a=200$ m and two equal-height poles stand $100$ m apart, at $x=\pm50$. How long is the cable, and how far does it sag?</p>
+<p><strong>Set up.</strong> Here $y'=\sinh(x/a)$, so the arc length integrand simplifies:</p>
+$$\sqrt{1+(y')^2}=\sqrt{1+\sinh^2(x/a)}=\cosh(x/a).$$
+<p><strong>Integrate.</strong></p>
+$$L=\int_{-50}^{50}\cosh\frac{x}{200}\,dx=400\sinh(0.25)\approx 101.04\text{ m}$$
+<p><strong>Sag.</strong> This is the height difference between an endpoint and the lowest point:</p>
+$$y(50)-y(0)=200\big(\cosh 0.25-1\big)\approx 6.28\text{ m}$$
+<p>Only about $1.04$ m of cable beyond the pole spacing produces more than $6$ m of sag. Engineers must account for this sensitivity when checking ground clearance.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

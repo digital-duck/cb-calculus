@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epsilon Delta Definition Of Limit | Calculus Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="epsilon-delta-definition-of-limit">Epsilon Delta Definition Of Limit</h2>
+<p>Let $f$ be defined on an open interval around $a$, except possibly at $a$ itself. We say $\lim_{x\to a} f(x) = L$ if</p>
+$$\forall \varepsilon>0\ \ \exists \delta>0 \text{ such that } 0<|x-a|<\delta \implies |f(x)-L|<\varepsilon.$$
+<p>Read it as a challenge and response. A challenger picks an output tolerance $\varepsilon$. You must answer with an input tolerance $\delta$ that keeps $f(x)$ within $\varepsilon$ of $L$. The limit exists and equals $L$ only if you can answer <em>every</em> challenge. The condition $0<|x-a|$ excludes $x=a$, so the value $f(a)$ has no effect on the limit.</p>
+<h3 id="worked-example-a-linear-function">Worked Example: A Linear Function</h3>
+<p><strong>Claim:</strong> $\lim_{x\to 3}(2x+1)=7$.</p>
+<p><strong>Scratch work.</strong> Simplify the output error:</p>
+$$|(2x+1)-7| = 2|x-3|.$$
+<p>This is less than $\varepsilon$ exactly when $|x-3|<\varepsilon/2$.</p>
+<p><strong>Proof.</strong> Given $\varepsilon>0$, choose $\delta=\varepsilon/2$. If $0<|x-3|<\delta$, then $|(2x+1)-7| = 2|x-3| < 2\delta = \varepsilon$. $\qquad\blacksquare$</p>
+<h3 id="problem-solving-application-a-nonlinear-function">Problem-Solving Application: A Nonlinear Function</h3>
+<p><strong>Problem:</strong> Prove $\lim_{x\to 2}x^2=4$. Then find an input tolerance that guarantees an output error below $0.01$.</p>
+<p><strong>Step 1: Factor out the controllable quantity.</strong></p>
+$$|x^2-4| = |x-2|\,|x+2|.$$
+<p><strong>Step 2: Bound the other factor.</strong> The factor $|x+2|$ varies with $x$, but $\delta$ may depend only on $\varepsilon$ and $a$. First require $\delta\le 1$. Then $1<x<3$, so $|x+2|<5$.</p>
+<p><strong>Step 3: Choose $\delta$.</strong> We now have $|x^2-4|<5|x-2|$, so take</p>
+$$\delta=\min\left(1,\ \frac{\varepsilon}{5}\right).$$
+<p><strong>Step 4: Verify.</strong> If $0<|x-2|<\delta$, both restrictions hold, so $|x^2-4| = |x-2|\,|x+2| < \dfrac{\varepsilon}{5}\cdot 5 = \varepsilon. \qquad\blacksquare$</p>
+<p><strong>Numerical answer.</strong> For $\varepsilon=0.01$, we get $\delta=0.002$. Any $x$ within $0.002$ of $2$ has a square within $0.01$ of $4$. A smaller $\delta$ also works, since the definition does not require the largest possible one.</p>
+<h3 id="strategy-and-a-common-pitfall">Strategy and a Common Pitfall</h3>
+<p>For most proofs, rewrite $|f(x)-L|$ to expose $|x-a|$, bound the remaining factors near $a$, and solve for $\delta$.</p>
+<p>To <strong>disprove</strong> a limit, negate the definition: find one $\varepsilon>0$ such that every $\delta>0$ admits some $x$ with $0<|x-a|<\delta$ but $|f(x)-L|\ge\varepsilon$. Testing a few values of $x$ can suggest a limit, but it never proves one.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch2: Chapter 2. Limits (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

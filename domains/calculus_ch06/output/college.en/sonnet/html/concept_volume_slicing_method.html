@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Slicing Method | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="volume-slicing-method">Volume Slicing Method</h2>
+<p><strong>Definition.</strong> Suppose a solid lies between $x=a$ and $x=b$, and the plane perpendicular to the $x$-axis at position $x$ cuts it in a cross-section of area $A(x)$. If $A$ is continuous on $[a,b]$, the volume of the solid is</p>
+$$V=\int_a^b A(x)\,dx.$$
+<p><strong>Why it works.</strong> Cut $[a,b]$ into $n$ pieces of width $\Delta x$. Each slab of the solid is nearly a thin prism with volume $A(x_i^<em>)\,\Delta x$, where $x_i^</em>$ is a sample point in the $i$th piece. Adding the slabs gives a Riemann sum, and refining the slices gives the integral:</p>
+$$V=\lim_{n\to\infty}\sum_{i=1}^{n}A(x_i^*)\,\Delta x=\int_a^b A(x)\,dx.$$
+<p><strong>Worked example.</strong> Find the volume of a pyramid with height $h$ and a square base of side $s$.</p>
+<p>Place the apex at $x=0$ and the base at $x=h$. By similar triangles, the cross-section at position $x$ is a square of side $\dfrac{sx}{h}$, so $A(x)=\dfrac{s^2x^2}{h^2}$. Therefore</p>
+$$V=\int_0^h \frac{s^2}{h^2}x^2\,dx=\frac{s^2}{h^2}\cdot\frac{h^3}{3}=\frac{1}{3}s^2h.$$
+<p><strong>Problem-solving application.</strong> The base of a solid is the disk $x^2+y^2\le 9$. Cross-sections perpendicular to the $x$-axis are equilateral triangles. Find the volume.</p>
+<li><strong>Choose the slicing axis.</strong> The triangles are perpendicular to the $x$-axis, so integrate with respect to $x$, from $-3$ to $3$.</li>
+<li><strong>Find the key length.</strong> Each triangle's side is a chord of the circle: $b(x)=2\sqrt{9-x^2}$.</li>
+<li><strong>Build the area function.</strong> An equilateral triangle has area $\frac{\sqrt3}{4}b^2$, so $A(x)=\sqrt3\,(9-x^2)$.</li>
+<li><strong>Integrate</strong>, using symmetry:</li>
+$$V=2\sqrt3\int_0^3(9-x^2)\,dx=2\sqrt3\,(27-9)=36\sqrt3.$$
+<p><strong>Strategy and pitfalls.</strong> Sketch one typical slice before writing any integral. Express its dimensions using only the integration variable, and take limits along the axis perpendicular to the slices. A common error is to integrate a length, such as $b(x)$, instead of an area.</p>
+<p>Solids of revolution are a special case. Rotating $y=f(x)$ about the $x$-axis produces circular slices, so $A(x)=\pi[f(x)]^2$ (the <em>disk method</em>). If the region has a gap from the axis, the slices are rings with $A(x)=\pi\left(R(x)^2-r(x)^2\right)$ (the <em>washer method</em>).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

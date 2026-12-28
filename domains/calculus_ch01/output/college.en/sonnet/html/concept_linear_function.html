@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Function | Calculus Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-calculus/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-function">Linear Function</h2>
+<p><strong>Definition.</strong> A <em>linear function</em> has the form</p>
+$$f(x) = ax + b,$$
+<p>where $a$ and $b$ are constants. Its graph is a straight line with <strong>slope</strong> $a$ and <strong>y-intercept</strong> $(0, b)$, since $f(0) = b$.</p>
+<p>The defining property is a <strong>constant rate of change</strong>. For any $x_1 \neq x_2$,</p>
+$$\frac{f(x_2) - f(x_1)}{x_2 - x_1} = \frac{(ax_2 + b) - (ax_1 + b)}{x_2 - x_1} = a.$$
+<p>So every one-unit increase in $x$ changes the output by exactly $a$. The line rises if $a>0$, falls if $a<0$, and is horizontal if $a=0$. (In linear algebra, "linear" is reserved for the case $b=0$; when $b \neq 0$ the function is called <em>affine</em>.)</p>
+<p><strong>Worked example.</strong> Find the linear function through $(2, 7)$ and $(5, 16)$.</p>
+<li>Compute the slope: $a = \dfrac{16-7}{5-2} = 3$.</li>
+<li>Substitute one point: $7 = 3(2) + b$, so $b = 1$.</li>
+<li>Write the function: $f(x) = 3x + 1$.</li>
+<li>Check the other point: $f(5) = 16$. ✓</li>
+<p><strong>Problem-solving application.</strong> Gym A charges a \$40 joining fee plus \$25 per month. Gym B charges no fee but \$33 per month. When is Gym A cheaper?</p>
+<p><em>Model.</em> Let $x$ be the number of months:</p>
+$$C_A(x) = 25x + 40, \qquad C_B(x) = 33x.$$
+<p><em>Solve.</em> Gym A is cheaper when</p>
+$$25x + 40 < 33x \iff 40 < 8x \iff x > 5.$$
+<p><em>Interpret.</em> The two cost the same (\$165) at 5 months. Gym B is cheaper for shorter memberships, and Gym A is cheaper from the 6th month onward. The slope is the recurring cost, and the intercept is the upfront cost.</p>
+<pre class="mermaid">flowchart LR
+    A["Real situation"] --> B["Find rate of change a"]
+    B --> C["Find starting value b"]
+    C --> D["Model f(x) = ax + b"]
+    D --> E["Solve equation or inequality"]
+    E --> F["Interpret in context"]</pre>
+<p><em>Steps for solving a problem with a linear model.</em></p>
+<p><strong>Strategy.</strong> Before using a linear model, check that equal steps in input produce equal changes in output. For data in a table, compute the slope between successive points. If the slopes differ, no single linear function fits the data exactly.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch1: Chapter 1. Functions and Graphs (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

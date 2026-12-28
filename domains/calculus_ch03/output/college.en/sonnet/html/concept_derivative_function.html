@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivative Function | Calculus Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derivative-function">Derivative Function</h2>
+<p><strong>Definition.</strong> The derivative at a point, $f'(a)$, is a single number: the slope of the tangent line to $y=f(x)$ at $x=a$. If we let that point vary, we get a new function, the <strong>derivative function</strong>:</p>
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+<p>Its domain consists of all $x$ in the domain of $f$ where this limit exists. At such points, $f$ is called <em>differentiable</em>. The domain of $f'$ can be smaller than that of $f$. For example, $f(x)=|x|$ is defined at $0$, but the difference quotient there equals $+1$ for $h>0$ and $-1$ for $h<0$, so $f'(0)$ does not exist.</p>
+<p>Other common notations for $f'(x)$ are $\dfrac{dy}{dx}$ and $\dfrac{d}{dx}f(x)$.</p>
+<p><strong>Worked example.</strong> Find $f'(x)$ for $f(x)=\sqrt{x}$.</p>
+<p>For $x>0$, substitute into the definition. Setting $h=0$ immediately would give $0/0$, so first multiply by the conjugate:</p>
+$$\frac{\sqrt{x+h}-\sqrt{x}}{h}\cdot\frac{\sqrt{x+h}+\sqrt{x}}{\sqrt{x+h}+\sqrt{x}}=\frac{h}{h\left(\sqrt{x+h}+\sqrt{x}\right)}=\frac{1}{\sqrt{x+h}+\sqrt{x}}$$
+<p>Now let $h\to 0$:</p>
+$$f'(x)=\frac{1}{2\sqrt{x}},\qquad x>0$$
+<p>One calculation gives every slope: $f'(1)=\tfrac12$ and $f'(9)=\tfrac16$. The curve keeps rising but flattens as $x$ grows. At $x=0$, $f$ is defined but $f'$ is not, because the tangent line is vertical.</p>
+<p><strong>Problem-solving application.</strong> A ball's height in meters after $t$ seconds is $s(t)=20t-5t^2$. When is it highest, and how high does it get?</p>
+<p>The derivative function $s'(t)$ gives the velocity at every instant:</p>
+$$s'(t)=\lim_{h\to0}\frac{20h-10th-5h^2}{h}=\lim_{h\to0}(20-10t-5h)=20-10t$$
+<li>For $t<2$, $s'(t)>0$, so the ball is rising.</li>
+<li>For $t>2$, $s'(t)<0$, so the ball is falling.</li>
+<li>At $t=2$, $s'(t)=0$, and the velocity changes from positive to negative.</li>
+<p>The maximum height is therefore $s(2)=20$ m.</p>
+<p><strong>Strategy.</strong> To analyze how a quantity changes, compute $f'$, solve $f'(x)=0$, and check the sign of $f'$ on each side. Also check points where $f'$ is undefined and any endpoints of the domain. A zero derivative alone does not guarantee a maximum or minimum: $f(x)=x^3$ has $f'(0)=0$ but increases on both sides of $0$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch3: Chapter 3. Derivatives (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

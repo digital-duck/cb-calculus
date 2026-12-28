@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Variable Force | Calculus Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-calculus/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-variable-force">Work Variable Force</h2>
+<p><strong>Definition.</strong> When a constant force $F$ moves an object a distance $d$ along a line, the work done is $W = Fd$. Many forces, however, change with position. Suppose a force $F(x)$, directed along the $x$-axis, moves an object from $x=a$ to $x=b$. Divide $[a,b]$ into $n$ pieces of width $\Delta x$. On a short piece, $F$ is nearly constant, so the work there is approximately $F(x_i^<em>)\,\Delta x$, where $x_i^</em>$ is a point in that piece. Adding the pieces and taking the limit gives</p>
+$$W=\lim_{n\to\infty}\sum_{i=1}^{n}F(x_i^*)\,\Delta x=\int_a^b F(x)\,dx .$$
+<p>This limit exists whenever $F$ is continuous on $[a,b]$. Geometrically, work is the signed area under the force–position graph. It is negative when the force opposes the motion. In SI units, force is in newtons, distance in meters, and work in joules ($1\text{ J}=1\text{ N·m}$).</p>
+<p><strong>Worked example.</strong> A spring obeys Hooke's law, $F(x)=kx$, where $x$ is the displacement from its natural length. A force of $40$ N holds it stretched $0.10$ m. How much work is needed to stretch it from $0.10$ m to $0.18$ m?</p>
+<p>First find the spring constant: $40 = k(0.10)$, so $k=400$ N/m. Then integrate:</p>
+$$W=\int_{0.10}^{0.18}400x\,dx=200x^2\Big|_{0.10}^{0.18}=200(0.0324-0.0100)=4.48\text{ J}.$$
+<p>Note that the limits are measured from the natural length, not from the spring's total length.</p>
+<p><strong>Problem-solving application.</strong> A winch lifts a $500$ N load up a $20$ m shaft using a cable that weighs $30$ N/m. Find the total work done, ignoring friction.</p>
+<li><strong>Choose a variable.</strong> Let $x$ be the height the load has risen, with $0\le x\le 20$.</li>
+<li><strong>Model the force.</strong> The winch supports the load plus the cable still hanging, which has length $20-x$:</li>
+$$F(x)=500+30(20-x)=1100-30x.$$
+<li><strong>Integrate.</strong></li>
+$$W=\int_0^{20}(1100-30x)\,dx=\Big[1100x-15x^2\Big]_0^{20}=16{,}000\text{ J}.$$
+<li><strong>Check.</strong> Lifting the load alone takes $500(20)=10{,}000$ J. The cable's center of mass starts $10$ m below the top, and its weight is $600$ N, so it requires $6{,}000$ J. The total agrees.</li>
+<p>The general strategy is to define the position variable, write the force at an arbitrary position, set the limits, integrate, and check units and reasonableness. The most common error is multiplying the initial force by the total distance. Here that would give $1100(20)=22{,}000$ J, an overestimate, because the force decreases as the cable is wound in.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Calculus Ch6: Chapter 6. Applications of Integration (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
